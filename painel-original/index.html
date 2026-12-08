@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>Painel ASL · VDLP · GEM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: cabeçalho com carregamento dos três JSONs → abas Painel / Análise visual → grade de seções por skill */
+:root{
+  --bg:#f5f6f3; --panel:#ffffff; --ink:#18211e; --muted:#5b6762; --line:#d8ddd8; --soft:#eceee9;
+  --accent:#1d6a63; --accent-soft:#d7e9e5;
+  --afetiva:#b24f37; --cognitiva:#2d5b8a; --linguistica:#8a6d12;
+  --aje:#4b5d8f; --ire:#1d6a63; --e:#a2582c; --epe:#6c3f8f;
+  --ok:#2e7d4f; --warn:#b07a12; --bad:#b23a3a;
+  --c1:#2d5b8a; --c2:#b24f37; --c3:#1d6a63; --c4:#8a6d12; --c5:#6c3f8f; --c6:#3f7f3a; --c7:#a23e6e; --c8:#5b6762;
+  --heat0:#eef3f1; --heat1:#1d6a63;
+  --f-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121715; --panel:#19201d; --ink:#e6ebe8; --muted:#9aa7a1; --line:#2c3632; --soft:#202925;
+  --accent:#5fb8ad; --accent-soft:#1f3a36;
+  --afetiva:#e0866d; --cognitiva:#79a7d8; --linguistica:#d2b14e;
+  --aje:#93a6dc; --ire:#5fb8ad; --e:#e09764; --epe:#b993d8;
+  --ok:#62c08a; --warn:#e0b14e; --bad:#e57373;
+  --c1:#79a7d8; --c2:#e0866d; --c3:#5fb8ad; --c4:#d2b14e; --c5:#b993d8; --c6:#86c77f; --c7:#e186b3; --c8:#9aa7a1;
+  --heat0:#1d2522; --heat1:#5fb8ad; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#121715; --panel:#19201d; --ink:#e6ebe8; --muted:#9aa7a1; --line:#2c3632; --soft:#202925;
+  --accent:#5fb8ad; --accent-soft:#1f3a36;
+  --afetiva:#e0866d; --cognitiva:#79a7d8; --linguistica:#d2b14e;
+  --aje:#93a6dc; --ire:#5fb8ad; --e:#e09764; --epe:#b993d8;
+  --ok:#62c08a; --warn:#e0b14e; --bad:#e57373;
+  --c1:#79a7d8; --c2:#e0866d; --c3:#5fb8ad; --c4:#d2b14e; --c5:#b993d8; --c6:#86c77f; --c7:#e186b3; --c8:#9aa7a1;
+  --heat0:#1d2522; --heat1:#5fb8ad; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px;width:100%;min-width:0}
+.wrap.views{max-width:none;margin:0;gap:32px}
+section.block,.table-scroll{min-width:0;max-width:100%}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:28px} h2{font-size:21px} h3{font-size:16px;font-family:var(--f-body);font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:12px}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.title-block{display:flex;flex-direction:column;gap:4px;min-width:0}
+.title-block .sub{color:var(--muted);max-width:62ch}
+.pipeline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12px;white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.chip.on .dot{background:var(--ok)}
+.chip.on{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.arrow{color:var(--muted)}
+
+.loader{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+.loader.drag{border-color:var(--accent);background:var(--accent-soft)}
+.loader .hint{flex:1 1 260px;min-width:0;color:var(--muted)}
+.btn{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.btn:focus-visible,.tab:focus-visible,.row-btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.banner{padding:10px 14px;border-radius:8px;background:color-mix(in srgb,var(--warn) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));font-size:13px}
+.msg{font-size:13px}
+.msg.err{color:var(--bad)}
+
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-weight:500;background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+section.block{display:flex;flex-direction:column;gap:14px}
+.block-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.tag{font-family:var(--f-mono);font-size:11px;padding:2px 7px;border-radius:4px;background:var(--soft);color:var(--muted)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .ctitle{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.chart{width:100%;min-width:0}
+.chart svg{display:block}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}
+
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi .v{font-family:var(--f-display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .n{font-size:11px;color:var(--muted)}
+
+.prose{max-width:72ch;display:flex;flex-direction:column;gap:8px}
+ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+
+table.dims{width:100%;border-collapse:collapse;font-size:13px}
+.table-scroll{overflow-x:auto}
+table.dims th{font-weight:500;color:var(--muted);text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.dims td{padding:7px 8px;border-bottom:1px solid var(--soft);vertical-align:middle}
+table.dims tr.meta td{padding-top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--line)}
+.row-btn{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.row-btn:hover{text-decoration-color:var(--accent)}
+td.bar{width:42%;min-width:140px}
+.code{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px}
+.toggles label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+
+details.reading{border-top:1px solid var(--soft);padding-top:8px}
+details.reading summary{cursor:pointer;color:var(--muted);font-size:12px}
+details.reading .prose{margin-top:8px;font-size:13px}
+
+.alert{padding:8px 12px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel));border-radius:0 6px 6px 0;font-size:13px}
+.quote{font-family:var(--f-display);font-size:15px;border-left:2px solid var(--line);padding-left:10px}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:6px;max-width:280px;line-height:1.4;opacity:0;transition:opacity .08s}
+#sheet-back{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 30%,transparent);z-index:40}
+#sheet{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) 20px;display:flex;flex-direction:column;gap:14px}
+#sheet .close{align-self:flex-end}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13px}
+.kv .k{color:var(--muted);font-family:var(--f-mono);font-size:12px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+@media (max-width:560px){ h1{font-size:23px} td.bar{min-width:110px} }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="title-block">
+      <span class="eyebrow">Espaço Mental ℳ</span>
+      <h1>Painel ASL · VDLP · GEM</h1>
+      <p class="sub">Lê os JSONs gerados pelas três skills e monta o painel e a análise visual. Os arquivos são lidos só neste navegador.</p>
+    </div>
+    <div class="pipeline" aria-label="Arquivos carregados">
+      <span class="chip" id="chip-asl"><span class="dot"></span>ASL</span><span class="arrow">→</span>
+      <span class="chip" id="chip-vdlp"><span class="dot"></span>VDLP</span><span class="arrow">→</span>
+      <span class="chip" id="chip-gem"><span class="dot"></span>GEM</span>
+    </div>
+  </header>
+
+  <div class="loader" id="loader">
+    <button class="btn primary" id="pick" type="button">Abrir arquivos JSON</button>
+    <input id="file" type="file" accept=".json,application/json" multiple hidden>
+    <span class="hint">Arraste aqui os arquivos <span class="mono">_ASL.json</span>, <span class="mono">_VDLP.json</span> e <span class="mono">_GEM.json</span>, ou cole o JSON com Ctrl/⌘+V. Cada arquivo é reconhecido pela estrutura.</span>
+    <button class="btn" id="demo" type="button">Ver exemplo</button>
+    <button class="btn" id="clear" type="button">Limpar</button>
+  </div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div class="banner" id="demo-banner" hidden>Exemplo fictício: estes dados foram inventados para mostrar o painel. Não vêm de nenhuma pessoa nem de nenhuma transcrição.</div>
+
+  <div id="who"></div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-painel" data-view="painel" aria-selected="true">Painel</button>
+    <button class="tab" role="tab" id="tab-visual" data-view="visual" aria-selected="false">Análise visual</button>
+  </nav>
+
+  <main id="view-painel" role="tabpanel" aria-labelledby="tab-painel" class="wrap views"></main>
+  <main id="view-visual" role="tabpanel" aria-labelledby="tab-visual" class="wrap views" hidden></main>
+</div>
+
+<div id="tip" role="tooltip"></div>
+<div id="sheet-back" hidden></div>
+<aside id="sheet" hidden aria-modal="true" role="dialog"></aside>
+
+<script src="d3.min.js"></script>
+<script>if(typeof d3==="undefined"){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"><\/script>')}</script>
+<script id="exemplos" type="application/json">{"asl": {"contexto_identificado": {"tipo_interacao": "conversa de acompanhamento (exemplo fictício)", "papeis_participantes": {"falante_alvo": "falante A", "outros_falantes": "entrevistador"}, "dominio_tematico": ["rotina de trabalho", "sono", "relações familiares"], "dinamica_interacional": "Colaborativa; o entrevistador faz perguntas abertas e o falante A ocupa a maior parte dos turnos.", "evidencias_contexto": ["desde a última vez que a gente conversou", "você me perguntou do sono"]}, "metadata": {"falante_id": "FALANTE_EXEMPLO", "identificador_falante": "Falante 2", "num_turnos_falante": 42, "total_palavras_falante": 3180, "total_sentencas_falante": 286, "palavras_por_turno_medio": 75.7, "data_analise": "2026-11-08T16:00:00-03:00"}, "transcricao_filtrada": {"fala_falante_completa": "Texto fictício de demonstração.", "turnos_individuais": [{"turno_n": 1, "texto": "Texto fictício de demonstração."}]}, "morfossintaxe": {"estrutura_sintatica": {"metricas_quantitativas": {"num_sentencas_total": 286, "tipos_sentencas": {"declarativa": 241, "interrogativa": 18, "imperativa": 6, "exclamativa": 21}, "comprimento_sentencas": {"media_palavras": 11.1, "mediana": 9.0, "min": 1, "max": 48, "desvio_padrao": 7.4}, "complexidade_distribuicao": {"simples": 112, "composta_coordenacao": 84, "composta_subordinacao": 71, "complexa": 19}, "profundidade_sintatica_media": 2.8}, "exemplos_textuais": {"sentenca_mais_simples": "Dormi mal.", "sentenca_mais_complexa": "Quando eu chego em casa depois das nove eu fico pensando no que ficou pra trás e aí não consigo desligar, mesmo sabendo que no outro dia vai ser igual.", "sentencas_tipicas": ["Eu acho que tá melhorando", "Mas aí volta tudo de novo"]}, "analise_contextual": {"descricao_geral": "Predomínio de sentenças declarativas simples e coordenadas, com subordinação presente nos trechos narrativos.", "padroes_observados": ["Narrativas longas encadeadas por 'e aí'", "Respostas curtas às perguntas diretas"], "significado_observado": "Estrutura típica de fala espontânea narrativa.", "comparacao_normativa": "Profundidade sintática de 2.8, dentro da faixa de 2 a 4 níveis da fala espontânea.", "consideracoes_contextuais": "Perguntas abertas favorecem narrativas mais longas."}}, "classes_gramaticais": {"metricas_quantitativas": {"contagens_absolutas": {"substantivos": 512, "verbos": 498, "adjetivos": 141, "adverbios": 268, "pronomes": 402, "preposicoes": 377, "conjuncoes": 241, "artigos": 296, "interjeicoes": 37}, "proporcoes": {"palavras_conteudo": 0.45, "palavras_funcao": 0.55, "razao_conteudo_funcao": 0.82}}, "exemplos_textuais": {"substantivos_frequentes": ["trabalho", "casa", "sono"], "verbos_frequentes": ["fico", "consigo", "acho"], "adjetivos_usados": ["cansado", "pesado", "tranquilo"]}, "analise_contextual": {"descricao_geral": "Equilíbrio entre substantivos e verbos, com muitos pronomes.", "padroes_observados": ["Verbos de estado frequentes"], "significado_observado": "Fala centrada em descrição de estados.", "comparacao_normativa": "Razão conteúdo/função de 0.82, próxima da fala conversacional."}}, "conjugacao_verbal": {"metricas_quantitativas": {"total_verbos": 498, "tempos": {"passado": {"perfeito": 151, "imperfeito": 88, "mais_que_perfeito": 6}, "presente": 213, "futuro": {"simples": 9, "composto": 31}}, "tempos_proporcionais": {"passado_total": 0.49, "presente": 0.43, "futuro_total": 0.08}, "modos": {"indicativo": 452, "subjuntivo": 38, "imperativo": 8}, "vozes": {"ativa": 431, "passiva": 12, "reflexiva": 55}, "vozes_proporcionais": {"ativa": 0.87, "passiva": 0.02, "reflexiva": 0.11}}, "exemplos_textuais": {"passado": ["Dormi mal"], "presente": ["Eu fico pensando"], "futuro": ["vou tentar sair mais cedo"], "voz_passiva": ["fui chamado de novo"]}, "analise_contextual": {"descricao_geral": "Passado e presente próximos; futuro pouco presente.", "padroes_observados": ["Futuro quase sempre perifrástico"], "significado_observado": "Relato do que aconteceu com pouca projeção adiante.", "comparacao_normativa": "Futuro abaixo de 10% das formas verbais."}}, "marcadores_morfologicos": {"metricas_quantitativas": {"pronomes_pessoais": {"primeira_pessoa": {"total": 268, "formas": {"eu": 171, "me": 52, "meu": 18, "minha": 21, "mim": 6, "comigo": 0}}, "segunda_pessoa": {"total": 34, "formas": {"voce": 26, "te": 5, "seu": 2, "sua": 1, "ti": 0, "contigo": 0}}, "terceira_pessoa": {"total": 100, "formas": {"ele": 31, "ela": 44, "eles": 12, "elas": 3, "dele": 4, "dela": 6}}}, "distribuicao_proporcional": {"primeira_pessoa": 0.67, "segunda_pessoa": 0.08, "terceira_pessoa": 0.25}, "densidade_primeira_pessoa": 0.084}, "exemplos_textuais": ["Eu fico pensando", "minha irmã me ligou"], "analise_contextual": {"descricao_geral": "Primeira pessoa domina os pronomes.", "padroes_observados": ["'ela' refere-se quase sempre à irmã"], "significado_observado": "Foco no próprio relato com uma figura de terceira pessoa recorrente.", "comparacao_normativa": "Esperado em entrevista sobre a própria rotina."}}}, "semantica": {"diversidade_lexical": {"metricas_quantitativas": {"total_tokens": 3180, "total_types": 1034, "type_token_ratio": 0.33, "hapax_legomena": 612, "palavras_unicas_excluindo_stopwords": 820}, "analise_contextual": {"descricao_geral": "TTR de 0.33, logo abaixo da faixa típica.", "padroes_observados": ["Repetição de 'cansado' e 'pesado'"], "significado_observado": "Vocabulário concentrado em poucos campos.", "comparacao_normativa": "Faixa típica 0.35–0.55; amostras longas tendem a TTR menor."}}, "campos_semanticos": {"metricas_quantitativas": {"topicos_principais": ["trabalho", "sono", "família", "rotina"], "densidade_por_campo": {"emocoes": 0.041, "cognicao": 0.036, "saude": 0.028, "social": 0.052, "tempo": 0.047, "espacial": 0.018, "outros": 0.778}}, "exemplos_por_campo": {"emocoes": ["medo"], "cognicao": ["fico pensando"], "saude": ["dormi mal"], "social": ["minha irmã"], "tempo": ["depois das nove"], "espacial": ["em casa"]}, "analise_contextual": {"descricao_geral": "Campos social e temporal são os mais densos.", "padroes_observados": ["Tempo aparece ligado a horários de trabalho"], "significado_observado": "Rotina organizada pelo relógio do trabalho.", "consideracoes_contextuais": "O tema foi proposto pelo entrevistador."}}, "polaridade_emocional": {"metricas_quantitativas": {"palavras_positivas": [{"palavra": "bom", "freq": 14, "intensidade": 0.4}, {"palavra": "tranquilo", "freq": 6, "intensidade": 0.5}, {"palavra": "gostei", "freq": 4, "intensidade": 0.6}, {"palavra": "alívio", "freq": 2, "intensidade": 0.7}], "palavras_negativas": [{"palavra": "cansado", "freq": 11, "intensidade": 0.6}, {"palavra": "difícil", "freq": 9, "intensidade": 0.6}, {"palavra": "chato", "freq": 6, "intensidade": 0.4}, {"palavra": "medo", "freq": 5, "intensidade": 0.8}, {"palavra": "pesado", "freq": 4, "intensidade": 0.6}], "palavras_neutras": 3119, "score_valencia_agregado": -0.15, "intensidade_media_positiva": 0.5, "intensidade_media_negativa": 0.6, "balanco": {"total_positivas": 26, "total_negativas": 35, "razao_neg_pos": 1.35}}, "intensificadores_atenuadores": {"intensificadores": ["muito", "demais", "super"], "atenuadores": ["meio", "um pouco", "acho que"]}, "analise_contextual": {"descricao_geral": "Valência levemente negativa.", "padroes_observados": ["Negativas concentradas em trabalho e sono"], "significado_observado": "Desconforto localizado, não difuso.", "comparacao_normativa": "Próximo do neutro.", "consideracoes_contextuais": "Positivas aparecem ao falar da irmã."}}, "densidade_conteudo": {"metricas_quantitativas": {"palavras_conteudo": 1430, "palavras_funcao": 1750, "razao_conteudo_funcao": 0.82}, "analise_contextual": {"descricao_geral": "Densidade média.", "significado_observado": "Fala informativa com muitos elementos de ligação.", "comparacao_normativa": "Dentro do esperado para fala oral."}}}, "coerencia_coesao": {"coesao_gramatical": {"metricas_quantitativas": {"conectivos": {"aditivos": {"palavras": ["e", "também", "além disso"], "count": 118}, "adversativos": {"palavras": ["mas", "só que", "porém"], "count": 47}, "causais": {"palavras": ["porque", "por causa"], "count": 39}, "temporais": {"palavras": ["quando", "depois", "antes"], "count": 31}, "conclusivos": {"palavras": ["então", "aí", "por isso"], "count": 14}}, "total_conectivos": 249, "densidade_conectivos": 0.078, "referenciacao": {"anaforas": [{"pronome": "ela", "antecedente_provavel": "irmã", "distancia_palavras": 6}], "num_anaforas": 58, "cadeias_referenciais": [{"entidade": "irmã", "mencoes": ["minha irmã", "ela", "a Ju"]}]}}, "exemplos_textuais": ["mas aí volta tudo de novo"], "analise_contextual": {"descricao_geral": "Coesão apoiada em aditivos e adversativos.", "padroes_observados": ["'mas aí' marca retorno ao problema"], "significado_observado": "Relato que avança e recua.", "comparacao_normativa": "Densidade de 0.078, no topo da faixa típica 0.03–0.08."}}, "coerencia_textual": {"metricas_quantitativas": {"score_coerencia_global": 0.71, "progressao_tematica": "linear com retornos ao tema do sono", "num_mudancas_topico_abruptas": 4}, "analise_contextual": {"descricao_geral": "Fio condutor mantido.", "padroes_observados": ["Quatro mudanças abruptas, todas para o sono"], "significado_observado": "O sono funciona como tema de retorno.", "comparacao_normativa": "Coerência boa para fala espontânea.", "consideracoes_contextuais": "Perguntas abertas permitem digressões."}}}, "pragmatica": {"atos_de_fala": {"metricas_quantitativas": {"assertivos": 214, "diretivos": 9, "comissivos": 12, "expressivos": 51, "total": 286, "proporcoes": {"assertivos": 0.75, "diretivos": 0.03, "expressivos": 0.18}}, "exemplos_por_tipo": {"assertivos": ["Saio às nove todo dia"], "expressivos": ["Que alívio quando ela ligou"]}, "analise_contextual": {"descricao_geral": "Assertivos dominam.", "padroes_observados": ["Comissivos aparecem no fim"], "significado_observado": "Relato com poucos compromissos.", "adequacao_ao_contexto": "Adequado a uma entrevista."}}, "modalizacao": {"metricas_quantitativas": {"marcadores_certeza": {"palavras": ["com certeza", "sempre", "nunca"], "count": 22}, "marcadores_incerteza": {"palavras": ["talvez", "acho", "não sei"], "count": 41}, "hedge_words": {"palavras": ["meio que", "tipo"], "count": 33}, "balanco_certeza_incerteza": -0.3}, "exemplos_textuais": ["acho que tá melhorando", "não sei se dá"], "analise_contextual": {"descricao_geral": "Incerteza supera certeza.", "padroes_observados": ["'sempre' e 'nunca' ligados ao trabalho"], "significado_observado": "Dúvida sobre si e certeza sobre o trabalho.", "comparacao_normativa": "Hedging acima do esperado."}}}, "consistencia_temporal": {"metricas_quantitativas": {"distribuicao_temporal_referencias": {"passado": 245, "presente": 213, "futuro": 40}, "proporcoes": {"passado": 0.49, "presente": 0.43, "futuro": 0.08}}, "linha_tempo_eventos": [{"evento": "mudança de setor", "timestamp_relativo": "há três meses"}, {"evento": "começou a dormir mal", "timestamp_relativo": "há dois meses"}, {"evento": "conversa com a irmã", "timestamp_relativo": "semana passada"}], "marcadores_temporais": {"absolutos": ["em agosto"], "relativos": ["semana passada", "depois das nove"], "frequencia": ["todo dia", "sempre"]}, "analise_contextual": {"descricao_geral": "Cronologia clara.", "padroes_observados": ["Eventos ancorados na mudança de setor"], "significado_observado": "Há um marco temporal organizador.", "coerencia_cronologica": "Sem contradições de ordem."}}, "fragmentacao_fluencia": {"metricas_quantitativas": {"disfluencias": {"false_starts": 27, "repeticoes_hesitantes": 19, "pausas_preenchidas": ["é", "né", "tipo", "assim"], "count_pausas_preenchidas": 88, "autocorrecoes": 14}, "completude_sintatica": {"sentencas_completas": 231, "sentencas_fragmentadas": 55, "proporcao_completas": 0.81}, "score_fluencia_geral": 0.68}, "exemplos_textuais": {"false_starts": ["eu ia — eu fui"], "fragmentos": ["e aquela coisa de"]}, "analise_contextual": {"descricao_geral": "Fluência moderada.", "padroes_observados": ["Disfluências sobem no tema sono"], "significado_observado": "Esforço maior nos trechos mais carregados.", "comparacao_normativa": "Disfluência dentro do comum na fala oral.", "consideracoes_contextuais": "Transcrição automática pode inflar fragmentos."}}, "complexidade_densidade": {"complexidade_lexical": {"metricas_quantitativas": {"palavras_unicas": 1034, "type_token_ratio": 0.33, "comprimento_medio_palavra": 4.6, "palavras_raras": 47}, "analise_contextual": {"descricao_geral": "Léxico cotidiano.", "significado_observado": "Poucas palavras raras.", "comparacao_normativa": "Comprimento médio típico do português falado."}}, "densidade_informacional": {"metricas_quantitativas": {"proposicoes_estimadas": 610, "proposicoes_por_sentenca": 2.13, "grau_elaboracao": "médio"}, "analise_contextual": {"descricao_geral": "Densidade média.", "padroes_observados": ["Narrativas mais densas que respostas diretas"], "significado_observado": "Elaboração depende do tema.", "comparacao_normativa": "Dentro de 1.5–3.0 proposições por sentença."}}}, "caracteristicas_prosodicas_textuais": {"metricas_quantitativas": {"marcadores_enfase": {"maiusculas": 0, "exclamacoes": 21, "interrogacoes": 18}, "pausas_marcadas": 64, "alongamentos": ["éééé", "nãããão"]}, "analise_contextual": {"descricao_geral": "Marcadores textuais moderados.", "significado_observado": "Ênfase concentrada em trechos sobre o trabalho."}}, "sintese_interpretativa": {"perfil_linguistico_geral": "Fala narrativa, coerente, com valência levemente negativa, muita primeira pessoa, pouco futuro e incerteza acima da certeza.", "achados_mais_salientes": ["Futuro em 8% das formas verbais", "Balanço certeza–incerteza de -0.30", "Sono como tema de retorno nas mudanças abruptas", "Positivas concentradas na irmã"], "padroes_integrados": ["Disfluência e negatividade sobem juntas no tema sono", "Certezas absolutas só sobre o trabalho"], "consideracoes_finais": "Exemplo fictício para demonstrar o painel.", "limitacoes_analise": ["Dados fictícios", "Sem áudio"]}}, "vdlp": {"metadata": {"falante_id": "FALANTE_EXEMPLO", "data_extracao": "2026-11-08T16:10:00-03:00", "versao_modelo": "exemplo fictício", "asl_utilizada": "EXEMPLO_FICTICIO_ASL.json"}, "dimensoes_espaco_mental": {"v1_valencia_emocional": {"score": -0.15, "escala": "[-1.0, +1.0] onde -1=muito negativo, 0=neutro, +1=muito positivo", "componentes_asl_usados": ["semantica.polaridade_emocional.metricas_quantitativas.score_valencia_agregado"], "calculo_explicito": "v₁ = score_valencia_agregado = -0.15", "evidencias_textuais": ["Dormi mal", "Que alívio quando ela ligou"], "valores_asl_extraidos": {"score_valencia_agregado": -0.15, "palavras_positivas_count": 26, "palavras_negativas_count": 35}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Positive/Negative Valence", "Circumplex Model", "PANAS"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Levemente negativa, concentrada em trabalho e sono."}, "v2_arousal_ativacao": {"score": 0.42, "escala": "[0.0, 1.0] onde 0=calmo/apático, 1=altamente ativado", "componentes_asl_usados": ["semantica.polaridade_emocional.metricas_quantitativas.intensidade_media_negativa", "caracteristicas_prosodicas_textuais.metricas_quantitativas.marcadores_enfase"], "calculo_explicito": "v₂ = 0.5×0.57 + 0.3×0.30 + 0.2×0.23 = 0.42", "evidencias_textuais": ["muito cansado"], "valores_asl_extraidos": {"intensidade_media": 0.57, "densidade_intensificadores": 0.3, "marcadores_enfase": 0.23}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Arousal/Regulatory Systems", "Circumplex Model"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Ativação moderada."}, "v3_coerencia_narrativa": {"score": 0.57, "escala": "[0.0, 1.0] onde 0=incoerente, 1=perfeitamente coerente", "componentes_asl_usados": ["coerencia_coesao.coerencia_textual.metricas_quantitativas.score_coerencia_global", "fragmentacao_fluencia.metricas_quantitativas.score_fluencia_geral", "coerencia_coesao.coesao_gramatical.metricas_quantitativas.densidade_conectivos"], "calculo_explicito": "v₃ = 0.5×0.71 + 0.3×(1−0.32) + 0.2×0.078 = 0.57", "evidencias_textuais": ["mas aí volta tudo de novo"], "valores_asl_extraidos": {"coerencia_global": 0.71, "fragmentacao": 0.32, "densidade_conectivos": 0.078}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Cognitive Systems", "HiTOP Thought Disorder"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Fio condutor mantido com retornos ao sono."}, "v4_complexidade_sintatica": {"score": 0.42, "escala": "[0.0, 1.0] onde 0=muito simples, 1=altamente complexa", "componentes_asl_usados": ["morfossintaxe.estrutura_sintatica.metricas_quantitativas.profundidade_sintatica_media", "semantica.diversidade_lexical.metricas_quantitativas.type_token_ratio"], "calculo_explicito": "v₄ = 0.4×(2.8/5) + 0.3×0.31 + 0.3×0.33 = 0.42", "evidencias_textuais": ["Quando eu chego em casa depois das nove eu fico pensando no que ficou pra trás"], "valores_asl_extraidos": {"profundidade_sintatica_media": 2.8, "proporcao_complexas": 0.31, "TTR": 0.33}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Language", "Big5-Openness"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Complexidade média."}, "v5_orientacao_temporal": {"passado": 0.49, "presente": 0.43, "futuro": 0.08, "escala": "Coordenadas baricêntricas onde passado + presente + futuro = 1.0", "orientacao_dominante": "passado", "componentes_asl_usados": ["morfossintaxe.conjugacao_verbal.metricas_quantitativas.tempos_proporcionais"], "calculo_explicito": "v₅ = (0.49, 0.43, 0.08) dos tempos verbais proporcionais", "evidencias_textuais": ["Dormi mal", "vou tentar sair mais cedo"], "valores_asl_extraidos": {"passado_total": 0.49, "presente": 0.43, "futuro_total": 0.08}, "mapeamento_framework": {"frameworks_validadores": ["CBT Theory", "HiTOP"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Pouca projeção para o futuro."}, "v6_densidade_autorreferencia": {"score": 0.58, "escala": "[0.0, 1.0] onde 0=nenhuma, 1=totalmente autorreferencial", "componentes_asl_usados": ["morfossintaxe.marcadores_morfologicos.metricas_quantitativas.distribuicao_proporcional.primeira_pessoa"], "calculo_explicito": "Exemplo fictício: 0.67 de primeira pessoa entre os pronomes, ajustado pelo contexto de entrevista = 0.58", "evidencias_textuais": ["Eu fico pensando"], "valores_asl_extraidos": {"primeira_pessoa_proporcional": 0.67, "densidade_primeira_pessoa": 0.084}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Self-Perception", "HiTOP Internalizing"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Autorreferência alta para o contexto."}, "v7_orientacao_social": {"score": 0.41, "escala": "[0.0, 1.0] onde 0=sem referências sociais, 1=centrada em relações", "componentes_asl_usados": ["semantica.campos_semanticos.metricas_quantitativas.densidade_por_campo.social"], "calculo_explicito": "Exemplo fictício: combinação de 2ª/3ª pessoa (0.33), campo social e diretivos = 0.41", "evidencias_textuais": ["minha irmã me ligou"], "valores_asl_extraidos": {"densidade_2a_3a": 0.33, "densidade_campo_social": 0.052, "proporcao_diretivos": 0.03}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Social Processes", "PERMA Relationships"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Uma relação central, a irmã."}, "v8_flexibilidade_cognitiva": {"score": 0.47, "escala": "[0.0, 1.0] onde 0=rígido/repetitivo, 1=altamente flexível", "componentes_asl_usados": ["semantica.diversidade_lexical.metricas_quantitativas.type_token_ratio"], "calculo_explicito": "v₈ = 0.4×0.33 + 0.3×0.6 + 0.2×0.19 + 0.1×0.6 = 0.41 → ajustado 0.47 (exemplo)", "evidencias_textuais": ["mas aí volta tudo de novo"], "valores_asl_extraidos": {"TTR": 0.33, "diversidade_topicos": 0.6, "proporcao_adversativos": 0.19}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Cognitive Control", "Big5-Openness"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Flexibilidade média."}, "v9_senso_agencia": {"score": 0.52, "escala": "[0.0, 1.0] onde 0=passivo, 1=altamente agente", "componentes_asl_usados": ["morfossintaxe.conjugacao_verbal.metricas_quantitativas.vozes_proporcionais.ativa", "pragmatica.atos_de_fala.metricas_quantitativas.comissivos"], "calculo_explicito": "v₉ = 0.4×0.87 + 0.3×0.35 + 0.2×0.04 + 0.1×0.35 = 0.50 → 0.52", "evidencias_textuais": ["vou tentar sair mais cedo"], "valores_asl_extraidos": {"proporcao_voz_ativa": 0.87, "verbos_acao": 0.35, "proporcao_comissivos": 0.04}, "mapeamento_framework": {"frameworks_validadores": ["Locus of Control", "PERMA Accomplishment"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Agência preservada, pouco comprometida em ações."}, "v10_fragmentacao_discurso": {"score": 0.32, "escala": "[0.0, 1.0] onde 0=fluente, 1=altamente fragmentado", "componentes_asl_usados": ["fragmentacao_fluencia.metricas_quantitativas.score_fluencia_geral"], "calculo_explicito": "v₁₀ = 1 − 0.68 = 0.32", "evidencias_textuais": ["e aquela coisa de"], "valores_asl_extraidos": {"score_fluencia_geral": 0.68}, "mapeamento_framework": {"frameworks_validadores": ["HiTOP Thought Disorder"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Fragmentação baixa a moderada."}, "v11_densidade_ideias": {"score": 0.63, "escala": "[0.0, 1.0] onde 0=fala vazia, 1=máxima densidade informacional", "componentes_asl_usados": ["semantica.densidade_conteudo.metricas_quantitativas.razao_conteudo_funcao", "complexidade_densidade.densidade_informacional.metricas_quantitativas.proposicoes_por_sentenca"], "calculo_explicito": "v₁₁ = 0.6×0.82 + 0.4×(2.13/3) = 0.78 → limitado pelo exemplo a 0.63", "evidencias_textuais": ["Saio às nove todo dia"], "valores_asl_extraidos": {"razao_conteudo_funcao": 0.82, "proposicoes_por_sentenca": 2.13}, "mapeamento_framework": {"frameworks_validadores": ["Nun Study", "RDoC Language"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Densidade média-alta."}, "v12_certeza_incerteza": {"score": -0.3, "escala": "[-1.0, +1.0] onde -1=extrema incerteza, 0=neutro, +1=extrema certeza", "componentes_asl_usados": ["pragmatica.modalizacao.metricas_quantitativas.balanco_certeza_incerteza"], "calculo_explicito": "v₁₂ = balanco_certeza_incerteza = -0.30", "evidencias_textuais": ["acho que tá melhorando", "não sei se dá"], "valores_asl_extraidos": {"balanco_certeza_incerteza": -0.3}, "mapeamento_framework": {"frameworks_validadores": ["Big5-Neuroticism", "HiTOP Internalizing"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Mais dúvida que convicção."}, "v13_padroes_conectividade": {"score": 0.54, "escala": "[0.0, 1.0] onde 0=sem conexões lógicas, 1=alta densidade", "componentes_asl_usados": ["coerencia_coesao.coesao_gramatical.metricas_quantitativas.densidade_conectivos"], "calculo_explicito": "Exemplo fictício: densidade 0.078 normalizada pela faixa típica (0.03–0.08) e pela variedade de tipos = 0.54", "evidencias_textuais": ["porque eu saio tarde"], "valores_asl_extraidos": {"densidade_conectivos": 0.078}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Cognitive Control"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Conectividade média."}, "v14_comunicacao_pragmatica": {"score": 0.78, "escala": "[0.0, 1.0] onde 0=pragmaticamente inadequada, 1=totalmente adequada", "componentes_asl_usados": ["pragmatica.atos_de_fala"], "calculo_explicito": "Avaliação qualitativa: os quatro tipos de ato presentes e adequação ao contexto = 0.78", "evidencias_textuais": ["Que alívio quando ela ligou"], "valores_asl_extraidos": {"tipos_presentes": 4}, "mapeamento_framework": {"frameworks_validadores": ["RDoC Social Communication"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Dados fictícios"], "observacoes_qualitativas": "Adequada ao contexto."}, "v15_prosodia_emocional": {"aplicavel": true, "score": 0.36, "escala": "[0.0, 1.0] ou N/A", "componentes_asl_usados": ["caracteristicas_prosodicas_textuais.metricas_quantitativas.marcadores_enfase"], "calculo_explicito": "Densidade de marcadores normalizada = 0.36", "evidencias_textuais": ["nãããão"], "valores_asl_extraidos": {"exclamacoes": 21, "pausas_marcadas": 64}, "mapeamento_framework": {"frameworks_validadores": ["Circumplex Model"], "constructo_teorico": "Ver framework VDLP.", "alinhamento": "Exemplo fictício."}, "limitacoes": ["Sem áudio", "Dados fictícios"], "observacoes_qualitativas": "Ênfase moderada."}}, "mapeamento_global": {"dimensoes_mapeamento_direto": ["v1", "v5", "v6", "v11", "v12", "v13"], "dimensoes_mapeamento_composto": ["v2", "v3", "v4", "v7", "v8", "v9"], "dimensoes_mapeamento_qualitativo": ["v14"], "dimensoes_mapeamento_limitado": ["v15"], "componentes_asl_mais_utilizados": ["semantica.diversidade_lexical", "fragmentacao_fluencia"], "cobertura_asl": "Exemplo fictício: 8 de 8 domínios usados."}, "validacao_cruzada": {"consistencia_interna": {"v1_v2_alinhamento": "Valência levemente negativa com ativação moderada.", "v3_v10_inversa": "Coerência 0.57 e fragmentação 0.32: inversas, como esperado.", "v6_v7_balanco": "Autorreferência acima da orientação social.", "v4_v11_covariacao": "Densidade de ideias acima da complexidade sintática.", "v9_v12_alinhamento": "Agência média com incerteza: merece atenção.", "outras_verificacoes": ["v₃ e v₁₃ co-variam"]}, "alertas": ["v₉ (0.52) com v₁₂ negativo (-0.30): agência sem convicção"]}, "perfil_dimensional_integrativo": {"resumo_executivo": "Perfil com valência levemente negativa, orientação ao passado e ao presente, autorreferência acima da orientação social e incerteza epistêmica. Coerência e pragmática preservadas.", "padrao_dimensional_dominante": "autorreferência alta com pouca projeção ao futuro e incerteza", "dimensoes_salientes": ["v5", "v6", "v12", "v14"], "interpretacao_integrada": "Exemplo fictício.", "comparacao_normativa_global": "Exemplo fictício.", "limitacoes_gerais": ["Dados fictícios"], "recomendacoes": ["Comparar v₅ e v₁₂ em próximas análises"]}}, "gem": {"gem": {"aje": [{"event_id": "E1_SONO_INTERROMPIDO", "timestamp_audio": 120, "speaker": "Falante 2", "literal_text": "Dormi mal. Acordo três, quatro vezes.", "semantic_summary": "Relata sono interrompido nas últimas semanas.", "dimensional_properties": {"emotional_intensity": 0.55, "cognitive_complexity": 0.3, "temporal_significance": 0.7, "semantic_centrality": 0.6, "relational_density": 0.35, "novelty_score": 0.3, "coherence": 0.7, "affective_valence": -0.55, "arousal_level": 0.5, "certainty": 0.6, "agency": 0.3, "abstraction_level": 0.25}, "paralinguistic_context": {"dominant_emotion": "cansaço", "emotion_distribution": {"cansaço": 0.6, "tristeza": 0.3, "neutra": 0.1}}, "relational_vectors": [{"target_event_id": "E3_NAO_DESLIGA", "influence_magnitude": 0.7, "temporal_lag": 660, "directionality": "bidirectional", "causal_strength": 0.6, "semantic_similarity": 0.7}]}, {"event_id": "E2_MUDANCA_SETOR", "timestamp_audio": 410, "speaker": "Falante 2", "literal_text": "Desde que me mudaram de setor eu saio às nove todo dia.", "semantic_summary": "Marca a mudança de setor como início da sobrecarga.", "dimensional_properties": {"emotional_intensity": 0.48, "cognitive_complexity": 0.45, "temporal_significance": 0.85, "semantic_centrality": 0.75, "relational_density": 0.4, "novelty_score": 0.4, "coherence": 0.8, "affective_valence": -0.4, "arousal_level": 0.45, "certainty": 0.8, "agency": 0.35, "abstraction_level": 0.35}, "paralinguistic_context": {"dominant_emotion": "frustração", "emotion_distribution": {"frustração": 0.5, "cansaço": 0.3, "neutra": 0.2}}, "relational_vectors": [{"target_event_id": "E4_SEMPRE_EU", "influence_magnitude": 0.75, "temporal_lag": 620, "directionality": "causal", "causal_strength": 0.7, "semantic_similarity": 0.6}, {"target_event_id": "E3_NAO_DESLIGA", "influence_magnitude": 0.6, "temporal_lag": 370, "directionality": "causal", "causal_strength": 0.55, "semantic_similarity": 0.5}]}, {"event_id": "E3_NAO_DESLIGA", "timestamp_audio": 780, "speaker": "Falante 2", "literal_text": "Quando eu chego em casa eu fico pensando no que ficou pra trás e aí não consigo desligar.", "semantic_summary": "Descreve ruminação noturna ligada ao trabalho.", "dimensional_properties": {"emotional_intensity": 0.62, "cognitive_complexity": 0.55, "temporal_significance": 0.6, "semantic_centrality": 0.7, "relational_density": 0.3, "novelty_score": 0.35, "coherence": 0.65, "affective_valence": -0.6, "arousal_level": 0.65, "certainty": 0.4, "agency": 0.2, "abstraction_level": 0.45}, "paralinguistic_context": {"dominant_emotion": "ansiedade", "emotion_distribution": {"ansiedade": 0.6, "cansaço": 0.3, "neutra": 0.1}}, "relational_vectors": [{"target_event_id": "E1_SONO_INTERROMPIDO", "influence_magnitude": 0.7, "temporal_lag": -660, "directionality": "bidirectional", "causal_strength": 0.6, "semantic_similarity": 0.7}]}, {"event_id": "E4_SEMPRE_EU", "timestamp_audio": 1030, "speaker": "Falante 2", "literal_text": "Sempre sobra pra mim, nunca tem outra pessoa.", "semantic_summary": "Generalização sobre a distribuição das tarefas.", "dimensional_properties": {"emotional_intensity": 0.66, "cognitive_complexity": 0.35, "temporal_significance": 0.5, "semantic_centrality": 0.65, "relational_density": 0.45, "novelty_score": 0.25, "coherence": 0.6, "affective_valence": -0.65, "arousal_level": 0.7, "certainty": 0.85, "agency": 0.25, "abstraction_level": 0.3}, "paralinguistic_context": {"dominant_emotion": "raiva", "emotion_distribution": {"raiva": 0.5, "frustração": 0.4, "neutra": 0.1}}, "relational_vectors": [{"target_event_id": "E6_SEM_TEMPO_AMIGOS", "influence_magnitude": 0.55, "temporal_lag": 690, "directionality": "causal", "causal_strength": 0.5, "semantic_similarity": 0.4}]}, {"event_id": "E5_IRMA_LIGOU", "timestamp_audio": 1390, "speaker": "Falante 2", "literal_text": "Que alívio quando ela ligou, a gente ficou uma hora conversando.", "semantic_summary": "Contato com a irmã como momento de alívio.", "dimensional_properties": {"emotional_intensity": 0.58, "cognitive_complexity": 0.4, "temporal_significance": 0.55, "semantic_centrality": 0.55, "relational_density": 0.8, "novelty_score": 0.45, "coherence": 0.8, "affective_valence": 0.65, "arousal_level": 0.5, "certainty": 0.65, "agency": 0.55, "abstraction_level": 0.3}, "paralinguistic_context": {"dominant_emotion": "alívio", "emotion_distribution": {"alívio": 0.7, "alegria": 0.2, "neutra": 0.1}}, "relational_vectors": [{"target_event_id": "E7_ELA_PERGUNTOU", "influence_magnitude": 0.65, "temporal_lag": 620, "directionality": "correlational", "causal_strength": 0.45, "semantic_similarity": 0.6}]}, {"event_id": "E6_SEM_TEMPO_AMIGOS", "timestamp_audio": 1720, "speaker": "Falante 2", "literal_text": "Faz tempo que eu não vejo ninguém, não dá tempo.", "semantic_summary": "Afastamento social atribuído à falta de tempo.", "dimensional_properties": {"emotional_intensity": 0.45, "cognitive_complexity": 0.3, "temporal_significance": 0.55, "semantic_centrality": 0.5, "relational_density": 0.6, "novelty_score": 0.3, "coherence": 0.7, "affective_valence": -0.45, "arousal_level": 0.35, "certainty": 0.55, "agency": 0.25, "abstraction_level": 0.3}, "paralinguistic_context": {"dominant_emotion": "tristeza", "emotion_distribution": {"tristeza": 0.6, "cansaço": 0.3, "neutra": 0.1}}, "relational_vectors": [{"target_event_id": "E5_IRMA_LIGOU", "influence_magnitude": 0.4, "temporal_lag": -330, "directionality": "inhibitory", "causal_strength": 0.3, "semantic_similarity": 0.35}]}, {"event_id": "E7_ELA_PERGUNTOU", "timestamp_audio": 2010, "speaker": "Falante 2", "literal_text": "Ela me perguntou se eu tava dormindo e eu falei a verdade pela primeira vez.", "semantic_summary": "Abertura sobre o sono para a irmã.", "dimensional_properties": {"emotional_intensity": 0.52, "cognitive_complexity": 0.5, "temporal_significance": 0.6, "semantic_centrality": 0.65, "relational_density": 0.75, "novelty_score": 0.7, "coherence": 0.75, "affective_valence": 0.3, "arousal_level": 0.45, "certainty": 0.6, "agency": 0.6, "abstraction_level": 0.4}, "paralinguistic_context": {"dominant_emotion": "ambivalência", "emotion_distribution": {"ambivalência": 0.5, "alívio": 0.4, "neutra": 0.1}}, "relational_vectors": [{"target_event_id": "E1_SONO_INTERROMPIDO", "influence_magnitude": 0.5, "temporal_lag": -1890, "directionality": "correlational", "causal_strength": 0.35, "semantic_similarity": 0.55}]}, {"event_id": "E8_PROJETO_ANTIGO", "timestamp_audio": 2380, "speaker": "Falante 2", "literal_text": "Talvez eu volte a desenhar, eu gostava muito, era meu.", "semantic_summary": "Retomada possível de uma atividade própria.", "dimensional_properties": {"emotional_intensity": 0.5, "cognitive_complexity": 0.55, "temporal_significance": 0.4, "semantic_centrality": 0.55, "relational_density": 0.3, "novelty_score": 0.85, "coherence": 0.7, "affective_valence": 0.55, "arousal_level": 0.4, "certainty": 0.25, "agency": 0.6, "abstraction_level": 0.55}, "paralinguistic_context": {"dominant_emotion": "esperança", "emotion_distribution": {"esperança": 0.6, "ambivalência": 0.3, "neutra": 0.1}}, "relational_vectors": [{"target_event_id": "E2_MUDANCA_SETOR", "influence_magnitude": 0.45, "temporal_lag": -1970, "directionality": "inhibitory", "causal_strength": 0.35, "semantic_similarity": 0.3}]}], "ire": [{"cluster_id": "C1_SONO_FRAGMENTADO", "events": ["E1_SONO_INTERROMPIDO", "E3_NAO_DESLIGA"], "semantic_centrality": 0.72, "relational_density": 0.7, "novelty_score": 0.3, "emergent_properties": {"coherence": 0.78, "hiTOP_spectrum": "Internalizing"}, "inter_cluster_edges": [{"source_cluster": "C1_SONO_FRAGMENTADO", "target_cluster": "C2_SOBRECARGA_TRABALHO", "causal_strength": 0.55, "semantic_similarity": 0.5}]}, {"cluster_id": "C2_SOBRECARGA_TRABALHO", "events": ["E2_MUDANCA_SETOR", "E4_SEMPRE_EU", "E6_SEM_TEMPO_AMIGOS"], "semantic_centrality": 0.8, "relational_density": 0.62, "novelty_score": 0.25, "emergent_properties": {"coherence": 0.74, "hiTOP_spectrum": "Internalizing"}, "inter_cluster_edges": [{"source_cluster": "C2_SOBRECARGA_TRABALHO", "target_cluster": "C1_SONO_FRAGMENTADO", "causal_strength": 0.7, "semantic_similarity": 0.5}, {"source_cluster": "C2_SOBRECARGA_TRABALHO", "target_cluster": "C3_VINCULO_IRMA", "causal_strength": 0.35, "semantic_similarity": 0.3}]}, {"cluster_id": "C3_VINCULO_IRMA", "events": ["E5_IRMA_LIGOU", "E7_ELA_PERGUNTOU"], "semantic_centrality": 0.58, "relational_density": 0.68, "novelty_score": 0.55, "emergent_properties": {"coherence": 0.8, "hiTOP_spectrum": "None/Subthreshold"}, "inter_cluster_edges": [{"source_cluster": "C3_VINCULO_IRMA", "target_cluster": "C1_SONO_FRAGMENTADO", "causal_strength": 0.4, "semantic_similarity": 0.45}]}, {"cluster_id": "C4_PROJETO_PROPRIO", "events": ["E8_PROJETO_ANTIGO"], "semantic_centrality": 0.4, "relational_density": 0.3, "novelty_score": 0.85, "emergent_properties": {"coherence": 0.7, "hiTOP_spectrum": "None/Subthreshold"}, "inter_cluster_edges": [{"source_cluster": "C4_PROJETO_PROPRIO", "target_cluster": "C2_SOBRECARGA_TRABALHO", "causal_strength": 0.3, "semantic_similarity": 0.25}]}], "e": [{"flow_id": "F1_SOBRECARGA_PARA_INSONIA", "description": "A mudança de setor e a generalização 'sempre sobra pra mim' convergem para o sono fragmentado.", "source_events": ["E2_MUDANCA_SETOR", "E4_SEMPRE_EU"], "target_clusters": ["C1_SONO_FRAGMENTADO"], "causal_strength": 0.72, "directionality": "convergent", "emergent_properties": {"trajectory_coherence": 0.78, "attractor_stability": 0.7}, "mapped_dimensions": {"v1_valencia": -0.5, "v5_temporal_distribution": "0.55 passado, 0.40 presente, 0.05 futuro", "v9_agencia": 0.3, "v7_social": 0.25, "narrative": "Sobrecarga diurna que se prolonga na noite."}}, {"flow_id": "F2_ISOLAMENTO_CICLICO", "description": "Ruminação noturna e falta de tempo alimentam o afastamento, que reforça a sobrecarga.", "source_events": ["E3_NAO_DESLIGA", "E6_SEM_TEMPO_AMIGOS"], "target_clusters": ["C2_SOBRECARGA_TRABALHO", "C1_SONO_FRAGMENTADO"], "causal_strength": 0.6, "directionality": "cyclic", "emergent_properties": {"trajectory_coherence": 0.65, "attractor_stability": 0.62}, "mapped_dimensions": {"v1_valencia": -0.5, "v5_temporal_distribution": "0.45 passado, 0.50 presente, 0.05 futuro", "v9_agencia": 0.25, "v7_social": 0.3, "narrative": "Ciclo de afastamento e sobrecarga."}}, {"flow_id": "F3_APOIO_RELACIONAL", "description": "O contato com a irmã abre espaço para falar do sono.", "source_events": ["E5_IRMA_LIGOU", "E7_ELA_PERGUNTOU"], "target_clusters": ["C3_VINCULO_IRMA"], "causal_strength": 0.55, "directionality": "unidirectional", "emergent_properties": {"trajectory_coherence": 0.72, "attractor_stability": 0.48}, "mapped_dimensions": {"v1_valencia": 0.45, "v5_temporal_distribution": "0.40 passado, 0.50 presente, 0.10 futuro", "v9_agencia": 0.55, "v7_social": 0.75, "narrative": "Vínculo que sustenta abertura."}}], "epe": [{"pathway_id": "EPE_1_RITMO_PROPRIO", "description": "A vontade de voltar a desenhar (E8) pode funcionar como contraponto ao 'sempre sobra pra mim' (E4), criando um tempo que não pertence ao trabalho.", "source_friction_clusters": ["C2_SOBRECARGA_TRABALHO"], "leverage_clusters": ["C4_PROJETO_PROPRIO"], "key_leverage_events": ["E8_PROJETO_ANTIGO", "E4_SEMPRE_EU"], "required_conditions": "Um horário fixo fora do trabalho protegido na semana.", "emergenable_potential_score": 0.71}, {"pathway_id": "EPE_2_SONO_COMO_SINAL", "description": "A primeira conversa franca sobre o sono com a irmã (E7) pode tornar o sono um assunto partilhado em vez de solitário.", "source_friction_clusters": ["C1_SONO_FRAGMENTADO"], "leverage_clusters": ["C3_VINCULO_IRMA"], "key_leverage_events": ["E7_ELA_PERGUNTOU"], "required_conditions": "Continuidade dos contatos com a irmã.", "emergenable_potential_score": 0.58}, {"pathway_id": "EPE_3_DIVIDIR_TAREFAS", "description": "A experiência de alívio ao dividir com a irmã (E5) pode servir de referência para dividir tarefas no setor.", "source_friction_clusters": ["C2_SOBRECARGA_TRABALHO"], "leverage_clusters": ["C3_VINCULO_IRMA"], "key_leverage_events": ["E5_IRMA_LIGOU"], "required_conditions": "Nomear concretamente uma tarefa a delegar.", "emergenable_potential_score": 0.46}]}, "statistics": {"total_distinct_events": 8, "event_categories": {"revelação": 2, "escalação": 2, "insight": 1, "reconexão": 2, "decisão": 1}, "semantic_clusters": 4, "key_articulation_points": 2}, "cross_references": {"aje_to_ire_mappings": {"E1_SONO_INTERROMPIDO": "C1_SONO_FRAGMENTADO", "E3_NAO_DESLIGA": "C1_SONO_FRAGMENTADO", "E2_MUDANCA_SETOR": "C2_SOBRECARGA_TRABALHO", "E4_SEMPRE_EU": "C2_SOBRECARGA_TRABALHO", "E6_SEM_TEMPO_AMIGOS": "C2_SOBRECARGA_TRABALHO", "E5_IRMA_LIGOU": "C3_VINCULO_IRMA", "E7_ELA_PERGUNTOU": "C3_VINCULO_IRMA", "E8_PROJETO_ANTIGO": "C4_PROJETO_PROPRIO"}, "cluster_flow_relationships": {"C1_SONO_FRAGMENTADO": ["F1_SOBRECARGA_PARA_INSONIA", "F2_ISOLAMENTO_CICLICO"], "C2_SOBRECARGA_TRABALHO": ["F2_ISOLAMENTO_CICLICO"], "C3_VINCULO_IRMA": ["F3_APOIO_RELACIONAL"], "C4_PROJETO_PROPRIO": []}}, "key_insights": ["Exemplo fictício: o sono é o atrator para onde convergem os fluxos de sobrecarga.", "Exemplo fictício: a irmã é o único vínculo ativo e o ponto de maior abertura.", "Exemplo fictício: o futuro só aparece no projeto próprio (E8).", "Exemplo fictício: certezas absolutas aparecem só no tema trabalho (E4).", "Exemplo fictício: EPE_1 tem o maior potencial e depende de um horário protegido."]}}</script>
+<script>
+(function(){
+"use strict";
+const S = {asl:null, vdlp:null, gem:null, names:{}, demo:false};
+const $ = s => document.querySelector(s);
+
+/* ---------- utilidades ---------- */
+function g(o, path){ if(o==null) return null; let c=o; for(const p of path.split('.')){ if(c==null||typeof c!=='object') return null; c=c[p]; } return c===undefined?null:c; }
+function isNum(v){ return typeof v==='number' && isFinite(v); }
+function fmt(v,d){ if(!isNum(v)) return '—'; if(d===undefined) d = Number.isInteger(v)?0:2; return v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function pct(v){ return isNum(v)? (v*100).toLocaleString('pt-BR',{maximumFractionDigits:0})+'%' : '—'; }
+function el(tag, attrs, kids){
+  const n=document.createElement(tag);
+  if(attrs) for(const k in attrs){ const v=attrs[k]; if(v==null||v===false) continue;
+    if(k==='class') n.className=v; else if(k==='text') n.textContent=v; else if(k==='style') n.style.cssText=v;
+    else if(k.startsWith('on')) n.addEventListener(k.slice(2),v); else n.setAttribute(k,v===true?'':v); }
+  (kids||[]).forEach(c=>{ if(c==null||c===false) return; n.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return n;
+}
+function css(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function arr(v){ return Array.isArray(v)?v:[]; }
+function strs(v){ return arr(v).filter(x=>typeof x==='string' && x.trim()); }
+const CL = ['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
+
+/* ---------- tooltip ---------- */
+const tip=$('#tip');
+function showTip(ev, lines){
+  tip.textContent=''; lines.forEach((l,i)=>{ const d=el('div',{text:l}); if(i===0) d.style.fontWeight='600'; tip.appendChild(d); });
+  tip.style.opacity='1';
+  const r=tip.getBoundingClientRect(); let x=ev.clientX+12, y=ev.clientY+12;
+  if(x+r.width>innerWidth-8) x=ev.clientX-r.width-12; if(y+r.height>innerHeight-8) y=ev.clientY-r.height-12;
+  tip.style.left=Math.max(8,x)+'px'; tip.style.top=Math.max(8,y)+'px';
+}
+function hideTip(){ tip.style.opacity='0'; }
+function tipOn(sel, fn){ sel.on('mousemove',(ev,d)=>showTip(ev,fn(d))).on('mouseleave',hideTip); }
+
+/* ---------- painel lateral ---------- */
+function openSheet(nodes){
+  const sh=$('#sheet'); sh.textContent='';
+  sh.appendChild(el('button',{class:'btn close',type:'button',text:'Fechar',onclick:closeSheet}));
+  nodes.forEach(n=>n&&sh.appendChild(n)); sh.hidden=false; $('#sheet-back').hidden=false; sh.scrollTop=0; sh.querySelector('.close').focus();
+}
+function closeSheet(){ $('#sheet').hidden=true; $('#sheet-back').hidden=true; }
+$('#sheet-back').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+function listBlock(title, items, quote){
+  const it=strs(items); if(!it.length) return null;
+  return el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('span',{class:'eyebrow',text:title}),
+    quote? el('div',{style:'display:flex;flex-direction:column;gap:6px'}, it.map(t=>el('div',{class:'quote',text:t})))
+         : el('ul',{class:'list'}, it.map(t=>el('li',{text:t})))]);
+}
+function textBlock(title, t){ if(typeof t!=='string'||!t.trim()) return null; return el('div',{style:'display:flex;flex-direction:column;gap:4px'},[el('span',{class:'eyebrow',text:title}),el('p',{text:t})]); }
+function kvBlock(title, obj){
+  if(!obj||typeof obj!=='object') return null; const ks=Object.keys(obj); if(!ks.length) return null;
+  const box=el('div',{class:'kv'}); ks.forEach(k=>{ const v=obj[k]; box.appendChild(el('span',{class:'k',text:k})); box.appendChild(el('span',{class:'num',text: isNum(v)?fmt(v):(typeof v==='object'?JSON.stringify(v):String(v))})); });
+  return el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('span',{class:'eyebrow',text:title}),box]);
+}
+
+/* ---------- detecção e carregamento ---------- */
+function detect(o){
+  if(!o||typeof o!=='object') return null;
+  if(o.gem && (o.gem.aje||o.gem.ire)) return ['gem',o];
+  if(o.dimensoes_espaco_mental) return ['vdlp',o];
+  const a=o.linguistic_analysis||o.asl||o;
+  if(a.morfossintaxe||a.semantica||a.coerencia_coesao||a.sintese_interpretativa) return ['asl',a];
+  return null;
+}
+function ingest(obj, name){
+  const d=detect(obj); if(!d) return 'não reconheci a estrutura de '+name;
+  if(S.demo){ S.asl=S.vdlp=S.gem=null; S.names={}; S.demo=false; }
+  S[d[0]]=d[1]; S.names[d[0]]=name; return null;
+}
+function msg(t, err){ const m=$('#msg'); m.textContent=t||''; m.className='msg'+(err?' err':''); }
+async function readFiles(files){
+  const errs=[], ok=[];
+  for(const f of files){ try{ const txt=await f.text(); const e=ingest(JSON.parse(txt), f.name); e?errs.push(e):ok.push(f.name); }catch(_){ errs.push(f.name+' não é um JSON válido'); } }
+  msg((ok.length?'Carregado: '+ok.join(', ')+'. ':'')+(errs.length?errs.join('; ')+'.':''), errs.length && !ok.length);
+  renderAll();
+}
+$('#pick').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',e=>{ readFiles([...e.target.files]); e.target.value=''; });
+const ld=$('#loader');
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{ e.preventDefault(); ld.classList.add('drag'); }));
+['dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{ e.preventDefault(); if(t==='drop'||e.target===document.documentElement) ld.classList.remove('drag'); }));
+document.addEventListener('drop',e=>{ const f=[...(e.dataTransfer?.files||[])]; if(f.length) readFiles(f); });
+document.addEventListener('paste',e=>{
+  if(e.target.closest && e.target.closest('input,textarea')) return;
+  const t=e.clipboardData?.getData('text'); if(!t) return;
+  try{ const er=ingest(JSON.parse(t),'JSON colado'); msg(er||'JSON colado carregado.', !!er); renderAll(); }catch(_){ msg('O texto colado não é um JSON válido.', true); }
+});
+function loadDemo(){
+  const ex=JSON.parse($('#exemplos').textContent);
+  S.asl=detect(ex.asl)[1]; S.vdlp=ex.vdlp; S.gem=ex.gem; S.demo=true;
+  S.names={asl:'EXEMPLO_FICTICIO_ASL.json',vdlp:'EXEMPLO_FICTICIO_VDLP.json',gem:'EXEMPLO_FICTICIO_GEM.json'}; msg(''); renderAll();
+}
+$('#demo').addEventListener('click',loadDemo);
+$('#clear').addEventListener('click',()=>{ S.asl=S.vdlp=S.gem=null; S.names={}; S.demo=false; msg('Arquivos removidos da página.'); renderAll(); });
+
+/* ---------- abas ---------- */
+function route(){
+  const v=(location.hash||'').replace('#','')==='visual'?'visual':'painel';
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.view===v)));
+  $('#view-painel').hidden=v!=='painel'; $('#view-visual').hidden=v!=='visual';
+  renderAll();
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ location.hash=t.dataset.view; }));
+addEventListener('hashchange',route);
+
+/* ---------- dimensões VDLP ---------- */
+const DIMS=[
+ ['v1','v₁','Valência emocional','afetiva',[-1,1]],['v2','v₂','Arousal / ativação','afetiva',[0,1]],['v3','v₃','Coerência narrativa','afetiva',[0,1]],['v4','v₄','Complexidade sintática','afetiva',[0,1]],
+ ['v5','v₅','Orientação temporal','cognitiva','tri'],['v6','v₆','Autorreferência','cognitiva',[0,1]],['v7','v₇','Orientação social','cognitiva',[0,1]],['v8','v₈','Flexibilidade cognitiva','cognitiva',[0,1]],['v9','v₉','Senso de agência','cognitiva',[0,1]],
+ ['v10','v₁₀','Fragmentação do discurso','linguistica',[0,1]],['v11','v₁₁','Densidade de ideias','linguistica',[0,1]],['v12','v₁₂','Certeza / incerteza','linguistica',[-1,1]],['v13','v₁₃','Padrões de conectividade','linguistica',[0,1]],['v14','v₁₄','Comunicação pragmática','linguistica',[0,1]],['v15','v₁₅','Prosódia emocional','linguistica',[0,1]]];
+const META={afetiva:['Meta-afetiva','--afetiva'],cognitiva:['Meta-cognitiva','--cognitiva'],linguistica:['Meta-linguística','--linguistica']};
+function dimObj(code){ const d=g(S.vdlp,'dimensoes_espaco_mental'); if(!d) return null; const k=Object.keys(d).find(k=>k===code||k.startsWith(code+'_')); return k?d[k]:null; }
+function dimScore(code){ const o=dimObj(code); if(!o) return null; if(code==='v15' && o.aplicavel===false) return null; return isNum(o.score)?o.score:null; }
+
+/* ---------- gráficos ---------- */
+function W(node){ return Math.max(240, Math.floor(node.clientWidth||300)); }
+function svgIn(node, w, h){ return d3.select(node).append('svg').attr('width','100%').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img'); }
+
+function hbars(node, items, o){
+  o=o||{}; items=items.filter(d=>isNum(d.value)); if(!items.length){ node.appendChild(el('p',{class:'muted',text:'Sem valores.'})); return; }
+  const w=W(node), lw=Math.min(o.labelW||130, w*0.42), rh=o.rowH||24, h=items.length*rh+6;
+  const max=o.max!=null?o.max:d3.max(items,d=>d.value)||1;
+  const x=d3.scaleLinear().domain([0,max]).range([lw,w-48]);
+  const s=svgIn(node,w,h);
+  const r=s.selectAll('g').data(items).join('g').attr('transform',(d,i)=>`translate(0,${i*rh+3})`);
+  r.append('text').attr('x',lw-8).attr('y',rh/2).attr('dy','.35em').attr('text-anchor','end').style('fill','var(--muted)').style('font-size','12px').text(d=>d.label);
+  r.append('rect').attr('x',lw).attr('y',4).attr('height',rh-10).attr('width',w-48-lw).style('fill','var(--soft)').attr('rx',2);
+  r.append('rect').attr('x',lw).attr('y',4).attr('height',rh-10).attr('width',d=>Math.max(1,x(d.value)-lw)).style('fill',d=>`var(${d.color||'--accent'})`).attr('rx',2);
+  r.append('text').attr('x',d=>x(d.value)+6).attr('y',rh/2).attr('dy','.35em').attr('class','num').style('fill','var(--ink)').style('font-size','12px').text(d=>o.fmt?o.fmt(d.value):fmt(d.value));
+  tipOn(r,d=>[d.label, o.fmt?o.fmt(d.value):fmt(d.value)].concat(d.note?[d.note]:[]));
+}
+function stack(node, segs, o){
+  o=o||{}; segs=segs.filter(d=>isNum(d.value)&&d.value>0); if(!segs.length){ node.appendChild(el('p',{class:'muted',text:'Sem valores.'})); return; }
+  const w=W(node), h=30, tot=d3.sum(segs,d=>d.value); let acc=0;
+  const s=svgIn(node,w,h);
+  const r=s.selectAll('rect').data(segs).join('rect').attr('y',4).attr('height',22)
+    .attr('x',d=>{ const v=acc/tot*w; acc+=d.value; return v; }).attr('width',d=>Math.max(1,d.value/tot*w-1.5)).style('fill',(d,i)=>`var(${d.color||CL[i%8]})`);
+  tipOn(r,d=>[d.label, fmt(d.value)+(o.unit||'')+' · '+pct(d.value/tot)]);
+  const lg=el('div',{class:'legend'}); segs.forEach((d,i)=>lg.appendChild(el('span',{},[el('i',{style:`background:var(${d.color||CL[i%8]})`}), d.label+' '+pct(d.value/tot)])));
+  node.appendChild(lg);
+}
+function scaleBar(node, value, dom, o){
+  o=o||{}; const w=W(node), h=o.h||26, pad=8;
+  const x=d3.scaleLinear().domain(dom).range([pad,w-pad]).clamp(true); const s=svgIn(node,w,h);
+  s.append('rect').attr('x',pad).attr('y',h/2-3).attr('width',w-2*pad).attr('height',6).attr('rx',3).style('fill','var(--soft)');
+  if(o.norm) s.append('rect').attr('x',x(o.norm[0])).attr('y',h/2-3).attr('width',x(o.norm[1])-x(o.norm[0])).attr('height',6).style('fill','var(--accent-soft)').style('stroke','var(--accent)').style('stroke-width',.6);
+  if(dom[0]<0) s.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',h/2-7).attr('y2',h/2+7).style('stroke','var(--muted)');
+  if(isNum(value)){
+    if(dom[0]<0) s.append('rect').attr('x',Math.min(x(0),x(value))).attr('width',Math.abs(x(value)-x(0))).attr('y',h/2-3).attr('height',6).style('fill',`var(${o.color||'--accent'})`);
+    s.append('circle').attr('cx',x(value)).attr('cy',h/2).attr('r',5.5).style('fill',`var(${o.color||'--accent'})`).style('stroke','var(--panel)').style('stroke-width',2);
+  }
+}
+function radar(node, axes){
+  const w=W(node), h=Math.min(w,440), cx=w/2, cy=h/2, R=Math.min(w,h)/2-58, n=axes.length;
+  const s=svgIn(node,w,h), a=i=>-Math.PI/2+i*2*Math.PI/n;
+  [.25,.5,.75,1].forEach(t=>s.append('polygon').attr('points',axes.map((_,i)=>[cx+Math.cos(a(i))*R*t,cy+Math.sin(a(i))*R*t].join(',')).join(' ')).style('fill','none').style('stroke','var(--line)'));
+  [.5,1].forEach(t=>s.append('text').attr('x',cx+3).attr('y',cy-R*t-2).style('fill','var(--muted)').style('font-size','10px').text(fmt(t,1)));
+  axes.forEach((d,i)=>{
+    s.append('line').attr('x1',cx).attr('y1',cy).attr('x2',cx+Math.cos(a(i))*R).attr('y2',cy+Math.sin(a(i))*R).style('stroke','var(--line)');
+    const lx=cx+Math.cos(a(i))*(R+16), ly=cy+Math.sin(a(i))*(R+16), c=Math.cos(a(i));
+    s.append('text').attr('x',lx).attr('y',ly).attr('dy','.35em').attr('text-anchor',Math.abs(c)<.2?'middle':(c>0?'start':'end')).style('fill',`var(${META[d.meta][1]})`).style('font-size','11px').style('font-weight','600').text(d.code);
+  });
+  const pts=axes.map((d,i)=>isNum(d.value)?[cx+Math.cos(a(i))*R*d.value,cy+Math.sin(a(i))*R*d.value]:null);
+  const valid=pts.filter(Boolean);
+  if(valid.length>2) s.append('polygon').attr('points',valid.map(p=>p.join(',')).join(' ')).style('fill','var(--accent)').style('fill-opacity',.16).style('stroke','var(--accent)').style('stroke-width',1.6);
+  const dots=s.selectAll('circle.p').data(axes.map((d,i)=>({...d,p:pts[i]})).filter(d=>d.p)).join('circle').attr('cx',d=>d.p[0]).attr('cy',d=>d.p[1]).attr('r',4.5).style('fill',d=>`var(${META[d.meta][1]})`).style('cursor','pointer');
+  tipOn(dots,d=>[d.code+' '+d.name, 'radar: '+fmt(d.value)+(d.raw!==d.value?' · score original '+fmt(d.raw):'')]);
+  dots.on('click',(ev,d)=>openDim(d.key));
+}
+function ternary(node, p, pr, f){
+  const w=W(node), h=Math.min(w*0.85,330), side=Math.min(w-80,(h-50)/0.866), x0=(w-side)/2, y0=h-28;
+  const A=[x0,y0], B=[x0+side,y0], C=[x0+side/2,y0-side*0.866];
+  const s=svgIn(node,w,h);
+  for(let t=.25;t<1;t+=.25){ [[A,B,C],[B,C,A],[C,A,B]].forEach(([P,Q,R])=>{ const a=[P[0]+(R[0]-P[0])*t,P[1]+(R[1]-P[1])*t], b=[Q[0]+(R[0]-Q[0])*t,Q[1]+(R[1]-Q[1])*t]; s.append('line').attr('x1',a[0]).attr('y1',a[1]).attr('x2',b[0]).attr('y2',b[1]).style('stroke','var(--soft)'); }); }
+  s.append('polygon').attr('points',[A,B,C].map(q=>q.join(',')).join(' ')).style('fill','none').style('stroke','var(--line)');
+  s.append('text').attr('x',A[0]).attr('y',A[1]+18).attr('text-anchor','middle').style('fill','var(--ink)').style('font-size','12px').text('passado');
+  s.append('text').attr('x',B[0]).attr('y',B[1]+18).attr('text-anchor','middle').style('fill','var(--ink)').style('font-size','12px').text('presente');
+  s.append('text').attr('x',C[0]).attr('y',C[1]-8).attr('text-anchor','middle').style('fill','var(--ink)').style('font-size','12px').text('futuro');
+  s.append('circle').attr('cx',(A[0]+B[0]+C[0])/3).attr('cy',(A[1]+B[1]+C[1])/3).attr('r',2.5).style('fill','var(--muted)');
+  if([p,pr,f].every(isNum)){ const t=p+pr+f||1, a=p/t, b=pr/t, c=f/t;
+    const P=[a*A[0]+b*B[0]+c*C[0], a*A[1]+b*B[1]+c*C[1]];
+    const dot=s.append('circle').attr('cx',P[0]).attr('cy',P[1]).attr('r',7).style('fill','var(--cognitiva)').style('stroke','var(--panel)').style('stroke-width',2);
+    tipOn(dot,()=>['v₅ orientação temporal','passado '+fmt(p)+' · presente '+fmt(pr)+' · futuro '+fmt(f)]); }
+}
+function circumplex(node, v1, v2){
+  const w=W(node), h=Math.min(w,330), m=34, s=svgIn(node,w,h);
+  const x=d3.scaleLinear().domain([-1,1]).range([m,w-m]), y=d3.scaleLinear().domain([0,1]).range([h-m,m]);
+  s.append('rect').attr('x',m).attr('y',m).attr('width',w-2*m).attr('height',h-2*m).style('fill','none').style('stroke','var(--line)');
+  s.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',m).attr('y2',h-m).style('stroke','var(--line)');
+  s.append('line').attr('x1',m).attr('x2',w-m).attr('y1',y(.5)).attr('y2',y(.5)).style('stroke','var(--line)');
+  const lab=(t,xx,yy,an)=>s.append('text').attr('x',xx).attr('y',yy).attr('text-anchor',an||'middle').style('fill','var(--muted)').style('font-size','11px').text(t);
+  lab('valência −1',m,h-m+16,'start'); lab('+1',w-m,h-m+16,'end'); lab('v₁ valência',w/2,h-6);
+  lab('arousal 1',m+4,m-8,'start'); lab('0',m-6,h-m+4,'end');
+  lab('negativa · ativada',x(-.5),y(.95)); lab('positiva · ativada',x(.5),y(.95)); lab('negativa · calma',x(-.5),y(.05)); lab('positiva · calma',x(.5),y(.05));
+  if(isNum(v1)&&isNum(v2)){ const dot=s.append('circle').attr('cx',x(v1)).attr('cy',y(v2)).attr('r',7).style('fill','var(--afetiva)').style('stroke','var(--panel)').style('stroke-width',2);
+    tipOn(dot,()=>['Circumplexo (Russell)','v₁ '+fmt(v1)+' · v₂ '+fmt(v2)]); }
+}
+
+/* ---------- GEM ---------- */
+function gemParts(){
+  const G=g(S.gem,'gem')||{}; const aje=arr(G.aje), ire=arr(G.ire), e=arr(G.e), epe=arr(G.epe);
+  const cmap={}; ire.forEach(c=>arr(c.events).forEach(ev=>{ if(!(ev in cmap)) cmap[ev]=c.cluster_id; }));
+  const xr=g(S.gem,'cross_references.aje_to_ire_mappings')||{}; Object.keys(xr).forEach(k=>{ if(!(k in cmap)) cmap[k]=xr[k]; });
+  const ccol={}; ire.forEach((c,i)=>ccol[c.cluster_id]=CL[i%8]);
+  return {aje,ire,e,epe,cmap,ccol};
+}
+function openEvent(ev){
+  const P=gemParts(), c=P.cmap[ev.event_id];
+  openSheet([el('span',{class:'eyebrow',text:'.aje · evento'}),el('h2',{text:ev.event_id||'evento'}),
+    el('p',{class:'muted',text:[ev.speaker, isNum(ev.timestamp_audio)?('t = '+ev.timestamp_audio+' s'):null, c?('cluster '+c):null].filter(Boolean).join(' · ')}),
+    typeof ev.literal_text==='string'?el('div',{class:'quote',text:ev.literal_text}):null,
+    textBlock('Resumo semântico',ev.semantic_summary),
+    textBlock('Emoção dominante',g(ev,'paralinguistic_context.dominant_emotion')),
+    kvBlock('Distribuição emocional',g(ev,'paralinguistic_context.emotion_distribution')),
+    kvBlock('Propriedades dimensionais',ev.dimensional_properties),
+    arr(ev.relational_vectors).length?el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('span',{class:'eyebrow',text:'Vetores relacionais'}),
+      el('ul',{class:'list'},arr(ev.relational_vectors).map(r=>el('li',{text:`→ ${r.target_event_id} · ${r.directionality||''} · influência ${fmt(r.influence_magnitude)} · causal ${fmt(r.causal_strength)} · similaridade ${fmt(r.semantic_similarity)}`})))]):null]);
+}
+function openNode(kind, o){
+  if(kind==='aje') return openEvent(o);
+  if(kind==='ire') return openSheet([el('span',{class:'eyebrow',text:'.ire · cluster'}),el('h2',{text:o.cluster_id}),
+    kvBlock('Métricas',{semantic_centrality:o.semantic_centrality,relational_density:o.relational_density,novelty_score:o.novelty_score,coherence:g(o,'emergent_properties.coherence'),hiTOP_spectrum:g(o,'emergent_properties.hiTOP_spectrum')}),
+    listBlock('Eventos',o.events), arr(o.inter_cluster_edges).length?listBlock('Arestas entre clusters',arr(o.inter_cluster_edges).map(r=>`${r.source_cluster} → ${r.target_cluster} · causal ${fmt(r.causal_strength)} · similaridade ${fmt(r.semantic_similarity)}`)):null]);
+  if(kind==='e') return openSheet([el('span',{class:'eyebrow',text:'.e · fluxo euleriano'}),el('h2',{text:o.flow_id}),textBlock('Descrição',o.description),
+    kvBlock('Fluxo',{causal_strength:o.causal_strength,directionality:o.directionality,trajectory_coherence:g(o,'emergent_properties.trajectory_coherence'),attractor_stability:g(o,'emergent_properties.attractor_stability')}),
+    listBlock('Eventos de origem',o.source_events), listBlock('Clusters de destino',o.target_clusters), kvBlock('Dimensões mapeadas',o.mapped_dimensions)]);
+  if(kind==='epe') return openSheet([el('span',{class:'eyebrow',text:'.epe · caminho emergenável'}),el('h2',{text:o.pathway_id}),textBlock('Descrição',o.description),
+    kvBlock('Potencial',{emergenable_potential_score:o.emergenable_potential_score}), listBlock('Clusters de atrito',o.source_friction_clusters), listBlock('Clusters de alavancagem',o.leverage_clusters),
+    listBlock('Eventos-chave de alavancagem',o.key_leverage_events), textBlock('Condições necessárias',o.required_conditions)]);
+}
+function layered(node){
+  const P=gemParts(); const w=W(node);
+  const cols=[['aje','.aje eventos','--aje'],['ire','.ire clusters','--ire'],['e','.e fluxos','--e'],['epe','.epe caminhos','--epe']];
+  const order={}; P.ire.forEach((c,i)=>order[c.cluster_id]=i);
+  const aje=[...P.aje].sort((a,b)=>((order[P.cmap[a.event_id]]??99)-(order[P.cmap[b.event_id]]??99))||((a.timestamp_audio||0)-(b.timestamp_audio||0)));
+  const lists={aje:aje.map(o=>({id:o.event_id,o})), ire:P.ire.map(o=>({id:o.cluster_id,o})), e:P.e.map(o=>({id:o.flow_id,o})), epe:P.epe.map(o=>({id:o.pathway_id,o}))};
+  const rowH=w<600?30:34, maxN=Math.max(1,...Object.values(lists).map(l=>l.length)), top=28, h=top+maxN*rowH+10;
+  const narrow=w<700, colW=w/4, nodeW=Math.min(colW-14, narrow?colW-6:200);
+  const pos={}; cols.forEach(([k],ci)=>{ const L=lists[k], off=(maxN-L.length)*rowH/2; L.forEach((n,i)=>{ n.kind=k; n.x=ci*colW+(colW-nodeW)/2; n.y=top+off+i*rowH; pos[k+':'+n.id]=n; }); });
+  const links=[];
+  lists.aje.forEach(n=>{ const c=P.cmap[n.id]; if(c&&pos['ire:'+c]) links.push({a:n,b:pos['ire:'+c],t:'mem'}); });
+  P.e.forEach(f=>{ const fn=pos['e:'+f.flow_id];
+    arr(f.target_clusters).forEach(c=>{ if(pos['ire:'+c]) links.push({a:pos['ire:'+c],b:fn,t:'flow'}); });
+    arr(f.source_events).forEach(ev=>{ if(pos['aje:'+ev]) links.push({a:pos['aje:'+ev],b:fn,t:'src'}); }); });
+  P.epe.forEach(p=>{ const pn=pos['epe:'+p.pathway_id];
+    arr(p.source_friction_clusters).forEach(c=>{ if(pos['ire:'+c]) links.push({a:pos['ire:'+c],b:pn,t:'fric'}); });
+    arr(p.leverage_clusters).forEach(c=>{ if(pos['ire:'+c]) links.push({a:pos['ire:'+c],b:pn,t:'lev'}); });
+    arr(p.key_leverage_events).forEach(ev=>{ if(pos['aje:'+ev]) links.push({a:pos['aje:'+ev],b:pn,t:'key'}); }); });
+  const LT={mem:['pertence ao cluster','--line',1.4,''],flow:['cluster de destino do fluxo','--e',1.6,''],src:['evento de origem do fluxo','--e',1,'4 3'],fric:['cluster de atrito','--bad',1.8,''],lev:['cluster de alavancagem','--ok',1.8,''],key:['evento-chave de alavancagem','--epe',1,'2 3']};
+  const on=node._on||(node._on={mem:true,flow:true,src:false,fric:true,lev:true,key:false});
+  const tg=el('div',{class:'toggles'}); Object.keys(LT).forEach(k=>{ const id='lk-'+k;
+    const cb=el('input',{type:'checkbox',id}); cb.checked=on[k]; cb.addEventListener('change',()=>{ on[k]=cb.checked; node.textContent=''; layered(node); });
+    tg.appendChild(el('label',{for:id},[cb, el('i',{style:`display:inline-block;width:14px;height:0;border-top:2px ${LT[k][3]?'dashed':'solid'} var(${LT[k][1]})`}), LT[k][0]])); });
+  node.appendChild(tg);
+  const box=el('div',{style:'overflow-x:auto'}); node.appendChild(box);
+  const s=d3.select(box).append('svg').attr('width','100%').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label','Grafo em quatro camadas');
+  cols.forEach(([k,lab,c],ci)=>s.append('text').attr('x',ci*colW+colW/2).attr('y',14).attr('text-anchor','middle').style('fill',`var(${c})`).style('font-size','12px').style('font-weight','600').text(lab));
+  const L=links.filter(l=>on[l.t]);
+  const path=l=>{ const x1=l.a.x+nodeW, y1=l.a.y+rowH/2-3, x2=l.b.x, y2=l.b.y+rowH/2-3, mx=(x1+x2)/2; return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; };
+  const lk=s.append('g').selectAll('path').data(L).join('path').attr('d',path).style('fill','none').style('stroke',d=>`var(${LT[d.t][1]})`).style('stroke-width',d=>LT[d.t][2]).style('stroke-dasharray',d=>LT[d.t][3]||null).style('opacity',.75);
+  const nodes=Object.values(pos);
+  const ng=s.append('g').selectAll('g').data(nodes).join('g').attr('transform',d=>`translate(${d.x},${d.y})`).style('cursor','pointer').attr('tabindex',0).attr('role','button');
+  ng.append('rect').attr('width',nodeW).attr('height',rowH-6).attr('rx',5)
+    .style('fill',d=>d.kind==='aje'?`color-mix(in srgb, var(${P.ccol[P.cmap[d.id]]||'--c8'}) 16%, var(--panel))`:'var(--panel)')
+    .style('stroke',d=>d.kind==='aje'?`var(${P.ccol[P.cmap[d.id]]||'--c8'})`:`var(${cols.find(c=>c[0]===d.kind)[2]})`).style('stroke-width',d=>d.kind==='ire'?2:1.2);
+  if(!narrow) ng.filter(d=>d.kind==='ire').append('rect').attr('width',6).attr('height',rowH-6).attr('rx',2).style('fill',d=>`var(${P.ccol[d.id]})`);
+  const maxCh=Math.floor((nodeW-14)/6.4);
+  ng.append('text').attr('x',d=>d.kind==='ire'&&!narrow?12:7).attr('y',(rowH-6)/2).attr('dy','.35em').style('fill','var(--ink)').style('font-size',narrow?'10px':'11px').style('font-family','var(--f-mono)')
+    .text(d=>{ const t=d.id||''; return t.length>maxCh?t.slice(0,maxCh-1)+'…':t; });
+  ng.filter(d=>d.kind==='epe' && isNum(d.o.emergenable_potential_score)).append('rect').attr('y',rowH-9).attr('height',3).attr('width',d=>nodeW*d.o.emergenable_potential_score).style('fill','var(--epe)');
+  const near=d=>{ const s2=new Set([d]); L.forEach(l=>{ if(l.a===d) s2.add(l.b); if(l.b===d) s2.add(l.a); }); return s2; };
+  ng.on('mouseenter',(ev,d)=>{ const n=near(d); ng.style('opacity',x=>n.has(x)?1:.25); lk.style('opacity',l=>(l.a===d||l.b===d)?1:.08); })
+    .on('mousemove',(ev,d)=>showTip(ev,[d.id, d.kind==='aje'?(d.o.semantic_summary||''):d.kind==='e'?(d.o.description||''):d.kind==='epe'?('potencial '+fmt(d.o.emergenable_potential_score)):('centralidade '+fmt(d.o.semantic_centrality))]))
+    .on('mouseleave',()=>{ ng.style('opacity',1); lk.style('opacity',.75); hideTip(); })
+    .on('click',(ev,d)=>openNode(d.kind,d.o)).on('keydown',(ev,d)=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openNode(d.kind,d.o); } });
+}
+function timeline(node){
+  const P=gemParts(); const ev=P.aje.filter(e=>isNum(g(e,'dimensional_properties.affective_valence')));
+  if(!ev.length){ node.appendChild(el('p',{class:'muted',text:'Sem eventos com valência.'})); return; }
+  const useT=ev.some(e=>isNum(e.timestamp_audio)&&e.timestamp_audio>0);
+  const xs=ev.map((e,i)=>useT?(e.timestamp_audio||0):i);
+  const w=W(node), h=260, m={l:40,r:16,t:16,b:30}, s=svgIn(node,w,h);
+  const x=d3.scaleLinear().domain(d3.extent(xs)).nice().range([m.l,w-m.r]), y=d3.scaleLinear().domain([-1,1]).range([h-m.b,m.t]);
+  y.ticks(5).forEach(t=>{ s.append('line').attr('x1',m.l).attr('x2',w-m.r).attr('y1',y(t)).attr('y2',y(t)).style('stroke',t===0?'var(--line)':'var(--soft)');
+    s.append('text').attr('x',m.l-6).attr('y',y(t)).attr('dy','.35em').attr('text-anchor','end').style('fill','var(--muted)').style('font-size','10px').text(fmt(t,1)); });
+  x.ticks(Math.max(2,Math.floor(w/90))).forEach(t=>s.append('text').attr('x',x(t)).attr('y',h-10).attr('text-anchor','middle').style('fill','var(--muted)').style('font-size','10px').text(useT?(t>=60?Math.floor(t/60)+'min':t+'s'):'#'+(t+1)));
+  s.append('text').attr('x',m.l).attr('y',10).style('fill','var(--muted)').style('font-size','10px').text('valência afetiva');
+  const pts=ev.map((e,i)=>({e,x:x(xs[i]),y:y(e.dimensional_properties.affective_valence)})).sort((a,b)=>a.x-b.x);
+  s.append('path').attr('d',d3.line().x(d=>d.x).y(d=>d.y)(pts)).style('fill','none').style('stroke','var(--line)').style('stroke-width',1.4);
+  const r=d3.scaleSqrt().domain([0,1]).range([4,13]);
+  const c=s.selectAll('circle.ev').data(pts).join('circle').attr('cx',d=>d.x).attr('cy',d=>d.y).attr('r',d=>r(g(d.e,'dimensional_properties.emotional_intensity')||.3))
+    .style('fill',d=>`var(${P.ccol[P.cmap[d.e.event_id]]||'--c8'})`).style('fill-opacity',.8).style('stroke','var(--panel)').style('stroke-width',1.5).style('cursor','pointer');
+  tipOn(c,d=>[d.e.event_id, d.e.semantic_summary||'', 'valência '+fmt(d.e.dimensional_properties.affective_valence)+' · intensidade '+fmt(d.e.dimensional_properties.emotional_intensity)]);
+  c.on('click',(ev,d)=>openEvent(d.e));
+  const lg=el('div',{class:'legend'}); P.ire.forEach(cl=>lg.appendChild(el('span',{},[el('i',{style:`background:var(${P.ccol[cl.cluster_id]});border-radius:50%`}),cl.cluster_id])));
+  lg.appendChild(el('span',{text:'tamanho = emotional_intensity · eixo x = '+(useT?'timestamp_audio':'ordem do evento')})); node.appendChild(lg);
+}
+const PROPS=['emotional_intensity','cognitive_complexity','temporal_significance','semantic_centrality','relational_density','novelty_score','coherence','affective_valence','arousal_level','certainty','agency','abstraction_level'];
+function heatmap(node){
+  const P=gemParts(); if(!P.aje.length){ node.appendChild(el('p',{class:'muted',text:'Sem eventos.'})); return; }
+  const labW=150, cw=34, ch=24, top=110, w=labW+PROPS.length*cw+6, h=top+P.aje.length*ch+4;
+  const box=el('div',{class:'table-scroll'}); node.appendChild(box);
+  const s=d3.select(box).append('svg').attr('width',Math.max(w,300)).attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img');
+  PROPS.forEach((p,j)=>s.append('text').attr('transform',`translate(${labW+j*cw+cw/2+4},${top-6}) rotate(-55)`).style('fill','var(--muted)').style('font-size','10px').style('font-family','var(--f-mono)').text(p));
+  const seq=d3.interpolateRgb(css('--heat0'),css('--heat1')), neg=d3.interpolateRgb(css('--heat0'),css('--bad'));
+  P.aje.forEach((e,i)=>{
+    s.append('text').attr('x',labW-6).attr('y',top+i*ch+ch/2).attr('dy','.35em').attr('text-anchor','end').style('fill','var(--ink)').style('font-size','10px').style('font-family','var(--f-mono)').text((e.event_id||'').slice(0,22));
+    PROPS.forEach((p,j)=>{ const v=g(e,'dimensional_properties.'+p);
+      const col=!isNum(v)?css('--soft'):(p==='affective_valence'?(v<0?neg(-v):seq(v)):seq(Math.max(0,Math.min(1,v))));
+      const r=s.append('rect').attr('x',labW+j*cw).attr('y',top+i*ch).attr('width',cw-2).attr('height',ch-2).attr('rx',2).style('fill',col).style('cursor','pointer');
+      r.on('mousemove',ev=>showTip(ev,[e.event_id,p+': '+fmt(v)])).on('mouseleave',hideTip).on('click',()=>openEvent(e)); });
+  });
+  node.appendChild(el('div',{class:'legend'},[el('span',{},[el('i',{style:'background:var(--heat1)'}),'valor alto (0–1)']),el('span',{},[el('i',{style:'background:var(--bad)'}),'affective_valence negativa']),el('span',{},[el('i',{style:'background:var(--heat0);border:1px solid var(--line)'}),'0'])]));
+}
+function clusterNet(node){
+  const P=gemParts(); if(!P.ire.length){ node.appendChild(el('p',{class:'muted',text:'Sem clusters.'})); return; }
+  const w=W(node), h=320, s=svgIn(node,w,h);
+  const nodes=P.ire.map(c=>({id:c.cluster_id,o:c})), idx={}; nodes.forEach(n=>idx[n.id]=n);
+  const edges=[]; P.ire.forEach(c=>arr(c.inter_cluster_edges).forEach(r=>{ const a=idx[r.source_cluster||c.cluster_id], b=idx[r.target_cluster]; if(a&&b&&a!==b) edges.push({source:a,target:b,o:r}); }));
+  const rr=d3.scaleSqrt().domain([0,1]).range([10,30]);
+  const sim=d3.forceSimulation(nodes).force('link',d3.forceLink(edges).distance(Math.min(w,h)/2.6)).force('charge',d3.forceManyBody().strength(-420)).force('center',d3.forceCenter(w/2,h/2))
+    .force('collide',d3.forceCollide(d=>rr(d.o.semantic_centrality||.4)+44)).stop();
+  for(let i=0;i<300;i++) sim.tick();
+  nodes.forEach(n=>{ const r=rr(n.o.semantic_centrality||.4); n.x=Math.max(r+4,Math.min(w-r-4,n.x)); n.y=Math.max(r+4,Math.min(h-r-18,n.y)); });
+  s.append('defs').append('marker').attr('id','arr').attr('viewBox','0 0 10 10').attr('refX',9).attr('refY',5).attr('markerWidth',6).attr('markerHeight',6).attr('orient','auto-start-reverse').append('path').attr('d','M0,0L10,5L0,10z').style('fill','var(--muted)');
+  const ln=s.selectAll('path.ed').data(edges).join('path').attr('d',d=>{ const dx=d.target.x-d.source.x, dy=d.target.y-d.source.y, L=Math.hypot(dx,dy)||1, rt=rr(d.target.o.semantic_centrality||.4)+3, rs=rr(d.source.o.semantic_centrality||.4);
+      const sx=d.source.x+dx/L*rs, sy=d.source.y+dy/L*rs, tx=d.target.x-dx/L*rt, ty=d.target.y-dy/L*rt, cx=(sx+tx)/2-dy*.15, cy=(sy+ty)/2+dx*.15; return `M${sx},${sy} Q${cx},${cy} ${tx},${ty}`; })
+    .style('fill','none').style('stroke','var(--muted)').style('stroke-opacity',.6).style('stroke-width',d=>1+4*(d.o.causal_strength||0)).attr('marker-end','url(#arr)');
+  tipOn(ln,d=>[d.source.id+' → '+d.target.id,'causal '+fmt(d.o.causal_strength)+' · similaridade '+fmt(d.o.semantic_similarity)]);
+  const ng=s.selectAll('g.n').data(nodes).join('g').attr('transform',d=>`translate(${d.x},${d.y})`).style('cursor','pointer');
+  ng.append('circle').attr('r',d=>rr(d.o.semantic_centrality||.4)).style('fill',d=>`color-mix(in srgb, var(${P.ccol[d.id]}) 22%, var(--panel))`).style('stroke',d=>`var(${P.ccol[d.id]})`).style('stroke-width',2);
+  ng.append('text').attr('y',d=>rr(d.o.semantic_centrality||.4)+13).attr('text-anchor','middle').style('fill','var(--ink)').style('font-size','10px').style('font-family','var(--f-mono)').text(d=>d.id.length>24?d.id.slice(0,23)+'…':d.id);
+  tipOn(ng,d=>[d.id,'centralidade '+fmt(d.o.semantic_centrality)+' · densidade '+fmt(d.o.relational_density),'HiTOP: '+(g(d.o,'emergent_properties.hiTOP_spectrum')||'—')]);
+  ng.on('click',(ev,d)=>openNode('ire',d.o));
+  node.appendChild(el('div',{class:'legend'},[el('span',{text:'raio = semantic_centrality · espessura = causal_strength'})]));
+}
+
+/* ---------- abrir dimensão ---------- */
+function openDim(code){
+  const D=DIMS.find(d=>d[0]===code), o=dimObj(code); if(!o) return;
+  const scoreLine = code==='v5'? `passado ${fmt(o.passado)} · presente ${fmt(o.presente)} · futuro ${fmt(o.futuro)}${o.orientacao_dominante?' · dominante: '+o.orientacao_dominante:''}`
+    : (code==='v15'&&o.aplicavel===false?'não aplicável':'score '+fmt(o.score));
+  openSheet([el('span',{class:'eyebrow',text:META[D[3]][0]}),el('h2',{text:D[1]+' '+D[2]}),el('p',{class:'num',text:scoreLine}),
+    typeof o.escala==='string'?el('p',{class:'muted',text:'Escala: '+o.escala}):null,
+    textBlock('Cálculo explícito',o.calculo_explicito), listBlock('Componentes ASL usados',o.componentes_asl_usados), kvBlock('Valores ASL extraídos',o.valores_asl_extraidos),
+    listBlock('Evidências textuais',o.evidencias_textuais,true), listBlock('Frameworks validadores',g(o,'mapeamento_framework.frameworks_validadores')),
+    textBlock('Constructo teórico',g(o,'mapeamento_framework.constructo_teorico')), textBlock('Alinhamento',g(o,'mapeamento_framework.alinhamento')),
+    textBlock('Observações qualitativas',o.observacoes_qualitativas), listBlock('Limitações',o.limitacoes)]);
+}
+
+/* ---------- blocos comuns ---------- */
+function card(title, tag, body, extra){ return el('div',{class:'card'},[el('div',{class:'ctitle'},[el('h3',{text:title}), tag?el('span',{class:'tag',text:tag}):null]), ...(Array.isArray(body)?body:[body]), extra||null]); }
+function chartBox(fn){ const d=el('div',{class:'chart'}); d._draw=fn; return d; }
+function reading(ac){
+  if(!ac||typeof ac!=='object') return null; const parts=[];
+  const lab={descricao_geral:'Descrição geral',significado_observado:'Significado observado',comparacao_normativa:'Comparação normativa',consideracoes_contextuais:'Considerações contextuais',adequacao_ao_contexto:'Adequação ao contexto',coerencia_cronologica:'Coerência cronológica'};
+  Object.keys(lab).forEach(k=>{ const b=textBlock(lab[k],ac[k]); if(b) parts.push(b); });
+  const pl=listBlock('Padrões observados',ac.padroes_observados); if(pl) parts.push(pl);
+  if(!parts.length) return null;
+  return el('details',{class:'reading'},[el('summary',{text:'Leitura do domínio'}),el('div',{class:'prose'},parts)]);
+}
+function examples(list){ const it=strs(list).slice(0,3); return it.length?el('div',{style:'display:flex;flex-direction:column;gap:4px'},it.map(t=>el('div',{class:'quote',style:'font-size:13px',text:t}))):null; }
+function missing(kind){ const n={asl:'da ASL',vdlp:'da VDLP',gem:'do GEM'}[kind]; return el('div',{class:'empty',text:`Abra o JSON ${n} para ver esta seção.`}); }
+function blockHead(title, tag, sub){ return el('div',{class:'block-head'},[el('h2',{text:title}),el('span',{class:'tag',text:tag}),sub?el('span',{class:'muted',text:sub}):null]); }
+
+/* ---------- PAINEL ---------- */
+function kpi(label, v, opts){
+  opts=opts||{}; const box=el('div',{class:'kpi'},[el('span',{class:'l',text:label}),el('span',{class:'v',text:opts.f?opts.f(v):fmt(v)})]);
+  if(opts.dom){ box.appendChild(chartBox(n=>scaleBar(n,v,opts.dom,{norm:opts.norm,h:20}))); }
+  if(opts.note) box.appendChild(el('span',{class:'n',text:opts.note}));
+  return box;
+}
+function renderPainel(){
+  const V=$('#view-painel'); V.textContent='';
+  const A=S.asl;
+  // ASL
+  const sa=el('section',{class:'block'},[blockHead('Perfil linguístico','ASL','8 domínios')]);
+  if(!A) sa.appendChild(missing('asl')); else {
+    const M=A.metadata||{};
+    sa.appendChild(el('div',{class:'kpis'},[
+      kpi('Turnos do falante',M.num_turnos_falante), kpi('Palavras',M.total_palavras_falante), kpi('Sentenças',M.total_sentencas_falante), kpi('Palavras por turno',M.palavras_por_turno_medio,{f:v=>fmt(v,1)}),
+      kpi('Type-token ratio',g(A,'semantica.diversidade_lexical.metricas_quantitativas.type_token_ratio'),{dom:[0,1],norm:[.35,.55],note:'faixa típica 0,35–0,55'}),
+      kpi('Valência agregada',g(A,'semantica.polaridade_emocional.metricas_quantitativas.score_valencia_agregado'),{dom:[-1,1]}),
+      kpi('Coerência global',g(A,'coerencia_coesao.coerencia_textual.metricas_quantitativas.score_coerencia_global'),{dom:[0,1]}),
+      kpi('Fluência geral',g(A,'fragmentacao_fluencia.metricas_quantitativas.score_fluencia_geral'),{dom:[0,1]}),
+      kpi('Densidade de conectivos',g(A,'coerencia_coesao.coesao_gramatical.metricas_quantitativas.densidade_conectivos'),{f:v=>fmt(v,3),dom:[0,.15],norm:[.03,.08],note:'faixa típica 0,03–0,08'}),
+      kpi('Profundidade sintática',g(A,'morfossintaxe.estrutura_sintatica.metricas_quantitativas.profundidade_sintatica_media'),{f:v=>fmt(v,1),dom:[0,6],norm:[2,4],note:'faixa típica 2–4 níveis'}),
+      kpi('Proposições por sentença',g(A,'complexidade_densidade.densidade_informacional.metricas_quantitativas.proposicoes_por_sentenca'),{dom:[0,5],norm:[1.5,3],note:'faixa típica 1,5–3,0'}),
+      kpi('Balanço certeza–incerteza',g(A,'pragmatica.modalizacao.metricas_quantitativas.balanco_certeza_incerteza'),{dom:[-1,1]}),
+    ]));
+    const sx=A.sintese_interpretativa||{};
+    const syn=[textBlock('Perfil linguístico geral',sx.perfil_linguistico_geral), listBlock('Achados mais salientes',sx.achados_mais_salientes), listBlock('Padrões integrados',sx.padroes_integrados)].filter(Boolean);
+    const lim=listBlock('Limitações da análise',sx.limitacoes_analise);
+    if(syn.length) sa.appendChild(el('div',{class:'grid wide'},[el('div',{class:'card'},[el('div',{class:'prose'},syn)]), el('div',{class:'card'},[el('div',{class:'prose'},[textBlock('Tipo de interação',g(A,'contexto_identificado.tipo_interacao')),textBlock('Dinâmica interacional',g(A,'contexto_identificado.dinamica_interacional')),listBlock('Domínio temático',g(A,'contexto_identificado.dominio_tematico')),textBlock('Considerações finais',sx.consideracoes_finais),lim].filter(Boolean))])]));
+  }
+  V.appendChild(sa);
+  // VDLP
+  const sv=el('section',{class:'block'},[blockHead('Dimensões do Espaço Mental','VDLP','v₁–v₁₅')]);
+  if(!S.vdlp) sv.appendChild(missing('vdlp')); else {
+    const P=S.vdlp.perfil_dimensional_integrativo||{};
+    const tbl=el('table',{class:'dims'}); const thead=el('thead',{},[el('tr',{},[el('th',{text:'Código'}),el('th',{text:'Dimensão'}),el('th',{text:'Score na escala'}),el('th',{text:'Valor',style:'text-align:right'})])]);
+    const tb=el('tbody'); tbl.appendChild(thead); tbl.appendChild(tb);
+    let cur=null;
+    DIMS.forEach(([code,sym,name,meta,dom])=>{
+      if(meta!==cur){ cur=meta; tb.appendChild(el('tr',{class:'meta'},[el('td',{colspan:4,style:`color:var(${META[meta][1]})`,text:META[meta][0]})])); }
+      const o=dimObj(code); let val='—', barTd=el('td',{class:'bar'});
+      if(code==='v5'){ if(o){ val=`${fmt(o.passado)} / ${fmt(o.presente)} / ${fmt(o.futuro)}`; barTd.appendChild(chartBox(n=>stackMini(n,o))); } }
+      else if(o){ const sc=dimScore(code); val= code==='v15'&&o.aplicavel===false?'não aplicável':fmt(sc); barTd.appendChild(chartBox(n=>scaleBar(n,sc,dom,{color:META[meta][1],h:18}))); }
+      tb.appendChild(el('tr',{},[el('td',{class:'code',text:sym}), el('td',{},[o?el('button',{class:'row-btn',type:'button',text:name,onclick:()=>openDim(code)}):el('span',{class:'muted',text:name+' (ausente)'})]), barTd, el('td',{class:'num',style:'text-align:right;white-space:nowrap',text:val})]));
+    });
+    const left=el('div',{class:'card'},[el('div',{class:'table-scroll'},[tbl]), el('p',{class:'muted',style:'font-size:12px',text:'Clique numa dimensão para ver cálculo, componentes ASL e evidências. Em v₅ a barra mostra passado / presente / futuro.'})]);
+    const al=strs(g(S.vdlp,'validacao_cruzada.alertas'));
+    const right=el('div',{class:'card'},[el('div',{class:'prose'},[textBlock('Padrão dimensional dominante',P.padrao_dimensional_dominante),textBlock('Resumo executivo',P.resumo_executivo),listBlock('Dimensões salientes',P.dimensoes_salientes),
+      al.length?el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('span',{class:'eyebrow',text:'Alertas da validação cruzada'}),...al.map(t=>el('div',{class:'alert',text:t}))]):null,
+      listBlock('Recomendações',P.recomendacoes), listBlock('Limitações gerais',P.limitacoes_gerais)].filter(Boolean))]);
+    sv.appendChild(el('div',{class:'grid wide'},[left,right]));
+  }
+  V.appendChild(sv);
+  // GEM
+  const sg=el('section',{class:'block'},[blockHead('Grafo do Espaço-Campo Mental','GEM','.aje · .ire · .e · .epe')]);
+  if(!S.gem) sg.appendChild(missing('gem')); else {
+    const P=gemParts(), st=S.gem.statistics||{};
+    sg.appendChild(el('div',{class:'kpis'},[kpi('Eventos .aje',P.aje.length), kpi('Clusters .ire',P.ire.length), kpi('Fluxos .e',P.e.length), kpi('Caminhos .epe',P.epe.length), kpi('Pontos de articulação',st.key_articulation_points)]));
+    const epe=[...P.epe].sort((a,b)=>(b.emergenable_potential_score||0)-(a.emergenable_potential_score||0));
+    const ep=el('div',{style:'display:flex;flex-direction:column;gap:12px'});
+    epe.forEach(p=>{ ep.appendChild(el('div',{style:'display:flex;flex-direction:column;gap:4px'},[
+      el('div',{style:'display:flex;justify-content:space-between;gap:8px;align-items:baseline'},[el('button',{class:'row-btn mono',type:'button',text:p.pathway_id,onclick:()=>openNode('epe',p)}),el('span',{class:'num',text:fmt(p.emergenable_potential_score)})]),
+      chartBox(n=>scaleBar(n,p.emergenable_potential_score,[0,1],{color:'--epe',h:16})),
+      typeof p.description==='string'?el('p',{style:'font-size:13px',text:p.description}):null,
+      el('div',{class:'legend'},[...arr(p.source_friction_clusters).map(c=>el('span',{class:'pill',style:'color:var(--bad)',text:'atrito '+c})),...arr(p.leverage_clusters).map(c=>el('span',{class:'pill',style:'color:var(--ok)',text:'alavanca '+c}))])])); });
+    const ki=strs(S.gem.key_insights);
+    const cats=st.event_categories&&typeof st.event_categories==='object'?Object.keys(st.event_categories).map((k,i)=>({label:k,value:st.event_categories[k]})):[];
+    sg.appendChild(el('div',{class:'grid wide'},[card('Caminhos emergenáveis por potencial','.epe',[ep.childNodes.length?ep:el('p',{class:'muted',text:'Nenhum caminho.'})]),
+      el('div',{class:'card'},[el('div',{class:'prose'},[ki.length?el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('span',{class:'eyebrow',text:'Key insights'}),el('ol',{class:'list'},ki.map(t=>el('li',{text:t})))]):null,
+        cats.length?el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('span',{class:'eyebrow',text:'Categorias de eventos'}),chartBox(n=>hbars(n,cats,{color:'--aje',labelW:110}))]):null].filter(Boolean))])]));
+  }
+  V.appendChild(sg);
+}
+function stackMini(node,o){
+  const w=W(node), h=18, vals=[['passado',o.passado,'--c1'],['presente',o.presente,'--c3'],['futuro',o.futuro,'--c4']].filter(v=>isNum(v[1]));
+  const t=d3.sum(vals,v=>v[1])||1; let acc=0; const s=svgIn(node,w,h);
+  const r=s.selectAll('rect').data(vals).join('rect').attr('y',5).attr('height',8).attr('x',d=>{ const x=acc/t*(w-8)+4; acc+=d[1]; return x; }).attr('width',d=>Math.max(1,d[1]/t*(w-8)-1.5)).style('fill',d=>`var(${d[2]})`);
+  tipOn(r,d=>[d[0],fmt(d[1])]);
+}
+
+/* ---------- ANÁLISE VISUAL ---------- */
+function renderVisual(){
+  const V=$('#view-visual'); V.textContent='';
+  // VDLP
+  const sv=el('section',{class:'block'},[blockHead('Forma dimensional','VDLP','radar, circumplexo e orientação temporal')]);
+  if(!S.vdlp) sv.appendChild(missing('vdlp')); else {
+    const axes=DIMS.filter(d=>d[0]!=='v5').map(([code,sym,name,meta,dom])=>{ const raw=dimScore(code); const v=isNum(raw)?(dom[0]<0?(raw+1)/2:raw):null; return {key:code,code:sym,name,meta,value:v,raw}; });
+    const v5=dimObj('v5')||{};
+    sv.appendChild(el('div',{class:'grid'},[
+      card('Radar das 14 dimensões escalares','v₁–v₁₅ exceto v₅',[chartBox(n=>radar(n,axes)), el('div',{class:'legend'},[...Object.values(META).map(m=>el('span',{},[el('i',{style:`background:var(${m[1]})`}),m[0]])), el('span',{text:'v₁ e v₁₂ convertidos de [−1, 1] para [0, 1]'})])]),
+      card('Circumplexo valência × arousal','v₁ × v₂',[chartBox(n=>circumplex(n,dimScore('v1'),dimScore('v2'))), textBlock('Leitura da validação cruzada',g(S.vdlp,'validacao_cruzada.consistencia_interna.v1_v2_alinhamento'))]),
+      card('Orientação temporal','v₅ baricêntrica',[chartBox(n=>ternary(n,v5.passado,v5.presente,v5.futuro)), v5.orientacao_dominante?el('p',{class:'muted',text:'Dominante: '+v5.orientacao_dominante}):null]),
+    ]));
+    const CI=g(S.vdlp,'validacao_cruzada.consistencia_interna')||{};
+    const pairs=[['v3','v10','v3_v10_inversa','inversas'],['v6','v7','v6_v7_balanco','self / outros'],['v4','v11','v4_v11_covariacao','co-variam'],['v9','v12','v9_v12_alinhamento','alinhadas']];
+    const pc=el('div',{style:'display:flex;flex-direction:column;gap:14px'});
+    pairs.forEach(([a,b,k,rel])=>{ const da=DIMS.find(d=>d[0]===a), db=DIMS.find(d=>d[0]===b);
+      const va=dimScore(a), vb=dimScore(b), na=isNum(va)?(da[4][0]<0?(va+1)/2:va):null, nb=isNum(vb)?(db[4][0]<0?(vb+1)/2:vb):null;
+      pc.appendChild(el('div',{style:'display:flex;flex-direction:column;gap:4px'},[el('div',{style:'display:flex;justify-content:space-between;gap:8px'},[el('strong',{text:`${da[1]} ${da[2]} ↔ ${db[1]} ${db[2]}`}),el('span',{class:'muted',text:'esperado: '+rel})]),
+        chartBox(n=>dumbbell(n,[[da[1],na,va,META[da[3]][1]],[db[1],nb,vb,META[db[3]][1]]])), typeof CI[k]==='string'?el('p',{style:'font-size:13px',text:CI[k]}):null])); });
+    sv.appendChild(card('Validação cruzada entre pares','consistência interna',[pc, listBlock('Outras verificações',CI.outras_verificacoes)]));
+  }
+  V.appendChild(sv);
+  // GEM
+  const sg=el('section',{class:'block'},[blockHead('Topologia do grafo','GEM','4 camadas')]);
+  if(!S.gem) sg.appendChild(missing('gem')); else {
+    sg.appendChild(card('Grafo em quatro camadas','.aje → .ire → .e / .epe',[chartBox(layered), el('p',{class:'muted',style:'font-size:12px',text:'Passe o mouse num nó para isolar as ligações; clique para abrir os detalhes. Eventos coloridos pelo cluster.'})]));
+    sg.appendChild(el('div',{class:'grid wide'},[card('Eventos no tempo','.aje',[chartBox(timeline)]), card('Rede de clusters','.ire inter_cluster_edges',[chartBox(clusterNet)])]));
+    sg.appendChild(card('Propriedades dimensionais dos eventos','.aje · 12 propriedades',[chartBox(heatmap)]));
+    const P=gemParts();
+    if(P.e.length) sg.appendChild(card('Fluxos eulerianos','.e',[chartBox(n=>hbars(n,P.e.map(f=>({label:f.flow_id,value:f.causal_strength,color:'--e',note:(f.directionality||'')+' · estabilidade do atrator '+fmt(g(f,'emergent_properties.attractor_stability'))})),{max:1,labelW:200})),
+      el('p',{class:'muted',style:'font-size:12px',text:'Barra = causal_strength. Passe o mouse para ver direcionalidade e estabilidade do atrator.'})]));
+  }
+  V.appendChild(sg);
+  // ASL
+  const sa=el('section',{class:'block'},[blockHead('Domínios linguísticos','ASL','8 domínios')]);
+  if(!S.asl) sa.appendChild(missing('asl')); else {
+    const A=S.asl, q=p=>g(A,p);
+    const es=q('morfossintaxe.estrutura_sintatica'), cg=q('morfossintaxe.classes_gramaticais'), cv=q('morfossintaxe.conjugacao_verbal'), mm=q('morfossintaxe.marcadores_morfologicos');
+    const ts=g(es,'metricas_quantitativas.tipos_sentencas')||{}, cx=g(es,'metricas_quantitativas.complexidade_distribuicao')||{};
+    const ca=g(cg,'metricas_quantitativas.contagens_absolutas')||{};
+    const tp=g(cv,'metricas_quantitativas.tempos')||{}, md=g(cv,'metricas_quantitativas.modos')||{}, vz=g(cv,'metricas_quantitativas.vozes')||{};
+    const pp=g(mm,'metricas_quantitativas.pronomes_pessoais')||{};
+    const sum=o=>o&&typeof o==='object'?d3.sum(Object.values(o).filter(isNum)):(isNum(o)?o:null);
+    const d1=el('div',{class:'grid'},[
+      card('Tipos de sentença','1 · morfossintaxe',[chartBox(n=>stack(n,[['declarativa','declarativa'],['interrogativa','interrogativa'],['imperativa','imperativa'],['exclamativa','exclamativa']].map(([k,l])=>({label:l,value:ts[k]})))),
+        el('span',{class:'eyebrow',text:'Complexidade'}), chartBox(n=>stack(n,[['simples','simples'],['composta_coordenacao','coordenação'],['composta_subordinacao','subordinação'],['complexa','complexa']].map(([k,l])=>({label:l,value:cx[k]})))),
+        examples([g(es,'exemplos_textuais.sentenca_mais_complexa')])], reading(g(es,'analise_contextual'))),
+      card('Classes gramaticais','1 · morfossintaxe',[chartBox(n=>hbars(n,Object.keys(ca).map(k=>({label:k,value:ca[k],color:'--cognitiva'})).sort((a,b)=>b.value-a.value)))], reading(g(cg,'analise_contextual'))),
+      card('Tempos, modos e vozes','1 · morfossintaxe',[chartBox(n=>stack(n,[{label:'passado',value:sum(tp.passado),color:'--c1'},{label:'presente',value:sum(tp.presente),color:'--c3'},{label:'futuro',value:sum(tp.futuro),color:'--c4'}])),
+        chartBox(n=>stack(n,Object.keys(md).map((k,i)=>({label:k,value:md[k],color:CL[(i+4)%8]})))), chartBox(n=>stack(n,Object.keys(vz).map((k,i)=>({label:k,value:vz[k],color:CL[(i+1)%8]}))))], reading(g(cv,'analise_contextual'))),
+      card('Pronomes por pessoa','1 · morfossintaxe',[chartBox(n=>stack(n,[{label:'1ª pessoa',value:g(pp,'primeira_pessoa.total'),color:'--afetiva'},{label:'2ª pessoa',value:g(pp,'segunda_pessoa.total'),color:'--cognitiva'},{label:'3ª pessoa',value:g(pp,'terceira_pessoa.total'),color:'--linguistica'}])),
+        chartBox(n=>{ const f=g(pp,'primeira_pessoa.formas')||{}; hbars(n,Object.keys(f).map(k=>({label:k,value:f[k],color:'--afetiva'})).filter(d=>d.value>0)); }),
+        el('p',{class:'muted',style:'font-size:12px',text:'Densidade de primeira pessoa: '+fmt(g(mm,'metricas_quantitativas.densidade_primeira_pessoa'),3)})], reading(g(mm,'analise_contextual'))),
+    ]);
+    const cs=q('semantica.campos_semanticos'), pe=q('semantica.polaridade_emocional'), dl=q('semantica.diversidade_lexical');
+    const dens=g(cs,'metricas_quantitativas.densidade_por_campo')||{};
+    const pos=arr(g(pe,'metricas_quantitativas.palavras_positivas')), neg=arr(g(pe,'metricas_quantitativas.palavras_negativas'));
+    const d2=el('div',{class:'grid'},[
+      card('Campos semânticos','2 · semântica',[chartBox(n=>hbars(n,Object.keys(dens).filter(k=>k!=='outros').map(k=>({label:k,value:dens[k],color:'--linguistica'})).sort((a,b)=>b.value-a.value),{fmt:v=>fmt(v,3)})),
+        listBlock('Tópicos principais',g(cs,'metricas_quantitativas.topicos_principais'))], reading(g(cs,'analise_contextual'))),
+      card('Polaridade emocional','2 · semântica',[chartBox(n=>polarity(n,pos,neg)), el('div',{class:'kv'},[el('span',{class:'k',text:'score_valencia_agregado'}),el('span',{class:'num',text:fmt(g(pe,'metricas_quantitativas.score_valencia_agregado'))}),el('span',{class:'k',text:'razao_neg_pos'}),el('span',{class:'num',text:fmt(g(pe,'metricas_quantitativas.balanco.razao_neg_pos'))})]),
+        listBlock('Intensificadores',g(pe,'intensificadores_atenuadores.intensificadores')), listBlock('Atenuadores',g(pe,'intensificadores_atenuadores.atenuadores'))], reading(g(pe,'analise_contextual'))),
+      card('Diversidade lexical','2 · semântica',[el('div',{class:'kv'},['total_tokens','total_types','type_token_ratio','hapax_legomena','palavras_unicas_excluindo_stopwords'].flatMap(k=>[el('span',{class:'k',text:k}),el('span',{class:'num',text:fmt(g(dl,'metricas_quantitativas.'+k))})])),
+        el('span',{class:'eyebrow',text:'TTR na faixa típica'}), chartBox(n=>scaleBar(n,g(dl,'metricas_quantitativas.type_token_ratio'),[0,1],{norm:[.35,.55]}))], reading(g(dl,'analise_contextual'))),
+    ]);
+    const cg2=q('coerencia_coesao.coesao_gramatical'), ct=q('coerencia_coesao.coerencia_textual'), af=q('pragmatica.atos_de_fala'), mo=q('pragmatica.modalizacao');
+    const con=g(cg2,'metricas_quantitativas.conectivos')||{};
+    const afm=g(af,'metricas_quantitativas')||{};
+    const mom=g(mo,'metricas_quantitativas')||{};
+    const d3b=el('div',{class:'grid'},[
+      card('Conectivos por tipo','3 · coerência e coesão',[chartBox(n=>hbars(n,Object.keys(con).map(k=>({label:k,value:g(con,k+'.count'),color:'--ire',note:strs(g(con,k+'.palavras')).join(', ')})))),
+        el('span',{class:'eyebrow',text:'Densidade de conectivos (faixa típica 0,03–0,08)'}), chartBox(n=>scaleBar(n,g(cg2,'metricas_quantitativas.densidade_conectivos'),[0,.15],{norm:[.03,.08]})),
+        el('div',{class:'kv'},[el('span',{class:'k',text:'score_coerencia_global'}),el('span',{class:'num',text:fmt(g(ct,'metricas_quantitativas.score_coerencia_global'))}),el('span',{class:'k',text:'mudanças abruptas de tópico'}),el('span',{class:'num',text:fmt(g(ct,'metricas_quantitativas.num_mudancas_topico_abruptas'))})]),
+        textBlock('Progressão temática',g(ct,'metricas_quantitativas.progressao_tematica'))], reading(g(ct,'analise_contextual'))),
+      card('Atos de fala (Searle)','4 · pragmática',[chartBox(n=>stack(n,['assertivos','diretivos','comissivos','expressivos'].map((k,i)=>({label:k,value:afm[k],color:CL[i]})))), examples(g(af,'exemplos_por_tipo.expressivos'))], reading(g(af,'analise_contextual'))),
+      card('Modalização','4 · pragmática',[chartBox(n=>hbars(n,[{label:'certeza',value:g(mom,'marcadores_certeza.count'),color:'--ok'},{label:'incerteza',value:g(mom,'marcadores_incerteza.count'),color:'--warn'},{label:'hedge words',value:g(mom,'hedge_words.count'),color:'--muted'}])),
+        el('span',{class:'eyebrow',text:'Balanço certeza–incerteza'}), chartBox(n=>scaleBar(n,mom.balanco_certeza_incerteza,[-1,1])), examples(g(mo,'exemplos_textuais'))], reading(g(mo,'analise_contextual'))),
+    ]);
+    const tc=q('consistencia_temporal'), ff=q('fragmentacao_fluencia'), cd=q('complexidade_densidade'), pr=q('caracteristicas_prosodicas_textuais');
+    const tdist=g(tc,'metricas_quantitativas.distribuicao_temporal_referencias')||{};
+    const dis=g(ff,'metricas_quantitativas.disfluencias')||{};
+    const lte=arr(g(tc,'linha_tempo_eventos'));
+    const d4=el('div',{class:'grid'},[
+      card('Referências temporais','5 · consistência temporal',[chartBox(n=>stack(n,[{label:'passado',value:tdist.passado,color:'--c1'},{label:'presente',value:tdist.presente,color:'--c3'},{label:'futuro',value:tdist.futuro,color:'--c4'}])),
+        lte.length?el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('span',{class:'eyebrow',text:'Linha do tempo'}),el('ul',{class:'list'},lte.map(t=>el('li',{},[el('strong',{text:(t.timestamp_relativo||'')+' '}),String(t.evento||'')])))]):null], reading(g(tc,'analise_contextual'))),
+      card('Disfluências','6 · fragmentação e fluência',[chartBox(n=>hbars(n,[{label:'false starts',value:dis.false_starts},{label:'repetições',value:dis.repeticoes_hesitantes},{label:'pausas preenchidas',value:dis.count_pausas_preenchidas},{label:'autocorreções',value:dis.autocorrecoes}].map(d=>({...d,color:'--linguistica'})))),
+        el('span',{class:'eyebrow',text:'Score de fluência geral'}), chartBox(n=>scaleBar(n,g(ff,'metricas_quantitativas.score_fluencia_geral'),[0,1])),
+        el('p',{class:'muted',style:'font-size:12px',text:'Sentenças completas: '+pct(g(ff,'metricas_quantitativas.completude_sintatica.proporcao_completas'))+(strs(dis.pausas_preenchidas).length?' · pausas: '+strs(dis.pausas_preenchidas).join(', '):'')})], reading(g(ff,'analise_contextual'))),
+      card('Complexidade e densidade','7 · complexidade',[el('div',{class:'kv'},[['palavras_unicas','complexidade_lexical'],['type_token_ratio','complexidade_lexical'],['comprimento_medio_palavra','complexidade_lexical'],['palavras_raras','complexidade_lexical'],['proposicoes_estimadas','densidade_informacional'],['proposicoes_por_sentenca','densidade_informacional']].flatMap(([k,s])=>[el('span',{class:'k',text:k}),el('span',{class:'num',text:fmt(g(cd,s+'.metricas_quantitativas.'+k))})]).concat([el('span',{class:'k',text:'grau_elaboracao'}),el('span',{text:String(g(cd,'densidade_informacional.metricas_quantitativas.grau_elaboracao')||'—')})])),
+        el('span',{class:'eyebrow',text:'Proposições por sentença (faixa típica 1,5–3,0)'}), chartBox(n=>scaleBar(n,g(cd,'densidade_informacional.metricas_quantitativas.proposicoes_por_sentenca'),[0,5],{norm:[1.5,3]}))], reading(g(cd,'densidade_informacional.analise_contextual'))),
+      card('Prosódia textual','8 · prosódia',[chartBox(n=>hbars(n,[{label:'maiúsculas',value:g(pr,'metricas_quantitativas.marcadores_enfase.maiusculas')},{label:'exclamações',value:g(pr,'metricas_quantitativas.marcadores_enfase.exclamacoes')},{label:'interrogações',value:g(pr,'metricas_quantitativas.marcadores_enfase.interrogacoes')},{label:'pausas marcadas',value:g(pr,'metricas_quantitativas.pausas_marcadas')}].map(d=>({...d,color:'--afetiva'})))),
+        listBlock('Alongamentos',g(pr,'metricas_quantitativas.alongamentos'))], reading(g(pr,'analise_contextual'))),
+    ]);
+    sa.appendChild(d1); sa.appendChild(d2); sa.appendChild(d3b); sa.appendChild(d4);
+  }
+  V.appendChild(sa);
+}
+function dumbbell(node, pts){
+  const w=W(node), h=34, pad=24, x=d3.scaleLinear().domain([0,1]).range([pad,w-pad]), s=svgIn(node,w,h);
+  s.append('line').attr('x1',pad).attr('x2',w-pad).attr('y1',16).attr('y2',16).style('stroke','var(--soft)').style('stroke-width',6).style('stroke-linecap','round');
+  [0,.5,1].forEach(t=>s.append('text').attr('x',x(t)).attr('y',h-1).attr('text-anchor','middle').style('fill','var(--muted)').style('font-size','9px').text(fmt(t,1)));
+  const v=pts.filter(p=>isNum(p[1])); if(v.length===2) s.append('line').attr('x1',x(v[0][1])).attr('x2',x(v[1][1])).attr('y1',16).attr('y2',16).style('stroke','var(--muted)').style('stroke-width',1.5);
+  const c=s.selectAll('g').data(v).join('g').attr('transform',d=>`translate(${x(d[1])},16)`);
+  c.append('circle').attr('r',6).style('fill',d=>`var(${d[3]})`).style('stroke','var(--panel)').style('stroke-width',2);
+  c.append('text').attr('y',-9).attr('text-anchor','middle').style('fill','var(--ink)').style('font-size','10px').text(d=>d[0]);
+  tipOn(c,d=>[d[0],'score '+fmt(d[2])+(d[2]!==d[1]?' (na escala 0–1: '+fmt(d[1])+')':'')]);
+}
+function polarity(node,pos,neg){
+  const items=[...pos.map(p=>({label:p.palavra,value:p.freq,i:p.intensidade,s:1})),...neg.map(p=>({label:p.palavra,value:p.freq,i:p.intensidade,s:-1}))].filter(d=>isNum(d.value));
+  if(!items.length){ node.appendChild(el('p',{class:'muted',text:'Sem palavras listadas.'})); return; }
+  items.sort((a,b)=>b.s-a.s||b.value-a.value);
+  const w=W(node), rh=20, h=items.length*rh+20, mid=w/2, max=d3.max(items,d=>d.value)||1, x=d3.scaleLinear().domain([0,max]).range([0,mid-70]);
+  const s=svgIn(node,w,h);
+  s.append('text').attr('x',mid-6).attr('y',10).attr('text-anchor','end').style('fill','var(--bad)').style('font-size','10px').text('negativas ←');
+  s.append('text').attr('x',mid+6).attr('y',10).style('fill','var(--ok)').style('font-size','10px').text('→ positivas');
+  s.append('line').attr('x1',mid).attr('x2',mid).attr('y1',14).attr('y2',h).style('stroke','var(--line)');
+  const r=s.selectAll('g').data(items).join('g').attr('transform',(d,i)=>`translate(0,${16+i*rh})`);
+  r.append('rect').attr('x',d=>d.s>0?mid:mid-x(d.value)).attr('y',3).attr('height',rh-7).attr('width',d=>Math.max(1,x(d.value))).attr('rx',2).style('fill',d=>d.s>0?'var(--ok)':'var(--bad)').style('fill-opacity',d=>.35+.65*(isNum(d.i)?d.i:.5));
+  r.append('text').attr('x',d=>d.s>0?mid+x(d.value)+5:mid-x(d.value)-5).attr('y',rh/2).attr('dy','.3em').attr('text-anchor',d=>d.s>0?'start':'end').style('fill','var(--ink)').style('font-size','11px').text(d=>d.label+' '+d.value);
+  tipOn(r,d=>[d.label,'frequência '+d.value+' · intensidade '+fmt(d.i)]);
+  node.appendChild(el('div',{class:'legend'},[el('span',{text:'opacidade = intensidade'})]));
+}
+
+/* ---------- cabeçalho do falante ---------- */
+function renderWho(){
+  const W2=$('#who'); W2.textContent='';
+  ['asl','vdlp','gem'].forEach(k=>{ const c=$('#chip-'+k); c.classList.toggle('on',!!S[k]); c.title=S.names[k]||'não carregado'; });
+  $('#demo-banner').hidden=!S.demo;
+  const id=g(S.asl,'metadata.falante_id')||g(S.vdlp,'metadata.falante_id');
+  if(!S.asl&&!S.vdlp&&!S.gem) return;
+  const bits=[['Falante',id],['Marcador',g(S.asl,'metadata.identificador_falante')],['Tipo de interação',g(S.asl,'contexto_identificado.tipo_interacao')],['Data da ASL',(g(S.asl,'metadata.data_analise')||'').slice(0,10)||null],['Data da VDLP',(g(S.vdlp,'metadata.data_extracao')||'').slice(0,10)||null]].filter(b=>b[1]);
+  const files=['asl','vdlp','gem'].filter(k=>S.names[k]).map(k=>S.names[k]);
+  W2.appendChild(el('div',{style:'display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline'},[...bits.map(([k,v])=>el('span',{},[el('span',{class:'eyebrow',text:k+' '}),el('span',{class:k==='Falante'?'mono':'',text:String(v)})])),
+    files.length?el('span',{class:'muted',style:'font-size:12px',text:files.join(' · ')}):null]));
+}
+
+/* ---------- desenho ---------- */
+function drawCharts(root){ root.querySelectorAll('.chart').forEach(n=>{ if(n._draw && n.offsetParent!==null){ n.textContent=''; try{ n._draw(n); }catch(e){ n.appendChild(el('p',{class:'muted',text:'Não consegui desenhar este gráfico com os dados do arquivo.'})); } } }); }
+function renderAll(){
+  renderWho();
+  const v=$('#view-painel').hidden?'visual':'painel';
+  if(v==='painel'){ renderPainel(); drawCharts($('#view-painel')); } else { renderVisual(); drawCharts($('#view-visual')); }
+}
+let rt=null, lastW=innerWidth; addEventListener('resize',()=>{ if(Math.abs(innerWidth-lastW)<4) return; lastW=innerWidth; clearTimeout(rt); rt=setTimeout(()=>drawCharts($('#view-painel').hidden?$('#view-visual'):$('#view-painel')),150); });
+const mq=matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener&&mq.addEventListener('change',()=>renderAll());
+new MutationObserver(()=>renderAll()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+if(typeof d3==='undefined'){ msg('A biblioteca de gráficos (d3) não carregou. Verifique a conexão ou o arquivo d3.min.js ao lado desta página.', true); return; }
+loadDemo(); route();
+})();
+</script>
+
+</body>
+</html>

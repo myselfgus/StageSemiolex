@@ -1,0 +1,2628 @@
+{
+ "slug": "exemplo",
+ "exemplo": true,
+ "consultas": [
+  {
+   "consulta": "2026-10-13_1",
+   "asl": {
+    "consulta": {
+     "paciente": "M.",
+     "data": "2026-10-13",
+     "contexto": "Primeira consulta depois da separação, duas semanas após ele sair de casa. Ela chega pelo sono.",
+     "temas": [
+      "o sono",
+      "o fim do namoro",
+      "a mãe",
+      "o trabalho no banco"
+     ],
+     "vezes_de_fala": 48
+    },
+    "percurso": [
+     {
+      "tema": "o sono",
+      "de": 1,
+      "ate": 5
+     },
+     {
+      "tema": "o fim do namoro",
+      "de": 6,
+      "ate": 17
+     },
+     {
+      "tema": "a mãe",
+      "de": 18,
+      "ate": 22
+     },
+     {
+      "tema": "o fim do namoro",
+      "de": 23,
+      "ate": 31
+     },
+     {
+      "tema": "o trabalho no banco",
+      "de": 32,
+      "ate": 36
+     },
+     {
+      "tema": "o fim do namoro",
+      "de": 37,
+      "ate": 44
+     },
+     {
+      "tema": "a mãe",
+      "de": 45,
+      "ate": 48
+     }
+    ],
+    "morfossintaxe": {
+     "leitura": "Frases curtas e coordenadas em quase toda a consulta. Ela se coloca como sujeito, menos nas cenas da casa à noite, em que passa ao 'você' genérico.",
+     "referencia": "Alternância entre 1ª pessoa e 'você' genérico ao narrar experiências dolorosas é descrita como distanciamento linguístico, que ajuda a regular o afeto ao falar delas (Orvell, Kross e Gelman, 2017).",
+     "evidencias": [
+      "cê chega e a casa tá lá, quieta",
+      "eu fui, eu falei, eu voltei"
+     ],
+     "contagens": [
+      {
+       "o_que": "'você' genérico",
+       "n": 9,
+       "onde": "o fim do namoro"
+      },
+      {
+       "o_que": "frases com subordinação",
+       "n": 6,
+       "onde": "o trabalho no banco"
+      }
+     ]
+    },
+    "semantica": {
+     "leitura": "Tristeza do começo ao fim, com absolutistas em quase toda frase sobre ele. Tudo o que deu errado é defeito dela; a mãe é desculpada. A casa vazia aparece pela primeira vez.",
+     "referencia": "Palavras absolutistas aparecem com mais frequência na fala de pessoas com depressão e ideação persistente (Al-Mosaiwi e Johnstone, 2018). Estilo explicativo interno, estável e global para eventos ruins é descrito como fator de vulnerabilidade depressiva (Peterson e Seligman, 1984).",
+     "evidencias": [
+      "eu estrago tudo que dá certo",
+      "a casa ficou oca",
+      "nunca sei me vender"
+     ],
+     "afeto_dimensional": {
+      "consulta": {
+       "valencia": 2,
+       "ativacao": 6,
+       "dominancia": 2,
+       "base": "Tristeza nomeada do começo ao fim, com picos de agitação quando fala da mãe.",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      "por_tema": [
+       {
+        "tema": "o sono",
+        "valencia": 2,
+        "ativacao": 4,
+        "dominancia": 3,
+        "base": "Cansaço e desânimo, sem pressa.",
+        "trechos": [
+         "acordo às três e fico olhando o teto"
+        ]
+       },
+       {
+        "tema": "o trabalho no banco",
+        "valencia": 4,
+        "ativacao": 5,
+        "dominancia": 3,
+        "base": "Pressão descrita de fora, como algo que acontece com ela.",
+        "trechos": [
+         "o banco é uma panela de pressão"
+        ]
+       },
+       {
+        "tema": "a mãe",
+        "valencia": 3,
+        "ativacao": 7,
+        "dominancia": 2,
+        "base": "Frases rápidas, interrompidas, e a sensação de não ter saída.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       },
+       {
+        "tema": "o fim do namoro",
+        "valencia": 1,
+        "ativacao": 7,
+        "dominancia": 2,
+        "base": "Perda dita com absolutistas e culpa.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       }
+      ]
+     },
+     "estilo_explicativo": {
+      "explicacoes": [
+       {
+        "acontecimento": "não ser promovida",
+        "tema": "o trabalho no banco",
+        "tipo": "ruim",
+        "trecho": "é porque eu nunca sei me vender",
+        "internalidade": 6,
+        "estabilidade": 6,
+        "globalidade": 6
+       },
+       {
+        "acontecimento": "o fim do namoro",
+        "tema": "o fim do namoro",
+        "tipo": "ruim",
+        "trecho": "eu estrago tudo que dá certo",
+        "internalidade": 7,
+        "estabilidade": 7,
+        "globalidade": 7
+       },
+       {
+        "acontecimento": "a insônia",
+        "tema": "o sono",
+        "tipo": "ruim",
+        "trecho": "desde sempre eu sou assim, de cabeça ligada",
+        "internalidade": 6,
+        "estabilidade": 7,
+        "globalidade": 6
+       },
+       {
+        "acontecimento": "a briga com a mãe",
+        "tema": "a mãe",
+        "tipo": "ruim",
+        "trecho": "ela tava num dia ruim",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 2
+       }
+      ],
+      "sintese": "Com quatro acontecimentos ruins explicados, o estilo é interno, estável e global para o que diz respeito a ela; a exceção é a mãe, que ela desculpa. O único acontecimento bom vai para a sorte."
+     },
+     "afetos_primarios": [
+      {
+       "afeto": "tristeza",
+       "causa": "o próprio paciente",
+       "trecho": "eu estrago tudo que dá certo"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "externa",
+       "trecho": "ele nem mandou mensagem"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "o próprio paciente",
+       "trecho": "nunca sei me vender"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "externa",
+       "trecho": "ela liga e eu já fico com o coração na boca"
+      }
+     ],
+     "metaforas": [
+      {
+       "trecho": "o banco é uma panela de pressão",
+       "vez": 9,
+       "origem": "cozinha",
+       "destino": "o trabalho",
+       "recorrente": false
+      },
+      {
+       "trecho": "a casa ficou oca",
+       "vez": 26,
+       "origem": "objeto vazio",
+       "destino": "a ausência dele",
+       "recorrente": true
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "palavras absolutistas",
+       "n": 21,
+       "onde": "o fim do namoro e o sono"
+      },
+      {
+       "o_que": "hostilidade para dentro",
+       "n": 6,
+       "onde": "o fim do namoro"
+      },
+      {
+       "o_que": "ansiedade de separação",
+       "n": 4,
+       "onde": "a mãe e o fim do namoro"
+      }
+     ]
+    },
+    "pragmatica": {
+     "leitura": "A fala afirma e lamenta; não pede nem promete nada. Duas negações que ninguém pediu tocam a raiva da mãe e o pensamento nele.",
+     "referencia": "Predomínio de assertivos e expressivos, com poucos diretivos e comissivos, é o padrão descrito em falas de humor deprimido, em que a fala relata mais do que age sobre o outro (Searle, 1976; Bernard et al., 2016).",
+     "evidencias": [
+      "vou fazer a matrícula na sexta",
+      "não é que eu tenha raiva dela"
+     ],
+     "atos_de_fala": [
+      {
+       "tipo": "assertivo",
+       "frequencia": "predominante",
+       "trechos": [
+        "acordo às três"
+       ]
+      },
+      {
+       "tipo": "expressivo",
+       "frequencia": "frequente",
+       "trechos": [
+        "não aguento mais"
+       ]
+      },
+      {
+       "tipo": "diretivo",
+       "frequencia": "raro",
+       "trechos": [
+        "me fala se isso é normal"
+       ]
+      }
+     ],
+     "usos_proprios": [
+      {
+       "palavra": "cansada",
+       "sentido_no_uso_do_paciente": "sem vontade de nada, não cansaço do corpo",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      {
+       "palavra": "normal",
+       "sentido_no_uso_do_paciente": "o que a mãe espera dela",
+       "trechos": [
+        "queria ser normal pra ela"
+       ]
+      }
+     ],
+     "funcao_reflexiva": {
+      "nota_tipica": 2,
+      "nota_maxima": 3,
+      "base": "Fala dos outros pelo que fazem, quase nunca pelo que sentem.",
+      "trechos": [
+       "acho que ela liga porque tem medo de ficar sozinha"
+      ]
+     },
+     "negacoes_nao_solicitadas": [
+      {
+       "trecho": "não é que eu tenha raiva dela",
+       "vez": 38,
+       "contexto": "vinha contando a ligação da mãe; ninguém falou em raiva"
+      },
+      {
+       "trecho": "eu não fico pensando nele, não",
+       "vez": 44,
+       "contexto": "depois de descrever a casa à noite, sem pergunta sobre ele"
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "comissivos",
+       "n": 0,
+       "onde": "voltar a estudar"
+      },
+      {
+       "o_que": "pedidos de confirmação ('né?', 'entende?')",
+       "n": 12,
+       "onde": "a mãe"
+      }
+     ]
+    },
+    "coerencia_coesao": {
+     "leitura": "O relato se mantém ligado dentro de cada tema. As trocas sem aviso acontecem sempre na direção da mãe ou dele, como se esses temas puxassem a fala. A mãe volta três vezes e, na última, ela diz pela primeira vez o que sente; o fim do namoro volta três vezes com a mesma cena.",
+     "referencia": "Mudanças de tópico sem marcador que levam sempre ao mesmo tema são descritas como sinal de saliência afetiva, e não de desorganização, quando a coesão dentro de cada tema se mantém (Andreasen, 1986; Halliday e Hasan, 1976).",
+     "evidencias": [
+      "minha mãe ligou de novo ontem",
+      "ah, mas isso é outra coisa"
+     ],
+     "tlc": [
+      {
+       "fenomeno": "perda de meta",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "e aí o que eu ia dizer é que",
+       "vez": 33
+      },
+      {
+       "fenomeno": "tangencialidade",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "ah, mas isso é outra coisa",
+       "vez": 13
+      }
+     ],
+     "retornos_de_tema": [
+      {
+       "tema": "o fim do namoro",
+       "vezes": 2,
+       "o_que_muda": "Volta igual, com a casa vazia."
+      },
+      {
+       "tema": "a mãe",
+       "vezes": 1,
+       "o_que_muda": "Nada muda."
+      }
+     ],
+     "quebras_sem_marca": [
+      {
+       "trecho": "minha mãe ligou de novo ontem",
+       "vez": 15,
+       "coincide_com": "saída do trabalho para a mãe"
+      },
+      {
+       "trecho": "ele nem mandou mensagem",
+       "vez": 24,
+       "coincide_com": "saída do sono para o namoro"
+      }
+     ]
+    },
+    "complexidade": {
+     "leitura": "Quase sempre uma perspectiva só. A riqueza de detalhe sobe muito na cena da noite em que ele foi embora e cai no trabalho, que ela descreve só em termos gerais. A única vez em que considera dois lados é quando pensa no medo da mãe.",
+     "referencia": "Atividade referencial alta em episódios de perda, com elaboração baixa ao redor, é descrita como memória viva ainda não simbolizada (Bucci, 1997). Complexidade integrativa baixa sob estresse é o padrão esperado (Suedfeld e Tetlock, 1977).",
+     "evidencias": [
+      "por um lado eu entendo ela",
+      "ele pegou a mochila azul e deixou a chave na pia"
+     ],
+     "complexidade_integrativa": {
+      "nota_tipica": 1,
+      "minima": 1,
+      "maxima": 2,
+      "base": "Quase sempre uma perspectiva só; chega a 4 quando considera o lado da mãe.",
+      "trechos": [
+       "por um lado eu entendo ela"
+      ]
+     },
+     "atividade_referencial": {
+      "episodios": [
+       {
+        "episodio": "a noite em que ele foi embora",
+        "tema": "o fim do namoro",
+        "concretude": 9,
+        "especificidade": 8,
+        "clareza": 8,
+        "imagem": 9,
+        "ra": 8.5
+       },
+       {
+        "episodio": "a ligação da mãe",
+        "tema": "a mãe",
+        "concretude": 5,
+        "especificidade": 5,
+        "clareza": 4,
+        "imagem": 4,
+        "ra": 4.5
+       },
+       {
+        "episodio": "o dia a dia no banco",
+        "tema": "o trabalho no banco",
+        "concretude": 4,
+        "especificidade": 3,
+        "clareza": 5,
+        "imagem": 3,
+        "ra": 3.5
+       }
+      ],
+      "base": "A RA sobe na cena da separação e cai no trabalho."
+     }
+    },
+    "fluencia": {
+     "leitura": "A fala é fluida no trabalho e no curso. Os falsos começos e as frases abandonadas se juntam na mãe e nele.",
+     "referencia": "Em adultos falantes do português brasileiro, as disfluências comuns ficam em torno de 12 por 200 sílabas e as gagas perto de 2 (Castro et al., 2014). Aqui o que pesa é onde elas se concentram.",
+     "evidencias": [
+      "quando ela fala assim eu",
+      "meu pai, minha mãe disse"
+     ],
+     "abandonos_sem_reparo": [
+      {
+       "trecho": "quando ela fala assim eu",
+       "vez": 40,
+       "tema": "a mãe"
+      }
+     ],
+     "frequencia_disfluencias": {
+      "comuns": "frequente",
+      "gagas": "rara"
+     },
+     "trocas_autocorrigidas": [
+      {
+       "trecho": "meu pai, minha mãe disse",
+       "vez": 37
+      }
+     ],
+     "possiveis_erros_transcricao": [
+      {
+       "trecho": "fui tirar o estrato",
+       "motivo": "o contexto é o banco: é 'extrato'"
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "falsos começos",
+       "n": 11,
+       "onde": "a mãe e o fim do namoro"
+      },
+      {
+       "o_que": "autocorreções",
+       "n": 4,
+       "onde": "a mãe"
+      }
+     ]
+    },
+    "consistencia": {
+     "leitura": "A cronologia é estável e bem marcada. Ela conta a história fora de ordem: começa pela insônia de agora, volta seis anos ao banco, salta para agosto e termina no futuro do curso. A contradição sobre o sono se desfaz quando ela liga a piora à saída dele. A conversa que queria ter tido com ele fica sem desfecho.",
+     "referencia": "Linha do tempo coerente com uma narrativa central sem resolução é o padrão descrito em luto recente (McAdams, 2001; Labov e Waletzky, 1967).",
+     "evidencias": [
+      "faz semanas que não durmo direito",
+      "em fevereiro começa"
+     ],
+     "linha_do_tempo": [
+      {
+       "ordem": 1,
+       "fato": "entra no banco",
+       "marcador": "há seis anos",
+       "vez": 8
+      },
+      {
+       "ordem": 2,
+       "fato": "começa o namoro",
+       "marcador": "em 2023",
+       "vez": 25
+      },
+      {
+       "ordem": 3,
+       "fato": "ele vai embora",
+       "marcador": "em agosto",
+       "vez": 27
+      },
+      {
+       "ordem": 4,
+       "fato": "a mãe passa a ligar todo dia",
+       "marcador": "depois que ele saiu",
+       "vez": 16
+      },
+      {
+       "ordem": 5,
+       "fato": "a insônia piora",
+       "marcador": "desde o inverno",
+       "vez": 2
+      }
+     ],
+     "narrativas_sem_resolucao": [
+      "a conversa que ela queria ter tido com ele"
+     ],
+     "sonhos": [
+      {
+       "trecho": "sonhei que perdia o ônibus e ficava na rodoviária",
+       "vez": 21
+      }
+     ],
+     "contradicoes": [
+      {
+       "referente": "o sono",
+       "afirmacao_1": "eu durmo bem, é só que acordo",
+       "vez_1": 4,
+       "afirmacao_2": "faz semanas que não durmo direito",
+       "vez_2": 22
+      }
+     ],
+     "antecipacoes": []
+    },
+    "predicao": {
+     "afetos_derivados": [
+      {
+       "afeto": "desespero",
+       "potencia": "diminui",
+       "base": "Tristeza sem dúvida sobre o futuro: 'não tem mais jeito'."
+      },
+      {
+       "afeto": "arrependimento",
+       "potencia": "diminui",
+       "base": "Tristeza com a ideia de algo que ela crê ter feito."
+      }
+     ],
+     "hipoteses": [
+      {
+       "hipotese": "A raiva da mãe não pode ser dita e aparece como cansaço.",
+       "marcadores": [
+        "negação não solicitada",
+        "troca autocorrigida"
+       ]
+      },
+      {
+       "hipotese": "A separação ainda não foi elaborada como perda.",
+       "marcadores": [
+        "símbolo recorrente",
+        "retorno sem elaboração",
+        "sonho"
+       ]
+      }
+     ],
+     "direcao": {
+      "leitura": "A fala aponta para dentro e para trás: tudo volta à noite em que ele saiu.",
+      "favorece": [
+       "a vinda à consulta"
+      ],
+      "dificulta": [
+       "a casa vazia",
+       "a explicação 'eu estrago tudo'"
+      ],
+      "acompanhar": [
+       "se aparece algum plano",
+       "o sono"
+      ]
+     },
+     "potencia_de_agir": "diminui"
+    },
+    "sintese": {
+     "perfil": "Duas semanas depois da separação, M. fala quase só dele, em frases curtas, com absolutistas e culpa. A explicação do que deu errado é toda dela; não há futuro na fala.",
+     "achados": [
+      "O fim do namoro ocupa mais da metade da consulta e volta três vezes igual.",
+      "Explicação interna, estável e global para tudo o que deu errado.",
+      "Nenhum compromisso, nenhum verbo no futuro."
+     ],
+     "relacoes_entre_dominios": "A ativação alta da mãe coincide com as quebras sem marca, com os falsos começos e com as negações não solicitadas: o mesmo ponto aparece em quatro domínios. A riqueza de detalhe na cena da separação, sem nada novo nos retornos, junta complexidade e coerência na leitura de um luto parado.",
+     "cruzamentos": [
+      {
+       "o_que": "a separação",
+       "dominios": [
+        "semantica",
+        "coerencia_coesao",
+        "complexidade",
+        "consistencia"
+       ],
+       "leitura": "Valência 1, retornos sem nada novo, cena muito vívida e nenhuma resolução."
+      }
+     ],
+     "referenciais": {
+      "rdoc": [
+       {
+        "dominio": "sistemas de valência negativa",
+        "construto": "perda",
+        "intensidade": 3,
+        "base": "A ausência dele organiza a fala da noite, do sono e da casa.",
+        "o_que_significa": "A perda é o que mais pesa agora: é ela que liga o sono ruim à casa vazia.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       },
+       {
+        "dominio": "processos sociais",
+        "construto": "afiliação e apego",
+        "intensidade": 2,
+        "base": "A mãe e ele aparecem como as relações que regulam (ou desregulam) o dia.",
+        "o_que_significa": "O que acontece com ela depende muito de quem está perto ou longe.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       }
+      ],
+      "hitop": [
+       {
+        "espectro": "internalizante",
+        "intensidade": 3,
+        "base": "Tristeza persistente, autocrítica e insônia.",
+        "o_que_significa": "O sofrimento vai para dentro: em vez de brigar, ela se culpa e perde o sono.",
+        "trechos": [
+         "eu estrago tudo que dá certo"
+        ]
+       }
+      ],
+      "big_five": [
+       {
+        "traco": "neuroticismo",
+        "direcao": "alta",
+        "base": "Preocupação, culpa e reatividade à mãe; uma consulta é amostra pequena.",
+        "o_que_significa": "Ela sente as coisas com força e demora a voltar ao normal; isso é jeito de ser e também momento.",
+        "trechos": [
+         "fico com o coração na boca"
+        ]
+       },
+       {
+        "traco": "conscienciosidade",
+        "direcao": "alta",
+        "base": "Rotina de trabalho cumprida e plano de curso com data.",
+        "o_que_significa": "Mesmo mal, ela organiza e cumpre; é um recurso.",
+        "trechos": [
+         "vou fazer a matrícula na sexta"
+        ]
+       }
+      ],
+      "perma": [
+       {
+        "pilar": "emoção positiva",
+        "nota": 1,
+        "base": "Uma única lembrança de riso em toda a consulta.",
+        "o_que_significa": "Momentos bons são raros agora; quando aparecem, vêm de fora.",
+        "trechos": [
+         "eu ri sozinha"
+        ]
+       },
+       {
+        "pilar": "engajamento",
+        "nota": 2,
+        "base": "Fala do trabalho no automático; só o curso desperta interesse.",
+        "o_que_significa": "Pouca coisa a absorve; o curso é a exceção.",
+        "trechos": [
+         "no banco eu faço no automático"
+        ]
+       },
+       {
+        "pilar": "relações",
+        "nota": 2,
+        "base": "Relações descritas como pressão (mãe) ou falta (ele).",
+        "o_que_significa": "As relações próximas hoje pesam mais do que sustentam.",
+        "trechos": [
+         "ela liga todo dia"
+        ]
+       },
+       {
+        "pilar": "sentido",
+        "nota": 2,
+        "base": "O curso começa a dar direção.",
+        "o_que_significa": "Ela está procurando um porquê, e o curso é o primeiro candidato.",
+        "trechos": [
+         "queria fazer algo que fosse meu"
+        ]
+       },
+       {
+        "pilar": "realização",
+        "nota": 4,
+        "base": "Se reconhece competente no banco, mas não reconhecida.",
+        "o_que_significa": "Ela faz bem, mas não sente que conquista.",
+        "trechos": [
+         "eu sei fazer, mas ninguém vê"
+        ]
+       }
+      ],
+      "whodas": [
+       {
+        "dominio": "cognição",
+        "dificuldade": 3,
+        "base": "Queixa de concentração no trabalho depois das noites ruins.",
+        "o_que_significa": "O sono ruim já respinga na atenção.",
+        "trechos": [
+         "leio a mesma planilha três vezes"
+        ]
+       },
+       {
+        "dominio": "relações com as pessoas",
+        "dificuldade": 3,
+        "base": "Evita amigas e fica tensa com a mãe.",
+        "o_que_significa": "Estar com as pessoas está custando esforço.",
+        "trechos": [
+         "parei de responder o grupo"
+        ]
+       },
+       {
+        "dominio": "atividades de vida",
+        "dificuldade": 3,
+        "base": "Cumpre o trabalho com esforço; a casa ficou de lado.",
+        "o_que_significa": "Ela dá conta do essencial, com custo.",
+        "trechos": [
+         "a louça fica lá"
+        ]
+       },
+       {
+        "dominio": "participação na sociedade",
+        "dificuldade": 3,
+        "base": "Deixou de sair nos fins de semana.",
+        "o_que_significa": "O mundo dela encolheu um pouco.",
+        "trechos": [
+         "sábado eu nem saio"
+        ]
+       }
+      ],
+      "rede": {
+       "nos": [
+        {
+         "id": "n1",
+         "descricao": "insônia"
+        },
+        {
+         "id": "n2",
+         "descricao": "autocrítica"
+        },
+        {
+         "id": "n3",
+         "descricao": "ligações da mãe"
+        },
+        {
+         "id": "n4",
+         "descricao": "ausência dele"
+        },
+        {
+         "id": "n6",
+         "descricao": "noites sozinha"
+        }
+       ],
+       "arestas": [
+        {
+         "de": "n4",
+         "para": "n6",
+         "efeito": "agrava",
+         "forca": "moderada",
+         "origem": "dita pelo paciente",
+         "trecho": "depois que ele foi a noite ficou comprida"
+        },
+        {
+         "de": "n6",
+         "para": "n1",
+         "efeito": "agrava",
+         "forca": "forte",
+         "origem": "dita pelo paciente",
+         "trecho": "sozinha eu não desligo"
+        },
+        {
+         "de": "n2",
+         "para": "n1",
+         "efeito": "sustenta",
+         "forca": "moderada",
+         "origem": "lida",
+         "trecho": null
+        },
+        {
+         "de": "n3",
+         "para": "n2",
+         "efeito": "agrava",
+         "forca": "moderada",
+         "origem": "lida",
+         "trecho": null
+        }
+       ],
+       "o_que_significa": "A insônia está no centro e nada a alivia ainda: as noites sozinha e a autocrítica a empurram."
+      }
+     },
+     "limites": [
+      "A transcrição marca pausas de forma irregular; a fluência foi lida pelas palavras, não pelo tempo."
+     ]
+    }
+   }
+  },
+  {
+   "consulta": "2026-10-27_1",
+   "asl": {
+    "consulta": {
+     "paciente": "M.",
+     "data": "2026-10-27",
+     "contexto": "Retorno de psicoterapia. Ela fala mais da mãe e, no fim, menciona a ideia de voltar a estudar.",
+     "temas": [
+      "o sono",
+      "a mãe",
+      "o fim do namoro",
+      "o trabalho no banco",
+      "voltar a estudar"
+     ],
+     "vezes_de_fala": 56
+    },
+    "percurso": [
+     {
+      "tema": "o sono",
+      "de": 1,
+      "ate": 4
+     },
+     {
+      "tema": "a mãe",
+      "de": 5,
+      "ate": 14
+     },
+     {
+      "tema": "o fim do namoro",
+      "de": 15,
+      "ate": 24
+     },
+     {
+      "tema": "a mãe",
+      "de": 25,
+      "ate": 33
+     },
+     {
+      "tema": "o trabalho no banco",
+      "de": 34,
+      "ate": 40
+     },
+     {
+      "tema": "a mãe",
+      "de": 41,
+      "ate": 46
+     },
+     {
+      "tema": "o fim do namoro",
+      "de": 47,
+      "ate": 51
+     },
+     {
+      "tema": "voltar a estudar",
+      "de": 52,
+      "ate": 56
+     }
+    ],
+    "morfossintaxe": {
+     "leitura": "As frases são curtas e coordenadas quando ela fala da mãe e dele; ficam longas e subordinadas quando explica o trabalho e o curso. Ela se coloca como sujeito em quase tudo, menos nas cenas da casa à noite, em que passa ao 'você' genérico, como se a experiência ficasse a um passo dela.",
+     "referencia": "Alternância entre 1ª pessoa e 'você' genérico ao narrar experiências dolorosas é descrita como distanciamento linguístico, que ajuda a regular o afeto ao falar delas (Orvell, Kross e Gelman, 2017).",
+     "evidencias": [
+      "cê chega e a casa tá lá, quieta",
+      "eu fui, eu falei, eu voltei"
+     ],
+     "contagens": [
+      {
+       "o_que": "'você' genérico",
+       "n": 7,
+       "onde": "o fim do namoro"
+      },
+      {
+       "o_que": "frases com subordinação",
+       "n": 18,
+       "onde": "o trabalho no banco e voltar a estudar"
+      }
+     ]
+    },
+    "semantica": {
+     "leitura": "Tristeza ainda dominante, com menos absolutistas. A explicação interna e global continua; pela primeira vez aparece um desejo com objeto, o curso.",
+     "referencia": "Palavras absolutistas aparecem com mais frequência na fala de pessoas com depressão e ideação persistente (Al-Mosaiwi e Johnstone, 2018). Estilo explicativo interno, estável e global para eventos ruins é descrito como fator de vulnerabilidade depressiva (Peterson e Seligman, 1984).",
+     "evidencias": [
+      "eu estrago tudo que dá certo",
+      "a casa ficou oca",
+      "nunca sei me vender"
+     ],
+     "afeto_dimensional": {
+      "consulta": {
+       "valencia": 3,
+       "ativacao": 6,
+       "dominancia": 3,
+       "base": "Tristeza nomeada do começo ao fim, com picos de agitação quando fala da mãe.",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      "por_tema": [
+       {
+        "tema": "o sono",
+        "valencia": 3,
+        "ativacao": 3,
+        "dominancia": 4,
+        "base": "Cansaço e desânimo, sem pressa.",
+        "trechos": [
+         "acordo às três e fico olhando o teto"
+        ]
+       },
+       {
+        "tema": "o trabalho no banco",
+        "valencia": 4,
+        "ativacao": 6,
+        "dominancia": 3,
+        "base": "Pressão descrita de fora, como algo que acontece com ela.",
+        "trechos": [
+         "o banco é uma panela de pressão"
+        ]
+       },
+       {
+        "tema": "a mãe",
+        "valencia": 3,
+        "ativacao": 8,
+        "dominancia": 2,
+        "base": "Frases rápidas, interrompidas, e a sensação de não ter saída.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       },
+       {
+        "tema": "o fim do namoro",
+        "valencia": 2,
+        "ativacao": 6,
+        "dominancia": 2,
+        "base": "Perda dita com absolutistas e culpa.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       },
+       {
+        "tema": "voltar a estudar",
+        "valencia": 5,
+        "ativacao": 4,
+        "dominancia": 4,
+        "base": "Planos no futuro, com dúvida, mas com verbo na primeira pessoa.",
+        "trechos": [
+         "eu quero abrir uma janela"
+        ]
+       }
+      ]
+     },
+     "estilo_explicativo": {
+      "explicacoes": [
+       {
+        "acontecimento": "não ser promovida",
+        "tema": "o trabalho no banco",
+        "tipo": "ruim",
+        "trecho": "é porque eu nunca sei me vender",
+        "internalidade": 6,
+        "estabilidade": 6,
+        "globalidade": 5
+       },
+       {
+        "acontecimento": "o fim do namoro",
+        "tema": "o fim do namoro",
+        "tipo": "ruim",
+        "trecho": "eu estrago tudo que dá certo",
+        "internalidade": 7,
+        "estabilidade": 6,
+        "globalidade": 7
+       },
+       {
+        "acontecimento": "a insônia",
+        "tema": "o sono",
+        "tipo": "ruim",
+        "trecho": "desde sempre eu sou assim, de cabeça ligada",
+        "internalidade": 6,
+        "estabilidade": 7,
+        "globalidade": 5
+       },
+       {
+        "acontecimento": "a briga com a mãe",
+        "tema": "a mãe",
+        "tipo": "ruim",
+        "trecho": "ela tava num dia ruim",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 2
+       },
+       {
+        "acontecimento": "a vaga no curso",
+        "tema": "voltar a estudar",
+        "tipo": "bom",
+        "trecho": "acho que deram sorte comigo",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 3
+       }
+      ],
+      "sintese": "Com quatro acontecimentos ruins explicados, o estilo é interno, estável e global para o que diz respeito a ela; a exceção é a mãe, que ela desculpa. O único acontecimento bom vai para a sorte."
+     },
+     "afetos_primarios": [
+      {
+       "afeto": "tristeza",
+       "causa": "o próprio paciente",
+       "trecho": "eu estrago tudo que dá certo"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "externa",
+       "trecho": "ele nem mandou mensagem"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "o próprio paciente",
+       "trecho": "nunca sei me vender"
+      },
+      {
+       "afeto": "desejo",
+       "causa": "nenhuma",
+       "trecho": "eu quero abrir uma janela"
+      },
+      {
+       "afeto": "alegria",
+       "causa": "externa",
+       "trecho": "quando a moça da secretaria ligou eu ri sozinha"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "externa",
+       "trecho": "ela liga e eu já fico com o coração na boca"
+      }
+     ],
+     "metaforas": [
+      {
+       "trecho": "o banco é uma panela de pressão",
+       "vez": 9,
+       "origem": "cozinha",
+       "destino": "o trabalho",
+       "recorrente": false
+      },
+      {
+       "trecho": "a casa ficou oca",
+       "vez": 26,
+       "origem": "objeto vazio",
+       "destino": "a ausência dele",
+       "recorrente": true
+      },
+      {
+       "trecho": "eu quero abrir uma janela",
+       "vez": 48,
+       "origem": "casa",
+       "destino": "o curso",
+       "recorrente": false
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "palavras absolutistas",
+       "n": 17,
+       "onde": "o fim do namoro e o sono"
+      },
+      {
+       "o_que": "hostilidade para dentro",
+       "n": 6,
+       "onde": "o fim do namoro"
+      },
+      {
+       "o_que": "ansiedade de separação",
+       "n": 4,
+       "onde": "a mãe e o fim do namoro"
+      }
+     ]
+    },
+    "pragmatica": {
+     "leitura": "A fala afirma e lamenta; pede pouco. Os compromissos aparecem quase só quando ela fala do curso, e ali o verbo passa para a primeira pessoa no futuro. Duas negações que ninguém pediu tocam justamente a raiva da mãe e o pensamento nele.",
+     "referencia": "Predomínio de assertivos e expressivos, com poucos diretivos e comissivos, é o padrão descrito em falas de humor deprimido, em que a fala relata mais do que age sobre o outro (Searle, 1976; Bernard et al., 2016).",
+     "evidencias": [
+      "vou fazer a matrícula na sexta",
+      "não é que eu tenha raiva dela"
+     ],
+     "atos_de_fala": [
+      {
+       "tipo": "assertivo",
+       "frequencia": "predominante",
+       "trechos": [
+        "acordo às três"
+       ]
+      },
+      {
+       "tipo": "expressivo",
+       "frequencia": "frequente",
+       "trechos": [
+        "que saco isso"
+       ]
+      },
+      {
+       "tipo": "comissivo",
+       "frequencia": "ocasional",
+       "trechos": [
+        "vou fazer a matrícula na sexta"
+       ]
+      },
+      {
+       "tipo": "diretivo",
+       "frequencia": "raro",
+       "trechos": [
+        "me fala se isso é normal"
+       ]
+      }
+     ],
+     "usos_proprios": [
+      {
+       "palavra": "cansada",
+       "sentido_no_uso_do_paciente": "sem vontade de nada, não cansaço do corpo",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      {
+       "palavra": "normal",
+       "sentido_no_uso_do_paciente": "o que a mãe espera dela",
+       "trechos": [
+        "queria ser normal pra ela"
+       ]
+      }
+     ],
+     "funcao_reflexiva": {
+      "nota_tipica": 3,
+      "nota_maxima": 4,
+      "base": "Começa a perguntar o que a mãe sente, sem chegar a ligar com o que ela mesma sente.",
+      "trechos": [
+       "acho que ela liga porque tem medo de ficar sozinha"
+      ]
+     },
+     "negacoes_nao_solicitadas": [
+      {
+       "trecho": "não é que eu tenha raiva dela",
+       "vez": 38,
+       "contexto": "vinha contando a ligação da mãe; ninguém falou em raiva"
+      },
+      {
+       "trecho": "eu não fico pensando nele, não",
+       "vez": 44,
+       "contexto": "depois de descrever a casa à noite, sem pergunta sobre ele"
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "comissivos",
+       "n": 2,
+       "onde": "voltar a estudar"
+      },
+      {
+       "o_que": "pedidos de confirmação ('né?', 'entende?')",
+       "n": 12,
+       "onde": "a mãe"
+      }
+     ]
+    },
+    "coerencia_coesao": {
+     "leitura": "O relato se mantém ligado dentro de cada tema. As trocas sem aviso acontecem sempre na direção da mãe ou dele, como se esses temas puxassem a fala. A mãe volta três vezes e, na última, ela diz pela primeira vez o que sente; o fim do namoro volta três vezes com a mesma cena.",
+     "referencia": "Mudanças de tópico sem marcador que levam sempre ao mesmo tema são descritas como sinal de saliência afetiva, e não de desorganização, quando a coesão dentro de cada tema se mantém (Andreasen, 1986; Halliday e Hasan, 1976).",
+     "evidencias": [
+      "minha mãe ligou de novo ontem",
+      "ah, mas isso é outra coisa"
+     ],
+     "tlc": [
+      {
+       "fenomeno": "perda de meta",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "e aí o que eu ia dizer é que",
+       "vez": 33
+      },
+      {
+       "fenomeno": "tangencialidade",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "ah, mas isso é outra coisa",
+       "vez": 13
+      }
+     ],
+     "retornos_de_tema": [
+      {
+       "tema": "a mãe",
+       "vezes": 2,
+       "o_que_muda": "Na segunda volta aparece o medo da mãe de ficar sozinha."
+      },
+      {
+       "tema": "o fim do namoro",
+       "vezes": 1,
+       "o_que_muda": "Volta igual."
+      },
+      {
+       "tema": "voltar a estudar",
+       "vezes": 0,
+       "o_que_muda": "Aparece uma vez, no fim."
+      }
+     ],
+     "quebras_sem_marca": [
+      {
+       "trecho": "minha mãe ligou de novo ontem",
+       "vez": 15,
+       "coincide_com": "saída do trabalho para a mãe"
+      },
+      {
+       "trecho": "ele nem mandou mensagem",
+       "vez": 24,
+       "coincide_com": "saída do sono para o namoro"
+      }
+     ]
+    },
+    "complexidade": {
+     "leitura": "Quase sempre uma perspectiva só. A riqueza de detalhe sobe muito na cena da noite em que ele foi embora e cai no trabalho, que ela descreve só em termos gerais. A única vez em que considera dois lados é quando pensa no medo da mãe.",
+     "referencia": "Atividade referencial alta em episódios de perda, com elaboração baixa ao redor, é descrita como memória viva ainda não simbolizada (Bucci, 1997). Complexidade integrativa baixa sob estresse é o padrão esperado (Suedfeld e Tetlock, 1977).",
+     "evidencias": [
+      "por um lado eu entendo ela",
+      "ele pegou a mochila azul e deixou a chave na pia"
+     ],
+     "complexidade_integrativa": {
+      "nota_tipica": 2,
+      "minima": 1,
+      "maxima": 3,
+      "base": "Quase sempre uma perspectiva só; chega a 4 quando considera o lado da mãe.",
+      "trechos": [
+       "por um lado eu entendo ela"
+      ]
+     },
+     "atividade_referencial": {
+      "episodios": [
+       {
+        "episodio": "a noite em que ele foi embora",
+        "tema": "o fim do namoro",
+        "concretude": 8,
+        "especificidade": 8,
+        "clareza": 7,
+        "imagem": 8,
+        "ra": 8.0
+       },
+       {
+        "episodio": "a ligação da mãe",
+        "tema": "a mãe",
+        "concretude": 6,
+        "especificidade": 6,
+        "clareza": 5,
+        "imagem": 5,
+        "ra": 5.5
+       },
+       {
+        "episodio": "o primeiro dia de aula imaginado",
+        "tema": "voltar a estudar",
+        "concretude": 3,
+        "especificidade": 2,
+        "clareza": 3,
+        "imagem": 4,
+        "ra": 3.0
+       },
+       {
+        "episodio": "o dia a dia no banco",
+        "tema": "o trabalho no banco",
+        "concretude": 4,
+        "especificidade": 3,
+        "clareza": 5,
+        "imagem": 3,
+        "ra": 3.8
+       }
+      ],
+      "base": "A RA sobe na cena da separação e cai no trabalho."
+     }
+    },
+    "fluencia": {
+     "leitura": "A fala é fluida no trabalho e no curso. Os falsos começos e as frases abandonadas se juntam na mãe e nele.",
+     "referencia": "Em adultos falantes do português brasileiro, as disfluências comuns ficam em torno de 12 por 200 sílabas e as gagas perto de 2 (Castro et al., 2014). Aqui o que pesa é onde elas se concentram.",
+     "evidencias": [
+      "quando ela fala assim eu",
+      "meu pai, minha mãe disse"
+     ],
+     "abandonos_sem_reparo": [
+      {
+       "trecho": "quando ela fala assim eu",
+       "vez": 40,
+       "tema": "a mãe"
+      },
+      {
+       "trecho": "se ele tivesse",
+       "vez": 56,
+       "tema": "o fim do namoro"
+      }
+     ],
+     "frequencia_disfluencias": {
+      "comuns": "frequente",
+      "gagas": "rara"
+     },
+     "trocas_autocorrigidas": [
+      {
+       "trecho": "meu pai, minha mãe disse",
+       "vez": 37
+      }
+     ],
+     "possiveis_erros_transcricao": [
+      {
+       "trecho": "fui tirar o estrato",
+       "motivo": "o contexto é o banco: é 'extrato'"
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "falsos começos",
+       "n": 11,
+       "onde": "a mãe e o fim do namoro"
+      },
+      {
+       "o_que": "autocorreções",
+       "n": 4,
+       "onde": "a mãe"
+      }
+     ]
+    },
+    "consistencia": {
+     "leitura": "A cronologia é estável e bem marcada. Ela conta a história fora de ordem: começa pela insônia de agora, volta seis anos ao banco, salta para agosto e termina no futuro do curso. A contradição sobre o sono se desfaz quando ela liga a piora à saída dele. A conversa que queria ter tido com ele fica sem desfecho.",
+     "referencia": "Linha do tempo coerente com uma narrativa central sem resolução é o padrão descrito em luto recente (McAdams, 2001; Labov e Waletzky, 1967).",
+     "evidencias": [
+      "faz semanas que não durmo direito",
+      "em fevereiro começa"
+     ],
+     "linha_do_tempo": [
+      {
+       "ordem": 1,
+       "fato": "entra no banco",
+       "marcador": "há seis anos",
+       "vez": 8
+      },
+      {
+       "ordem": 2,
+       "fato": "começa o namoro",
+       "marcador": "em 2023",
+       "vez": 25
+      },
+      {
+       "ordem": 3,
+       "fato": "ele vai embora",
+       "marcador": "em agosto",
+       "vez": 27
+      },
+      {
+       "ordem": 4,
+       "fato": "a mãe passa a ligar todo dia",
+       "marcador": "depois que ele saiu",
+       "vez": 16
+      },
+      {
+       "ordem": 5,
+       "fato": "a insônia piora",
+       "marcador": "desde o inverno",
+       "vez": 2
+      }
+     ],
+     "narrativas_sem_resolucao": [
+      "a conversa que ela queria ter tido com ele"
+     ],
+     "sonhos": [
+      {
+       "trecho": "sonhei que perdia o ônibus e ficava na rodoviária",
+       "vez": 21
+      }
+     ],
+     "contradicoes": [
+      {
+       "referente": "o sono",
+       "afirmacao_1": "eu durmo bem, é só que acordo",
+       "vez_1": 4,
+       "afirmacao_2": "faz semanas que não durmo direito",
+       "vez_2": 22
+      }
+     ],
+     "antecipacoes": [
+      {
+       "trecho": "vai ser difícil conciliar com o banco",
+       "modalizacao": "certeza",
+       "relato": "em parte"
+      },
+      {
+       "trecho": "ela vai achar besteira",
+       "modalizacao": "certeza",
+       "relato": "desmente"
+      }
+     ]
+    },
+    "predicao": {
+     "afetos_derivados": [
+      {
+       "afeto": "desesperança",
+       "potencia": "diminui",
+       "base": "Tristeza com causa nela, estável."
+      },
+      {
+       "afeto": "esperança",
+       "potencia": "aumenta",
+       "base": "Desejo com muita dúvida, no futuro."
+      }
+     ],
+     "hipoteses": [
+      {
+       "hipotese": "A raiva da mãe não pode ser dita e aparece como cansaço.",
+       "marcadores": [
+        "negação não solicitada",
+        "troca autocorrigida"
+       ]
+      },
+      {
+       "hipotese": "A separação ainda não foi elaborada como perda.",
+       "marcadores": [
+        "símbolo recorrente",
+        "retorno sem elaboração",
+        "sonho"
+       ]
+      }
+     ],
+     "direcao": {
+      "leitura": "A fala começa a olhar para a frente, mas o curso ainda é só ideia.",
+      "favorece": [
+       "a ideia do curso"
+      ],
+      "dificulta": [
+       "as ligações da mãe"
+      ],
+      "acompanhar": [
+       "se o curso ganha data"
+      ]
+     },
+     "potencia_de_agir": "estável"
+    },
+    "sintese": {
+     "perfil": "A mãe ocupa o centro desta consulta. M. ainda explica o que dá errado como defeito dela, mas começa a perguntar o que a mãe sente e, no fim, fala pela primeira vez de voltar a estudar.",
+     "achados": [
+      "A mãe volta três vezes, com a maior ativação da consulta.",
+      "Primeira menção ao curso, ainda vaga.",
+      "Menos absolutistas do que na consulta anterior."
+     ],
+     "relacoes_entre_dominios": "A ativação alta da mãe coincide com as quebras sem marca, com os falsos começos e com as negações não solicitadas: o mesmo ponto aparece em quatro domínios. A riqueza de detalhe na cena da separação, sem nada novo nos retornos, junta complexidade e coerência na leitura de um luto parado.",
+     "cruzamentos": [
+      {
+       "o_que": "a mãe",
+       "dominios": [
+        "semantica",
+        "fluencia",
+        "coerencia_coesao"
+       ],
+       "leitura": "Ativação 8, falsos começos e trocas de tema sem aviso na direção dela."
+      }
+     ],
+     "referenciais": {
+      "rdoc": [
+       {
+        "dominio": "sistemas de valência negativa",
+        "construto": "perda",
+        "intensidade": 3,
+        "base": "A ausência dele organiza a fala da noite, do sono e da casa.",
+        "o_que_significa": "A perda é o que mais pesa agora: é ela que liga o sono ruim à casa vazia.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       },
+       {
+        "dominio": "processos sociais",
+        "construto": "afiliação e apego",
+        "intensidade": 2,
+        "base": "A mãe e ele aparecem como as relações que regulam (ou desregulam) o dia.",
+        "o_que_significa": "O que acontece com ela depende muito de quem está perto ou longe.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       },
+       {
+        "dominio": "sistemas de valência positiva",
+        "construto": "antecipação de recompensa",
+        "intensidade": 1,
+        "base": "O curso traz expectativa, com dúvida.",
+        "o_que_significa": "Há uma porta de prazer à frente, ainda frágil.",
+        "trechos": [
+         "eu quero abrir uma janela"
+        ]
+       }
+      ],
+      "hitop": [
+       {
+        "espectro": "internalizante",
+        "intensidade": 2,
+        "base": "Tristeza persistente, autocrítica e insônia.",
+        "o_que_significa": "O sofrimento vai para dentro: em vez de brigar, ela se culpa e perde o sono.",
+        "trechos": [
+         "eu estrago tudo que dá certo"
+        ]
+       }
+      ],
+      "big_five": [
+       {
+        "traco": "neuroticismo",
+        "direcao": "alta",
+        "base": "Preocupação, culpa e reatividade à mãe; uma consulta é amostra pequena.",
+        "o_que_significa": "Ela sente as coisas com força e demora a voltar ao normal; isso é jeito de ser e também momento.",
+        "trechos": [
+         "fico com o coração na boca"
+        ]
+       },
+       {
+        "traco": "conscienciosidade",
+        "direcao": "alta",
+        "base": "Rotina de trabalho cumprida e plano de curso com data.",
+        "o_que_significa": "Mesmo mal, ela organiza e cumpre; é um recurso.",
+        "trechos": [
+         "vou fazer a matrícula na sexta"
+        ]
+       }
+      ],
+      "perma": [
+       {
+        "pilar": "emoção positiva",
+        "nota": 2,
+        "base": "Uma única lembrança de riso em toda a consulta.",
+        "o_que_significa": "Momentos bons são raros agora; quando aparecem, vêm de fora.",
+        "trechos": [
+         "eu ri sozinha"
+        ]
+       },
+       {
+        "pilar": "engajamento",
+        "nota": 2,
+        "base": "Fala do trabalho no automático; só o curso desperta interesse.",
+        "o_que_significa": "Pouca coisa a absorve; o curso é a exceção.",
+        "trechos": [
+         "no banco eu faço no automático"
+        ]
+       },
+       {
+        "pilar": "relações",
+        "nota": 3,
+        "base": "Relações descritas como pressão (mãe) ou falta (ele).",
+        "o_que_significa": "As relações próximas hoje pesam mais do que sustentam.",
+        "trechos": [
+         "ela liga todo dia"
+        ]
+       },
+       {
+        "pilar": "sentido",
+        "nota": 3,
+        "base": "O curso começa a dar direção.",
+        "o_que_significa": "Ela está procurando um porquê, e o curso é o primeiro candidato.",
+        "trechos": [
+         "queria fazer algo que fosse meu"
+        ]
+       },
+       {
+        "pilar": "realização",
+        "nota": 4,
+        "base": "Se reconhece competente no banco, mas não reconhecida.",
+        "o_que_significa": "Ela faz bem, mas não sente que conquista.",
+        "trechos": [
+         "eu sei fazer, mas ninguém vê"
+        ]
+       }
+      ],
+      "whodas": [
+       {
+        "dominio": "cognição",
+        "dificuldade": 2,
+        "base": "Queixa de concentração no trabalho depois das noites ruins.",
+        "o_que_significa": "O sono ruim já respinga na atenção.",
+        "trechos": [
+         "leio a mesma planilha três vezes"
+        ]
+       },
+       {
+        "dominio": "relações com as pessoas",
+        "dificuldade": 3,
+        "base": "Evita amigas e fica tensa com a mãe.",
+        "o_que_significa": "Estar com as pessoas está custando esforço.",
+        "trechos": [
+         "parei de responder o grupo"
+        ]
+       },
+       {
+        "dominio": "atividades de vida",
+        "dificuldade": 3,
+        "base": "Cumpre o trabalho com esforço; a casa ficou de lado.",
+        "o_que_significa": "Ela dá conta do essencial, com custo.",
+        "trechos": [
+         "a louça fica lá"
+        ]
+       },
+       {
+        "dominio": "participação na sociedade",
+        "dificuldade": 2,
+        "base": "Deixou de sair nos fins de semana.",
+        "o_que_significa": "O mundo dela encolheu um pouco.",
+        "trechos": [
+         "sábado eu nem saio"
+        ]
+       }
+      ],
+      "rede": {
+       "nos": [
+        {
+         "id": "n1",
+         "descricao": "insônia"
+        },
+        {
+         "id": "n2",
+         "descricao": "autocrítica"
+        },
+        {
+         "id": "n3",
+         "descricao": "ligações da mãe"
+        },
+        {
+         "id": "n4",
+         "descricao": "ausência dele"
+        },
+        {
+         "id": "n5",
+         "descricao": "plano do curso"
+        },
+        {
+         "id": "n6",
+         "descricao": "noites sozinha"
+        }
+       ],
+       "arestas": [
+        {
+         "de": "n4",
+         "para": "n6",
+         "efeito": "agrava",
+         "forca": "moderada",
+         "origem": "dita pelo paciente",
+         "trecho": "depois que ele foi a noite ficou comprida"
+        },
+        {
+         "de": "n6",
+         "para": "n1",
+         "efeito": "agrava",
+         "forca": "forte",
+         "origem": "dita pelo paciente",
+         "trecho": "sozinha eu não desligo"
+        },
+        {
+         "de": "n2",
+         "para": "n1",
+         "efeito": "sustenta",
+         "forca": "moderada",
+         "origem": "lida",
+         "trecho": null
+        },
+        {
+         "de": "n3",
+         "para": "n2",
+         "efeito": "agrava",
+         "forca": "moderada",
+         "origem": "lida",
+         "trecho": null
+        },
+        {
+         "de": "n5",
+         "para": "n2",
+         "efeito": "alivia",
+         "forca": "fraca",
+         "origem": "lida",
+         "trecho": null
+        },
+        {
+         "de": "n5",
+         "para": "n1",
+         "efeito": "alivia",
+         "forca": "fraca",
+         "origem": "dita pelo paciente",
+         "trecho": "talvez cansando a cabeça eu durma"
+        }
+       ],
+       "o_que_significa": "A insônia está no centro, empurrada pelas noites sozinha e pela autocrítica; o curso é a única coisa que hoje alivia dois pontos ao mesmo tempo."
+      }
+     },
+     "limites": [
+      "A transcrição marca pausas de forma irregular; a fluência foi lida pelas palavras, não pelo tempo."
+     ]
+    }
+   }
+  },
+  {
+   "consulta": "2026-11-24_1",
+   "asl": {
+    "consulta": {
+     "paciente": "M.",
+     "data": "2026-11-24",
+     "contexto": "Retorno de psicoterapia, quinta semana desde a separação. Ela abre pelo sono; o médico acompanha os temas que ela traz e fala longamente sobre o luto no meio da consulta, o que ela recebe voltando à mãe.",
+     "temas": [
+      "o sono",
+      "o trabalho no banco",
+      "a mãe",
+      "o fim do namoro",
+      "voltar a estudar"
+     ],
+     "vezes_de_fala": 64
+    },
+    "percurso": [
+     {
+      "tema": "o sono",
+      "de": 1,
+      "ate": 6
+     },
+     {
+      "tema": "o trabalho no banco",
+      "de": 7,
+      "ate": 14
+     },
+     {
+      "tema": "a mãe",
+      "de": 15,
+      "ate": 19
+     },
+     {
+      "tema": "o sono",
+      "de": 20,
+      "ate": 23
+     },
+     {
+      "tema": "o fim do namoro",
+      "de": 24,
+      "ate": 31
+     },
+     {
+      "tema": "o trabalho no banco",
+      "de": 32,
+      "ate": 35
+     },
+     {
+      "tema": "a mãe",
+      "de": 36,
+      "ate": 41
+     },
+     {
+      "tema": "o fim do namoro",
+      "de": 42,
+      "ate": 46
+     },
+     {
+      "tema": "voltar a estudar",
+      "de": 47,
+      "ate": 50
+     },
+     {
+      "tema": "a mãe",
+      "de": 51,
+      "ate": 54
+     },
+     {
+      "tema": "o fim do namoro",
+      "de": 55,
+      "ate": 58
+     },
+     {
+      "tema": "voltar a estudar",
+      "de": 59,
+      "ate": 64
+     }
+    ],
+    "morfossintaxe": {
+     "leitura": "As frases são curtas e coordenadas quando ela fala da mãe e dele; ficam longas e subordinadas quando explica o trabalho e o curso. Ela se coloca como sujeito em quase tudo, menos nas cenas da casa à noite, em que passa ao 'você' genérico, como se a experiência ficasse a um passo dela.",
+     "referencia": "Alternância entre 1ª pessoa e 'você' genérico ao narrar experiências dolorosas é descrita como distanciamento linguístico, que ajuda a regular o afeto ao falar delas (Orvell, Kross e Gelman, 2017).",
+     "evidencias": [
+      "cê chega e a casa tá lá, quieta",
+      "eu fui, eu falei, eu voltei"
+     ],
+     "contagens": [
+      {
+       "o_que": "'você' genérico",
+       "n": 7,
+       "onde": "o fim do namoro"
+      },
+      {
+       "o_que": "frases com subordinação",
+       "n": 18,
+       "onde": "o trabalho no banco e voltar a estudar"
+      }
+     ]
+    },
+    "semantica": {
+     "leitura": "Tristeza nomeada do começo ao fim, com pico de agitação quando aparece a mãe. As palavras absolutistas ('nunca', 'tudo', 'sempre') se juntam no fim do namoro e no sono. Tudo o que deu errado é explicado por um defeito dela, que dura e vale para tudo; a mãe é desculpada. A casa oca é a imagem que volta.",
+     "referencia": "Palavras absolutistas aparecem com mais frequência na fala de pessoas com depressão e ideação persistente (Al-Mosaiwi e Johnstone, 2018). Estilo explicativo interno, estável e global para eventos ruins é descrito como fator de vulnerabilidade depressiva (Peterson e Seligman, 1984).",
+     "evidencias": [
+      "eu estrago tudo que dá certo",
+      "a casa ficou oca",
+      "nunca sei me vender"
+     ],
+     "afeto_dimensional": {
+      "consulta": {
+       "valencia": 3,
+       "ativacao": 5,
+       "dominancia": 4,
+       "base": "Tristeza nomeada do começo ao fim, com picos de agitação quando fala da mãe.",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      "por_tema": [
+       {
+        "tema": "o sono",
+        "valencia": 3,
+        "ativacao": 3,
+        "dominancia": 4,
+        "base": "Cansaço e desânimo, sem pressa.",
+        "trechos": [
+         "acordo às três e fico olhando o teto"
+        ]
+       },
+       {
+        "tema": "o trabalho no banco",
+        "valencia": 4,
+        "ativacao": 6,
+        "dominancia": 3,
+        "base": "Pressão descrita de fora, como algo que acontece com ela.",
+        "trechos": [
+         "o banco é uma panela de pressão"
+        ]
+       },
+       {
+        "tema": "a mãe",
+        "valencia": 3,
+        "ativacao": 8,
+        "dominancia": 2,
+        "base": "Frases rápidas, interrompidas, e a sensação de não ter saída.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       },
+       {
+        "tema": "o fim do namoro",
+        "valencia": 2,
+        "ativacao": 6,
+        "dominancia": 3,
+        "base": "Perda dita com absolutistas e culpa.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       },
+       {
+        "tema": "voltar a estudar",
+        "valencia": 6,
+        "ativacao": 5,
+        "dominancia": 6,
+        "base": "Planos no futuro, com dúvida, mas com verbo na primeira pessoa.",
+        "trechos": [
+         "eu quero abrir uma janela"
+        ]
+       }
+      ]
+     },
+     "estilo_explicativo": {
+      "explicacoes": [
+       {
+        "acontecimento": "não ser promovida",
+        "tema": "o trabalho no banco",
+        "tipo": "ruim",
+        "trecho": "é porque eu nunca sei me vender",
+        "internalidade": 6,
+        "estabilidade": 6,
+        "globalidade": 5
+       },
+       {
+        "acontecimento": "o fim do namoro",
+        "tema": "o fim do namoro",
+        "tipo": "ruim",
+        "trecho": "eu estrago tudo que dá certo",
+        "internalidade": 7,
+        "estabilidade": 6,
+        "globalidade": 7
+       },
+       {
+        "acontecimento": "a insônia",
+        "tema": "o sono",
+        "tipo": "ruim",
+        "trecho": "desde sempre eu sou assim, de cabeça ligada",
+        "internalidade": 6,
+        "estabilidade": 7,
+        "globalidade": 5
+       },
+       {
+        "acontecimento": "a briga com a mãe",
+        "tema": "a mãe",
+        "tipo": "ruim",
+        "trecho": "ela tava num dia ruim",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 2
+       },
+       {
+        "acontecimento": "a vaga no curso",
+        "tema": "voltar a estudar",
+        "tipo": "bom",
+        "trecho": "acho que deram sorte comigo",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 3
+       }
+      ],
+      "sintese": "Com quatro acontecimentos ruins explicados, o estilo é interno, estável e global para o que diz respeito a ela; a exceção é a mãe, que ela desculpa. O único acontecimento bom vai para a sorte."
+     },
+     "afetos_primarios": [
+      {
+       "afeto": "tristeza",
+       "causa": "o próprio paciente",
+       "trecho": "eu estrago tudo que dá certo"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "externa",
+       "trecho": "ele nem mandou mensagem"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "o próprio paciente",
+       "trecho": "nunca sei me vender"
+      },
+      {
+       "afeto": "desejo",
+       "causa": "nenhuma",
+       "trecho": "eu quero abrir uma janela"
+      },
+      {
+       "afeto": "alegria",
+       "causa": "externa",
+       "trecho": "quando a moça da secretaria ligou eu ri sozinha"
+      },
+      {
+       "afeto": "tristeza",
+       "causa": "externa",
+       "trecho": "ela liga e eu já fico com o coração na boca"
+      }
+     ],
+     "metaforas": [
+      {
+       "trecho": "o banco é uma panela de pressão",
+       "vez": 9,
+       "origem": "cozinha",
+       "destino": "o trabalho",
+       "recorrente": false
+      },
+      {
+       "trecho": "a casa ficou oca",
+       "vez": 26,
+       "origem": "objeto vazio",
+       "destino": "a ausência dele",
+       "recorrente": true
+      },
+      {
+       "trecho": "eu quero abrir uma janela",
+       "vez": 48,
+       "origem": "casa",
+       "destino": "o curso",
+       "recorrente": false
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "palavras absolutistas",
+       "n": 14,
+       "onde": "o fim do namoro e o sono"
+      },
+      {
+       "o_que": "hostilidade para dentro",
+       "n": 6,
+       "onde": "o fim do namoro"
+      },
+      {
+       "o_que": "ansiedade de separação",
+       "n": 4,
+       "onde": "a mãe e o fim do namoro"
+      }
+     ]
+    },
+    "pragmatica": {
+     "leitura": "A fala afirma e lamenta; pede pouco. Os compromissos aparecem quase só quando ela fala do curso, e ali o verbo passa para a primeira pessoa no futuro. Duas negações que ninguém pediu tocam justamente a raiva da mãe e o pensamento nele.",
+     "referencia": "Predomínio de assertivos e expressivos, com poucos diretivos e comissivos, é o padrão descrito em falas de humor deprimido, em que a fala relata mais do que age sobre o outro (Searle, 1976; Bernard et al., 2016).",
+     "evidencias": [
+      "vou fazer a matrícula na sexta",
+      "não é que eu tenha raiva dela"
+     ],
+     "atos_de_fala": [
+      {
+       "tipo": "assertivo",
+       "frequencia": "predominante",
+       "trechos": [
+        "acordo às três"
+       ]
+      },
+      {
+       "tipo": "expressivo",
+       "frequencia": "frequente",
+       "trechos": [
+        "que saco isso"
+       ]
+      },
+      {
+       "tipo": "comissivo",
+       "frequencia": "ocasional",
+       "trechos": [
+        "vou fazer a matrícula na sexta"
+       ]
+      },
+      {
+       "tipo": "diretivo",
+       "frequencia": "raro",
+       "trechos": [
+        "me fala se isso é normal"
+       ]
+      }
+     ],
+     "usos_proprios": [
+      {
+       "palavra": "cansada",
+       "sentido_no_uso_do_paciente": "sem vontade de nada, não cansaço do corpo",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      {
+       "palavra": "normal",
+       "sentido_no_uso_do_paciente": "o que a mãe espera dela",
+       "trechos": [
+        "queria ser normal pra ela"
+       ]
+      }
+     ],
+     "funcao_reflexiva": {
+      "nota_tipica": 3,
+      "nota_maxima": 5,
+      "base": "Descreve estados mentais dos outros de forma genérica; uma vez liga a ligação da mãe ao medo dela de ficar sozinha.",
+      "trechos": [
+       "acho que ela liga porque tem medo de ficar sozinha"
+      ]
+     },
+     "negacoes_nao_solicitadas": [
+      {
+       "trecho": "não é que eu tenha raiva dela",
+       "vez": 38,
+       "contexto": "vinha contando a ligação da mãe; ninguém falou em raiva"
+      },
+      {
+       "trecho": "eu não fico pensando nele, não",
+       "vez": 44,
+       "contexto": "depois de descrever a casa à noite, sem pergunta sobre ele"
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "comissivos",
+       "n": 5,
+       "onde": "voltar a estudar"
+      },
+      {
+       "o_que": "pedidos de confirmação ('né?', 'entende?')",
+       "n": 12,
+       "onde": "a mãe"
+      }
+     ]
+    },
+    "coerencia_coesao": {
+     "leitura": "O relato se mantém ligado dentro de cada tema. As trocas sem aviso acontecem sempre na direção da mãe ou dele, como se esses temas puxassem a fala. A mãe volta três vezes e, na última, ela diz pela primeira vez o que sente; o fim do namoro volta três vezes com a mesma cena.",
+     "referencia": "Mudanças de tópico sem marcador que levam sempre ao mesmo tema são descritas como sinal de saliência afetiva, e não de desorganização, quando a coesão dentro de cada tema se mantém (Andreasen, 1986; Halliday e Hasan, 1976).",
+     "evidencias": [
+      "minha mãe ligou de novo ontem",
+      "ah, mas isso é outra coisa"
+     ],
+     "tlc": [
+      {
+       "fenomeno": "perda de meta",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "e aí o que eu ia dizer é que",
+       "vez": 33
+      },
+      {
+       "fenomeno": "tangencialidade",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "ah, mas isso é outra coisa",
+       "vez": 13
+      }
+     ],
+     "retornos_de_tema": [
+      {
+       "tema": "a mãe",
+       "vezes": 2,
+       "o_que_muda": "Na terceira vez ela diz pela primeira vez o que sente quando a mãe liga."
+      },
+      {
+       "tema": "o fim do namoro",
+       "vezes": 2,
+       "o_que_muda": "Volta sem nada novo: a mesma cena da casa à noite."
+      },
+      {
+       "tema": "o sono",
+       "vezes": 1,
+       "o_que_muda": "Na volta, liga a insônia às noites depois que ele saiu."
+      },
+      {
+       "tema": "o trabalho no banco",
+       "vezes": 1,
+       "o_que_muda": "Nada muda."
+      },
+      {
+       "tema": "voltar a estudar",
+       "vezes": 1,
+       "o_que_muda": "Na volta, o plano ganha data."
+      }
+     ],
+     "quebras_sem_marca": [
+      {
+       "trecho": "minha mãe ligou de novo ontem",
+       "vez": 15,
+       "coincide_com": "saída do trabalho para a mãe"
+      },
+      {
+       "trecho": "ele nem mandou mensagem",
+       "vez": 24,
+       "coincide_com": "saída do sono para o namoro"
+      }
+     ]
+    },
+    "complexidade": {
+     "leitura": "Quase sempre uma perspectiva só. A riqueza de detalhe sobe muito na cena da noite em que ele foi embora e cai no trabalho, que ela descreve só em termos gerais. A única vez em que considera dois lados é quando pensa no medo da mãe.",
+     "referencia": "Atividade referencial alta em episódios de perda, com elaboração baixa ao redor, é descrita como memória viva ainda não simbolizada (Bucci, 1997). Complexidade integrativa baixa sob estresse é o padrão esperado (Suedfeld e Tetlock, 1977).",
+     "evidencias": [
+      "por um lado eu entendo ela",
+      "ele pegou a mochila azul e deixou a chave na pia"
+     ],
+     "complexidade_integrativa": {
+      "nota_tipica": 2,
+      "minima": 1,
+      "maxima": 4,
+      "base": "Quase sempre uma perspectiva só; chega a 4 quando considera o lado da mãe.",
+      "trechos": [
+       "por um lado eu entendo ela"
+      ]
+     },
+     "atividade_referencial": {
+      "episodios": [
+       {
+        "episodio": "a noite em que ele foi embora",
+        "tema": "o fim do namoro",
+        "concretude": 8,
+        "especificidade": 8,
+        "clareza": 7,
+        "imagem": 8,
+        "ra": 7.8
+       },
+       {
+        "episodio": "a ligação da mãe",
+        "tema": "a mãe",
+        "concretude": 6,
+        "especificidade": 6,
+        "clareza": 5,
+        "imagem": 5,
+        "ra": 5.5
+       },
+       {
+        "episodio": "o primeiro dia de aula imaginado",
+        "tema": "voltar a estudar",
+        "concretude": 5,
+        "especificidade": 3,
+        "clareza": 4,
+        "imagem": 6,
+        "ra": 4.5
+       },
+       {
+        "episodio": "o dia a dia no banco",
+        "tema": "o trabalho no banco",
+        "concretude": 4,
+        "especificidade": 3,
+        "clareza": 5,
+        "imagem": 3,
+        "ra": 3.8
+       }
+      ],
+      "base": "A RA sobe na cena da separação e cai no trabalho, que ela descreve só em termos gerais."
+     }
+    },
+    "fluencia": {
+     "leitura": "A fala é fluida no trabalho e no curso. Os falsos começos e as frases abandonadas se juntam na mãe e nele.",
+     "referencia": "Em adultos falantes do português brasileiro, as disfluências comuns ficam em torno de 12 por 200 sílabas e as gagas perto de 2 (Castro et al., 2014). Aqui o que pesa é onde elas se concentram.",
+     "evidencias": [
+      "quando ela fala assim eu",
+      "meu pai, minha mãe disse"
+     ],
+     "abandonos_sem_reparo": [
+      {
+       "trecho": "quando ela fala assim eu",
+       "vez": 40,
+       "tema": "a mãe"
+      },
+      {
+       "trecho": "se ele tivesse",
+       "vez": 56,
+       "tema": "o fim do namoro"
+      }
+     ],
+     "frequencia_disfluencias": {
+      "comuns": "frequente",
+      "gagas": "rara"
+     },
+     "trocas_autocorrigidas": [
+      {
+       "trecho": "meu pai, minha mãe disse",
+       "vez": 37
+      }
+     ],
+     "possiveis_erros_transcricao": [
+      {
+       "trecho": "fui tirar o estrato",
+       "motivo": "o contexto é o banco: é 'extrato'"
+      }
+     ],
+     "contagens": [
+      {
+       "o_que": "falsos começos",
+       "n": 11,
+       "onde": "a mãe e o fim do namoro"
+      },
+      {
+       "o_que": "autocorreções",
+       "n": 4,
+       "onde": "a mãe"
+      }
+     ]
+    },
+    "consistencia": {
+     "leitura": "A cronologia é estável e bem marcada. Ela conta a história fora de ordem: começa pela insônia de agora, volta seis anos ao banco, salta para agosto e termina no futuro do curso. A contradição sobre o sono se desfaz quando ela liga a piora à saída dele. A conversa que queria ter tido com ele fica sem desfecho.",
+     "referencia": "Linha do tempo coerente com uma narrativa central sem resolução é o padrão descrito em luto recente (McAdams, 2001; Labov e Waletzky, 1967).",
+     "evidencias": [
+      "faz semanas que não durmo direito",
+      "em fevereiro começa"
+     ],
+     "linha_do_tempo": [
+      {
+       "ordem": 1,
+       "fato": "entra no banco",
+       "marcador": "há seis anos",
+       "vez": 8
+      },
+      {
+       "ordem": 2,
+       "fato": "começa o namoro",
+       "marcador": "em 2023",
+       "vez": 25
+      },
+      {
+       "ordem": 3,
+       "fato": "ele vai embora",
+       "marcador": "em agosto",
+       "vez": 27
+      },
+      {
+       "ordem": 4,
+       "fato": "a mãe passa a ligar todo dia",
+       "marcador": "depois que ele saiu",
+       "vez": 16
+      },
+      {
+       "ordem": 5,
+       "fato": "a insônia piora",
+       "marcador": "desde o inverno",
+       "vez": 2
+      },
+      {
+       "ordem": 6,
+       "fato": "se inscreve no curso",
+       "marcador": "semana passada",
+       "vez": 47
+      },
+      {
+       "ordem": 7,
+       "fato": "começo das aulas",
+       "marcador": "em fevereiro",
+       "vez": 60
+      }
+     ],
+     "narrativas_sem_resolucao": [
+      "a conversa que ela queria ter tido com ele"
+     ],
+     "sonhos": [
+      {
+       "trecho": "sonhei que perdia o ônibus e ficava na rodoviária",
+       "vez": 21
+      }
+     ],
+     "contradicoes": [
+      {
+       "referente": "o sono",
+       "afirmacao_1": "eu durmo bem, é só que acordo",
+       "vez_1": 4,
+       "afirmacao_2": "faz semanas que não durmo direito",
+       "vez_2": 22
+      }
+     ],
+     "antecipacoes": [
+      {
+       "trecho": "vai ser difícil conciliar com o banco",
+       "modalizacao": "certeza",
+       "relato": "em parte"
+      },
+      {
+       "trecho": "ela vai achar besteira",
+       "modalizacao": "certeza",
+       "relato": "desmente"
+      }
+     ]
+    },
+    "predicao": {
+     "afetos_derivados": [
+      {
+       "afeto": "desesperança",
+       "potencia": "diminui",
+       "base": "Tristeza com causa nela mesma, vista como estável: 'eu estrago tudo'."
+      },
+      {
+       "afeto": "esperança",
+       "potencia": "aumenta",
+       "base": "Desejo com dúvida, no futuro, ligado ao curso."
+      },
+      {
+       "afeto": "humildade",
+       "potencia": "diminui",
+       "base": "Tristeza ao olhar a própria impotência diante da mãe."
+      }
+     ],
+     "hipoteses": [
+      {
+       "hipotese": "A raiva da mãe não pode ser dita e aparece como cansaço.",
+       "marcadores": [
+        "negação não solicitada",
+        "troca autocorrigida"
+       ]
+      },
+      {
+       "hipotese": "A separação ainda não foi elaborada como perda.",
+       "marcadores": [
+        "símbolo recorrente",
+        "retorno sem elaboração",
+        "sonho"
+       ]
+      }
+     ],
+     "direcao": {
+      "leitura": "Até o próximo encontro, o curso é o ponto em que a fala sai da explicação interna e global e ganha verbo no futuro. Ali a potência de agir sobe; na mãe e nele, desce.",
+      "favorece": [
+       "a data da matrícula",
+       "a primeira vez em que nomeou o que sente com a mãe"
+      ],
+      "dificulta": [
+       "as ligações diárias da mãe",
+       "as noites sozinha na casa"
+      ],
+      "acompanhar": [
+       "se 'cansada' muda de sentido",
+       "se a cena da casa à noite volta com algo novo",
+       "se a explicação do que dá errado deixa de ser 'eu estrago tudo'"
+      ]
+     },
+     "potencia_de_agir": "estável"
+    },
+    "sintese": {
+     "perfil": "M. fala com fluência e cronologia firmes, em tom triste e de pouco controle. A fala volta à mãe e ao fim do namoro sem que nada novo entre, explica o que deu errado como defeito dela, e só no plano do curso aparecem compromisso, futuro e valência mais alta.",
+     "achados": [
+      "Explicação interna, estável e global para tudo de ruim que lhe acontece, menos para a mãe.",
+      "Negações não pedidas, frases abandonadas e trocas de tema sem aviso se juntam na mãe.",
+      "A cena da casa à noite volta três vezes igual, com a metáfora da casa oca.",
+      "No curso a fala muda: primeira pessoa, futuro, compromisso e valência mais alta."
+     ],
+     "relacoes_entre_dominios": "A ativação alta da mãe coincide com as quebras sem marca, com os falsos começos e com as negações não solicitadas: o mesmo ponto aparece em quatro domínios. A riqueza de detalhe na cena da separação, sem nada novo nos retornos, junta complexidade e coerência na leitura de um luto parado.",
+     "cruzamentos": [
+      {
+       "o_que": "a mãe",
+       "dominios": [
+        "semantica",
+        "coerencia_coesao",
+        "fluencia",
+        "pragmatica"
+       ],
+       "leitura": "Ativação mais alta da consulta, trocas de tema sem aviso na direção dela, falsos começos e a negação da raiva."
+      },
+      {
+       "o_que": "a separação",
+       "dominios": [
+        "complexidade",
+        "coerencia_coesao",
+        "semantica",
+        "consistencia"
+       ],
+       "leitura": "Cena vívida (RA 7,8) que volta sem nada novo, com a casa oca e a conversa que ficou sem desfecho."
+      },
+      {
+       "o_que": "o curso",
+       "dominios": [
+        "pragmatica",
+        "morfossintaxe",
+        "semantica",
+        "predicao"
+       ],
+       "leitura": "Comissivos, frases longas em primeira pessoa, valência 6 e esperança."
+      }
+     ],
+     "referenciais": {
+      "rdoc": [
+       {
+        "dominio": "sistemas de valência negativa",
+        "construto": "perda",
+        "intensidade": 3,
+        "base": "A ausência dele organiza a fala da noite, do sono e da casa.",
+        "o_que_significa": "A perda é o que mais pesa agora: é ela que liga o sono ruim à casa vazia.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       },
+       {
+        "dominio": "processos sociais",
+        "construto": "afiliação e apego",
+        "intensidade": 2,
+        "base": "A mãe e ele aparecem como as relações que regulam (ou desregulam) o dia.",
+        "o_que_significa": "O que acontece com ela depende muito de quem está perto ou longe.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       },
+       {
+        "dominio": "sistemas de valência positiva",
+        "construto": "antecipação de recompensa",
+        "intensidade": 1,
+        "base": "O curso traz expectativa, com dúvida.",
+        "o_que_significa": "Há uma porta de prazer à frente, ainda frágil.",
+        "trechos": [
+         "eu quero abrir uma janela"
+        ]
+       }
+      ],
+      "hitop": [
+       {
+        "espectro": "internalizante",
+        "intensidade": 2,
+        "base": "Tristeza persistente, autocrítica e insônia.",
+        "o_que_significa": "O sofrimento vai para dentro: em vez de brigar, ela se culpa e perde o sono.",
+        "trechos": [
+         "eu estrago tudo que dá certo"
+        ]
+       }
+      ],
+      "big_five": [
+       {
+        "traco": "neuroticismo",
+        "direcao": "alta",
+        "base": "Preocupação, culpa e reatividade à mãe; uma consulta é amostra pequena.",
+        "o_que_significa": "Ela sente as coisas com força e demora a voltar ao normal; isso é jeito de ser e também momento.",
+        "trechos": [
+         "fico com o coração na boca"
+        ]
+       },
+       {
+        "traco": "conscienciosidade",
+        "direcao": "alta",
+        "base": "Rotina de trabalho cumprida e plano de curso com data.",
+        "o_que_significa": "Mesmo mal, ela organiza e cumpre; é um recurso.",
+        "trechos": [
+         "vou fazer a matrícula na sexta"
+        ]
+       }
+      ],
+      "perma": [
+       {
+        "pilar": "emoção positiva",
+        "nota": 2,
+        "base": "Uma única lembrança de riso em toda a consulta.",
+        "o_que_significa": "Momentos bons são raros agora; quando aparecem, vêm de fora.",
+        "trechos": [
+         "eu ri sozinha"
+        ]
+       },
+       {
+        "pilar": "engajamento",
+        "nota": 3,
+        "base": "Fala do trabalho no automático; só o curso desperta interesse.",
+        "o_que_significa": "Pouca coisa a absorve; o curso é a exceção.",
+        "trechos": [
+         "no banco eu faço no automático"
+        ]
+       },
+       {
+        "pilar": "relações",
+        "nota": 3,
+        "base": "Relações descritas como pressão (mãe) ou falta (ele).",
+        "o_que_significa": "As relações próximas hoje pesam mais do que sustentam.",
+        "trechos": [
+         "ela liga todo dia"
+        ]
+       },
+       {
+        "pilar": "sentido",
+        "nota": 4,
+        "base": "O curso começa a dar direção.",
+        "o_que_significa": "Ela está procurando um porquê, e o curso é o primeiro candidato.",
+        "trechos": [
+         "queria fazer algo que fosse meu"
+        ]
+       },
+       {
+        "pilar": "realização",
+        "nota": 4,
+        "base": "Se reconhece competente no banco, mas não reconhecida.",
+        "o_que_significa": "Ela faz bem, mas não sente que conquista.",
+        "trechos": [
+         "eu sei fazer, mas ninguém vê"
+        ]
+       }
+      ],
+      "whodas": [
+       {
+        "dominio": "cognição",
+        "dificuldade": 2,
+        "base": "Queixa de concentração no trabalho depois das noites ruins.",
+        "o_que_significa": "O sono ruim já respinga na atenção.",
+        "trechos": [
+         "leio a mesma planilha três vezes"
+        ]
+       },
+       {
+        "dominio": "relações com as pessoas",
+        "dificuldade": 3,
+        "base": "Evita amigas e fica tensa com a mãe.",
+        "o_que_significa": "Estar com as pessoas está custando esforço.",
+        "trechos": [
+         "parei de responder o grupo"
+        ]
+       },
+       {
+        "dominio": "atividades de vida",
+        "dificuldade": 2,
+        "base": "Cumpre o trabalho com esforço; a casa ficou de lado.",
+        "o_que_significa": "Ela dá conta do essencial, com custo.",
+        "trechos": [
+         "a louça fica lá"
+        ]
+       },
+       {
+        "dominio": "participação na sociedade",
+        "dificuldade": 2,
+        "base": "Deixou de sair nos fins de semana.",
+        "o_que_significa": "O mundo dela encolheu um pouco.",
+        "trechos": [
+         "sábado eu nem saio"
+        ]
+       }
+      ],
+      "rede": {
+       "nos": [
+        {
+         "id": "n1",
+         "descricao": "insônia"
+        },
+        {
+         "id": "n2",
+         "descricao": "autocrítica"
+        },
+        {
+         "id": "n3",
+         "descricao": "ligações da mãe"
+        },
+        {
+         "id": "n4",
+         "descricao": "ausência dele"
+        },
+        {
+         "id": "n5",
+         "descricao": "plano do curso"
+        },
+        {
+         "id": "n6",
+         "descricao": "noites sozinha"
+        }
+       ],
+       "arestas": [
+        {
+         "de": "n4",
+         "para": "n6",
+         "efeito": "agrava",
+         "forca": "moderada",
+         "origem": "dita pelo paciente",
+         "trecho": "depois que ele foi a noite ficou comprida"
+        },
+        {
+         "de": "n6",
+         "para": "n1",
+         "efeito": "agrava",
+         "forca": "forte",
+         "origem": "dita pelo paciente",
+         "trecho": "sozinha eu não desligo"
+        },
+        {
+         "de": "n2",
+         "para": "n1",
+         "efeito": "sustenta",
+         "forca": "moderada",
+         "origem": "lida",
+         "trecho": null
+        },
+        {
+         "de": "n3",
+         "para": "n2",
+         "efeito": "agrava",
+         "forca": "moderada",
+         "origem": "lida",
+         "trecho": null
+        },
+        {
+         "de": "n5",
+         "para": "n2",
+         "efeito": "alivia",
+         "forca": "fraca",
+         "origem": "lida",
+         "trecho": null
+        },
+        {
+         "de": "n5",
+         "para": "n1",
+         "efeito": "alivia",
+         "forca": "fraca",
+         "origem": "dita pelo paciente",
+         "trecho": "talvez cansando a cabeça eu durma"
+        }
+       ],
+       "o_que_significa": "A insônia está no centro, empurrada pelas noites sozinha e pela autocrítica; o curso é a única coisa que hoje alivia dois pontos ao mesmo tempo."
+      }
+     },
+     "limites": [
+      "A transcrição marca pausas de forma irregular; a fluência foi lida pelas palavras, não pelo tempo."
+     ]
+    }
+   }
+  }
+ ]
+}

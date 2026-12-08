@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR" data-surface="acrylic" data-contrast="default" data-accent="graphite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grafo em movimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/settlerui.css?v=00533fae">
+<link rel="stylesheet" href="/settler-extra.css?v=00533fae">
+<script src="/settler-wls.js?v=925079e7" defer></script>
+<style>
+html,body{margin:0}
+[hidden]{display:none!important}
+/* Layout: cabeçalho com abertura dos JSONs → barra fixa de progresso (ASL · VDLP · GEM) → coluna de texto que rola ao lado de um quadro fixo que muda a cada passo */
+:root{
+  /* Cores do SettlerUI/superfície (zinco sobre branco, acento grafite) e a paleta de dados original do grafo, em hex. */
+  --bg:var(--background); --panel:var(--card); --ink:var(--foreground); --muted:var(--muted-foreground); --line:var(--border); --soft:var(--hairline);
+  --accent:#1d6a63; --accent-soft:var(--hairline);
+  --afetiva:#b24f37; --cognitiva:#2d5b8a; --linguistica:#8a6d12;
+  --aje:#4b5d8f; --ire:#1d6a63; --e:#a2582c; --epe:#6c3f8f;
+  --pos:#2e7d4f; --neg:#b24f37; --warn:#b07a12; --bad:#b23a3a;
+  --f-display:var(--font-serif); --f-body:var(--font-body); --f-mono:var(--font-mono);
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;width:100%;min-width:0}
+h1,h2{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:23px}
+h4{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+p{margin:0}
+.muted{color:var(--muted)} .num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono);font-size:12px}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+header.top{display:flex;flex-direction:column;gap:14px;padding-bottom:18px}
+header.top .sub{color:var(--muted);max-width:66ch}
+.loader{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+.loader.drag{border-color:var(--accent);background:var(--accent-soft)}
+.loader .hint{flex:1 1 260px;min-width:0;color:var(--muted);font-size:13px}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.btn:focus-visible,.sec:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.banner{padding:10px 14px;border-radius:8px;background:color-mix(in srgb,var(--warn) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));font-size:13px}
+.msg{font-size:13px;min-height:0} .msg.err{color:var(--bad)}
+
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding-block:8px;height:44px;box-sizing:border-box}
+.sec{font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 6px;border-radius:6px}
+.sec.on{color:var(--ink);background:var(--soft)}
+.track{flex:1;min-width:40px;height:4px;border-radius:2px;background:var(--soft);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.count{font-size:12px;color:var(--muted);white-space:nowrap}
+
+.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.stage{grid-column:2;grid-row:1;position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);height:min(660px,calc(100vh - 84px));
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.stage-head{display:flex;gap:10px;align-items:baseline;padding:10px 16px;border-bottom:1px solid var(--soft);min-width:0}
+.stage-head b{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tag{font-family:var(--f-mono);font-size:11px;padding:2px 7px;border-radius:4px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.tag.aje{color:var(--aje)} .tag.ire{color:var(--ire)} .tag.e{color:var(--e)} .tag.epe{color:var(--epe)}
+#stage-body{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+#stage-body[data-kind="gem"]{overflow:hidden;gap:8px}
+.steps{grid-column:1;grid-row:1;min-width:0;padding-bottom:30vh}
+.step{min-height:82vh;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-block:28px;opacity:.38;transition:opacity .25s;min-width:0}
+.step.on{opacity:1}
+.step > *{max-width:60ch}
+.step dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px}
+.step dt{color:var(--muted)} .step dd{margin:0}
+.step ul,.step ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+blockquote.q{margin:0;font-family:var(--f-display);font-size:16px;border-left:2px solid var(--line);padding-left:12px}
+.cod{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 2px}
+blockquote.q small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.chip b{font-weight:600;font-variant-numeric:tabular-nums}
+.dim{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.dim{margin-bottom:10px} .dim p.it{margin:2px 0 0;font-size:14px;line-height:1.5}
+.dim .hd{display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+.dim code,.calc{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.alert{padding:8px 12px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel));border-radius:0 6px 6px 0;font-size:13px}
+.role{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.role.fr{color:var(--neg)} .role.lv{color:var(--pos)}
+
+/* quadro: barras e números */
+.bg{display:flex;flex-direction:column;gap:5px;min-width:0}
+.br{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:13px}
+.bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{height:10px;background:var(--soft);border-radius:3px;position:relative;overflow:hidden}
+.bt i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;animation:grow .5s ease-out;transform-origin:left}
+.bt.bi::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--muted)}
+.bv{text-align:right;font-size:12px;color:var(--muted)}
+.br.off{opacity:.3}
+.grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding-top:6px}
+.stk{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.stk i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.legend i.o{border-radius:50%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.kpi{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .v{font-family:var(--f-display);font-size:26px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;color:var(--muted)}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.pipe div{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pipe div.off{opacity:.45;border-style:dashed}
+.pipe b{font-size:14px} .pipe span{font-size:12px;color:var(--muted)}
+.big{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-family:var(--f-display);font-size:17px;line-height:1.35}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:13px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl small{display:block;color:var(--muted)}
+.pair{display:flex;flex-direction:column;gap:3px;padding-bottom:10px;border-bottom:1px solid var(--soft);font-size:13px}
+.pair b{font-family:var(--f-mono);font-size:12px;font-weight:500}
+.empty{margin:auto;color:var(--muted);text-align:center;max-width:36ch}
+svg{display:block;max-width:100%}
+svg.fig{width:100%;height:auto;max-height:420px;margin:auto}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .ax{stroke:var(--line);fill:none} svg .lbl{font-size:11px;fill:var(--muted)}
+/* grafo */
+svg.gem{flex:1;min-height:0;width:100%}
+.gem .h circle{fill:color-mix(in srgb,var(--ire) 9%,var(--panel));stroke:var(--ire);stroke-width:1.2;stroke-dasharray:4 3}
+.gem .h circle.fr{fill:color-mix(in srgb,var(--neg) 14%,var(--panel));stroke:var(--neg);stroke-dasharray:none;stroke-width:2}
+.gem .h circle.lv{fill:color-mix(in srgb,var(--pos) 14%,var(--panel));stroke:var(--pos);stroke-dasharray:none;stroke-width:2}
+.gem .h circle.tg{fill:color-mix(in srgb,var(--e) 14%,var(--panel));stroke:var(--e);stroke-dasharray:none;stroke-width:2}
+.gem .h text{font-size:12px;font-weight:500;text-anchor:middle}
+.gem .n{cursor:pointer}
+.etip{position:fixed;z-index:60;display:none;max-width:min(320px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.16);pointer-events:none}
+.etip b{display:block;font-weight:600}.etip small{display:block;color:var(--muted);margin-top:3px;font-size:12.5px}.etip i{display:block;margin-top:5px;font-family:var(--f-display)}
+.gem .n circle{stroke:var(--ink);stroke-width:1}
+.gem .n.key circle{stroke-width:3}
+.gem .n text{font-size:11px;text-anchor:middle;font-family:var(--f-mono)}
+.gem .lk{stroke:var(--muted);stroke-width:1.2;fill:none}
+.gem .lk.inh{stroke-dasharray:3 3}
+.gem .ce{stroke:var(--ire);fill:none}
+.gem .fe{stroke:var(--e);stroke-width:2.5;fill:none}
+.gem .fp{stroke:var(--epe);stroke-width:4;fill:none;stroke-linecap:round}
+.mk-link{fill:var(--muted)} .mk-ce{fill:var(--ire)} .mk-e{fill:var(--e)} .mk-epe{fill:var(--epe)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+@media (max-width:860px){
+  h1{font-size:24px} h2{font-size:20px}
+  .scrolly{display:block}
+  .stage{top:calc(env(safe-area-inset-top,0px) + 44px);height:46vh;z-index:5;border-radius:0 0 12px 12px;border-top:0}
+  #stage-body{padding:12px;gap:12px}
+  .step{min-height:62vh;justify-content:flex-start;padding-block:22px}
+  .steps{padding-bottom:20vh}
+}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.gem .h text.sub{font-size:10px;font-weight:400;fill:var(--muted)}
+.gem .h circle.cont{stroke-dasharray:none;stroke-width:2}
+.lt{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.lt b{font-weight:600}
+.lt .from{color:var(--muted);font-size:12.5px}
+.cols{display:grid;gap:14px}
+.colh{font-size:12px;color:var(--muted);font-weight:500}
+.br.sel{font-weight:600}
+
+/* Ícones: Nucleo UI e Solar (preenchidos com a cor do texto), injetados pelo script do SettlerUI. */
+svg.ic { stroke: none; }
+.ic-slot { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ic-slot svg.ic { width: 1.15em; height: 1.15em; display: block; }
+.sec { display: inline-flex; align-items: center; gap: 6px; }
+.axic { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Grafo do Espaço-Campo Mental · em movimento</span>
+    <h1 id="titulo">Carregando…</h1>
+    <p class="sub">Role a página: o grafo acompanha o texto. Primeiro, a consulta escolhida camada por camada — eventos, clusters, fluxos e caminhos. Depois, as consultas em sequência: os temas que continuam ficam no mesmo lugar e mudam de forma; os novos aparecem; os que não voltam somem.</p>
+    <div class="ctl"><label for="sel-c" class="muted">Consulta</label><select id="sel-c"></select><button class="bt-icones" type="button" data-icone="config" aria-label="Trocar os ícones (Nucleo UI ou Solar)" title="Trocar os ícones (Nucleo UI ou Solar)"></button></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </header>
+  <nav class="bar" aria-label="Progresso">
+    <button class="sec" data-sec="gem" type="button"><span class="ic-slot" data-icone="grafo" aria-hidden="true"></span>Grafo</button>
+    <button class="sec" data-sec="aje" type="button"><span class="ic-slot" data-icone="eventos" aria-hidden="true"></span>Eventos</button>
+    <button class="sec" data-sec="ire" type="button"><span class="ic-slot" data-icone="clusters" aria-hidden="true"></span>Clusters</button>
+    <button class="sec" data-sec="e" type="button"><span class="ic-slot" data-icone="fluxos" aria-hidden="true"></span>Fluxos</button>
+    <button class="sec" data-sec="epe" type="button"><span class="ic-slot" data-icone="caminhos" aria-hidden="true"></span>Caminhos</button>
+    <button class="sec" data-sec="long" type="button"><span class="ic-slot" data-icone="evolucao" aria-hidden="true"></span>Ao longo das consultas</button>
+    <div class="track" aria-hidden="true"><i id="prog"></i></div>
+    <span class="count num" id="count"></span>
+  </nav>
+  <div class="scrolly">
+    <aside class="stage" aria-live="off">
+      <div class="stage-head"><span class="tag" id="stage-tag">Grafo</span><b id="stage-title"></b></div>
+      <div id="stage-body"></div>
+    </aside>
+    <main class="steps" id="steps"></main>
+  </div>
+</div>
+<script src="d3.min.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const g=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
+const isN=v=>typeof v==='number'&&isFinite(v);
+const num=(v,d=2)=>isN(v)?v.toLocaleString('pt-BR',{maximumFractionDigits:d}):'—';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=(t,c)=>t?`<p${c?` class="${c}"`:''}>${esc(t)}</p>`:'';
+const chip=(l,v)=>`<span class="chip">${esc(l)} <b>${esc(v)}</b></span>`;
+const put=(el,html)=>{el.dataset.kind='html';el.innerHTML=html||'<p class="empty">Sem dados para desenhar.</p>';el.scrollTop=0;};
+const kpis=a=>`<div class="kpis">${a.filter(k=>k.v!=null).map(k=>`<div class="kpi"><span class="v">${esc(k.v)}</span><span class="l">${esc(k.l)}</span></div>`).join('')}</div>`;
+
+const q=new URLSearchParams(location.search), SLUG=q.get('p');
+let C=q.get('c'), painel=null, gems={}, temas=null, roteiro=null, steps=[], cur=-1;
+const nomeE=new Map(), nomeC=new Map(), nomeF=new Map(), nomeP=new Map(), tipoC=new Map(), rot=new Map();
+const cons=()=>painel?painel.consultas.map(c=>c.consulta):[];
+const idx=c=>cons().indexOf(c);
+const eshort=id=>{const m=/^E0*(\d+)/i.exec(String(id));return m?'E'+m[1]:String(id).split('_')[0];};
+const nota=(c,id)=>`${idx(c)+1}.${eshort(id)}`;
+const nice=k=>String(k).replace(/_/g,' ');
+const cname=(c,id)=>nomeC.get(c+'|'+id)||nice(String(id).replace(/^C\d+_/,'')).toLowerCase();
+const fname=(c,id)=>nomeF.get(c+'|'+id)||nice(String(id).replace(/^F_?\d+_/,'')).toLowerCase();
+const pname=(c,id)=>nomeP.get(c+'|'+id)||nice(String(id).replace(/^EPE_?\d+_/,'')).toLowerCase();
+const ename=(c,id)=>nomeE.get(c+'|'+id)||nice(String(id).replace(/^E\d+_/,'')).toLowerCase();
+const etip=document.createElement('div'); etip.className='etip'; document.body.appendChild(etip);
+const hideTip=()=>{etip.style.display='none';};
+const showTip=(ev,d)=>{etip.innerHTML=`<b>${esc(eshort(d.event_id))} · ${esc(ename(C,d.event_id))}</b>${d.semantic_summary?`<small>${esc(d.semantic_summary)}</small>`:''}${d.literal_text?`<i>“${esc(d.literal_text)}”</i>`:''}`;etip.style.display='block';const w=etip.offsetWidth,h=etip.offsetHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+w>innerWidth-8)x=ev.clientX-w-14;if(y+h>innerHeight-8)y=ev.clientY-h-14;etip.style.left=Math.max(8,x)+'px';etip.style.top=Math.max(8,y)+'px';};
+document.addEventListener('click',hideTip); addEventListener('scroll',hideTip,{passive:true});
+const GEM=c=>{const d=gems[c];if(!d)return null;return d.gem&&Array.isArray(d.gem.aje)?d:{gem:d,statistics:d.statistics,key_insights:d.key_insights};};
+const dimv=(c,k)=>{const r=painel.dimensoes.find(d=>d.consulta===c&&d.chave===k);return r&&r.valor!=null?Number(r.valor):null;};
+
+/* ---------- uma consulta: o grafo em 4 camadas ---------- */
+function gemScene(el,mode,i){
+  const D=GEM(C), G=D.gem, ev=G.aje||[], cl=G.ire||[], fl=G.e||[], ep=G.epe||[], W=720,H=540,CX=360,CY=262;
+  if(el.dataset.kind!=='gem'){el.dataset.kind='gem';
+    el.innerHTML=`<svg class="gem" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafo da consulta"><defs>${['link','ce','e','epe'].map(k=>`<marker id="m-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${k==='epe'?4:6}" markerHeight="${k==='epe'?4:6}" orient="auto"><path d="M0,0L10,5L0,10z" class="mk-${k}"/></marker>`).join('')}</defs><g class="axis" opacity="0"><line x1="50" x2="${W-30}" y1="${H/2-15}" y2="${H/2-15}" class="ax" stroke-dasharray="3 3"/><g class="axic" fill="currentColor" aria-hidden="true"><g transform="translate(34,18)"><g class="ic-nu" transform="scale(0.66667)"><path d="M9.53,4.72c-.293-.293-.768-.293-1.061,0L2.22,10.97c-.293,.293-.293,.768,0,1.061s.768,.293,1.061,0l5.72-5.72,5.72,5.72c.146,.146,.338,.22,.53,.22s.384-.073,.53-.22c.293-.293,.293-.768,0-1.061l-6.25-6.25Z" fill="currentColor"/></g><g class="ic-so" transform="scale(0.5)"><path fill="currentColor" d="M12.75 20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20L11.25 10.75H6.00002C5.69668 10.75 5.4232 10.5673 5.30711 10.287C5.19103 10.0068 5.25519 9.68417 5.46969 9.46967L11.4697 3.46967C11.6103 3.32902 11.8011 3.25 12 3.25C12.1989 3.25 12.3897 3.32902 12.5304 3.46967L18.5304 9.46967C18.7449 9.68417 18.809 10.0068 18.6929 10.287C18.5768 10.5673 18.3034 10.75 18 10.75H12.75L12.75 20Z"/></g></g><g transform="translate(34,${H-58})"><g class="ic-nu" transform="scale(0.66667)"><path d="M9,13.5c-.192,0-.384-.073-.53-.22L2.22,7.03c-.293-.293-.293-.768,0-1.061s.768-.293,1.061,0l5.72,5.72,5.72-5.72c.293-.293,.768-.293,1.061,0s.293,.768,0,1.061l-6.25,6.25c-.146,.146-.338,.22-.53,.22Z" fill="currentColor"/></g><g class="ic-so" transform="scale(0.5)"><path fill="currentColor" d="M12.75 4C12.75 3.58579 12.4142 3.25 12 3.25C11.5858 3.25 11.25 3.58579 11.25 4L11.25 13.25H6.00002C5.69668 13.25 5.4232 13.4327 5.30711 13.713C5.19103 13.9932 5.25519 14.3158 5.46969 14.5303L11.4697 20.5303C11.6103 20.671 11.8011 20.75 12 20.75C12.1989 20.75 12.3897 20.671 12.5304 20.5303L18.5304 14.5303C18.7449 14.3158 18.809 13.9932 18.6929 13.713C18.5768 13.4327 18.3034 13.25 18 13.25H12.75L12.75 4Z"/></g></g></g><text x="52" y="28" class="lbl">valência positiva</text><text x="52" y="${H-46}" class="lbl">valência negativa</text><text x="${W-30}" y="${H-22}" class="lbl" text-anchor="end">ordem na consulta →</text></g><g class="hulls"></g><g class="cedges"></g><g class="links"></g><g class="over"></g><g class="nodes"></g></svg><div class="legend" id="gem-legend"></div>`;}
+  const svg=d3.select(el).select('svg'), T=reduced?0:700, prop=d=>d.dimensional_properties||{};
+  const ts=ev.map(d=>+d.timestamp_audio||0), same=d3.max(ts)===d3.min(ts);
+  const tx=d3.scaleLinear().domain(same?[0,Math.max(1,ev.length-1)]:d3.extent(ts)).range([64,W-54]), ty=d3.scaleLinear().domain([-1,1]).range([H-80,50]);
+  const cpos=new Map(), epos=new Map();
+  cl.forEach((c,k)=>{const n=cl.length,a=-Math.PI/2+k*2*Math.PI/n,m=(c.events||[]).length,R=28+13*Math.sqrt(Math.max(1,m));
+    const x=n===1?CX:CX+212*Math.cos(a), y=n===1?CY:CY+150*Math.sin(a); cpos.set(c.cluster_id,{x,y,R,c});
+    (c.events||[]).forEach((id,j)=>{if(epos.has(id))return;const b=j*2*Math.PI/m-Math.PI/2;epos.set(id,m===1?{x,y}:{x:x+R*.56*Math.cos(b),y:y+R*.56*Math.sin(b)});});});
+  let orphan=0; ev.forEach(d=>{if(!epos.has(d.event_id))epos.set(d.event_id,{x:CX-42+(orphan++%4)*28,y:CY+Math.floor(orphan/4)*28});});
+  const pos=new Map(ev.map((d,j)=>[d.event_id,mode==='aje'?{x:tx(same?j:(+d.timestamp_audio||0)),y:ty(isN(prop(d).affective_valence)?prop(d).affective_valence:0)}:epos.get(d.event_id)]));
+  const rad=d=>7+9*(isN(prop(d).emotional_intensity)?prop(d).emotional_intensity:.4), rOf=new Map(ev.map(d=>[d.event_id,rad(d)]));
+  let fE=null,fC=null,fr=new Set(),lv=new Set(),tg=new Set(),key=new Set();
+  const evOf=c=>(cpos.get(c)?.c.events)||[];
+  if(mode==='e'&&fl[i]){const f=fl[i];tg=new Set(f.target_clusters||[]);key=new Set(f.source_events||[]);fC=tg;fE=new Set(key);tg.forEach(c=>evOf(c).forEach(e=>fE.add(e)));}
+  if(mode==='epe'&&ep[i]){const p=ep[i];fr=new Set(p.source_friction_clusters||[]);lv=new Set(p.leverage_clusters||[]);key=new Set(p.key_leverage_events||[]);fC=new Set([...fr,...lv]);fE=new Set(key);fC.forEach(c=>evOf(c).forEach(e=>fE.add(e)));}
+  const seg=(a,b,ra,rb,off=0)=>{const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,ox=-uy*off,oy=ux*off;return{x1:a.x+ux*ra+ox,y1:a.y+uy*ra+oy,x2:b.x-ux*(rb+3)+ox,y2:b.y-uy*(rb+3)+oy};};
+  const setSeg=(s,f)=>s.attr('x1',d=>f(d).x1).attr('y1',d=>f(d).y1).attr('x2',d=>f(d).x2).attr('y2',d=>f(d).y2);
+  svg.select('.axis').transition().duration(T).attr('opacity',mode==='aje'?1:0);
+  const hs=svg.select('.hulls').selectAll('g.h').data(cl,d=>d.cluster_id).join(en=>{const h=en.append('g').attr('class','h').attr('opacity',0);h.append('circle');h.append('text');return h;});
+  hs.select('circle').attr('cx',d=>cpos.get(d.cluster_id).x).attr('cy',d=>cpos.get(d.cluster_id).y).attr('r',d=>cpos.get(d.cluster_id).R).attr('class',d=>fr.has(d.cluster_id)?'fr':lv.has(d.cluster_id)?'lv':tg.has(d.cluster_id)?'tg':null);
+  hs.select('text').attr('x',d=>cpos.get(d.cluster_id).x).attr('y',d=>{const p=cpos.get(d.cluster_id);return p.y<CY?p.y-p.R-8:p.y+p.R+17}).text(d=>{const s=cname(C,d.cluster_id);return s.length>32?s.slice(0,31)+'…':s});
+  hs.transition().duration(T).attr('opacity',d=>mode==='aje'?0:fC&&!fC.has(d.cluster_id)?.3:1);
+  const ce=cl.flatMap(c=>(c.inter_cluster_edges||[]).map(e=>({...e,id:e.source_cluster+'>'+e.target_cluster}))).filter(e=>cpos.has(e.source_cluster)&&cpos.has(e.target_cluster)&&e.source_cluster!==e.target_cluster);
+  svg.select('.cedges').selectAll('line').data(ce,d=>d.id).join(en=>en.append('line').attr('class','ce').attr('marker-end','url(#m-ce)').attr('opacity',0))
+    .attr('stroke-width',d=>1+3*(d.causal_strength||.3)).call(setSeg,d=>seg(cpos.get(d.source_cluster),cpos.get(d.target_cluster),cpos.get(d.source_cluster).R,cpos.get(d.target_cluster).R,6))
+    .transition().duration(T).attr('opacity',mode==='ire'||mode==='all'?.75:mode==='aje'?0:.1);
+  const lk=ev.flatMap(d=>(d.relational_vectors||[]).map(r=>({s:d.event_id,t:r.target_event_id,dir:r.directionality,id:d.event_id+'>'+r.target_event_id}))).filter(l=>pos.has(l.s)&&pos.has(l.t)&&l.s!==l.t);
+  svg.select('.links').selectAll('line').data(lk,d=>d.id).join(en=>en.append('line').attr('marker-end','url(#m-link)').attr('opacity',0).call(setSeg,d=>seg(pos.get(d.s),pos.get(d.t),rOf.get(d.s),rOf.get(d.t),3)))
+    .attr('class',d=>'lk'+(d.dir==='inhibitory'?' inh':'')).transition().duration(T).attr('opacity',mode==='aje'?.55:mode==='ire'?.3:.08).call(setSeg,d=>seg(pos.get(d.s),pos.get(d.t),rOf.get(d.s),rOf.get(d.t),3));
+  const ns=svg.select('.nodes').selectAll('g.n').data(ev,d=>d.event_id).join(en=>{const n=en.append('g').attr('transform',d=>`translate(${pos.get(d.event_id).x},${pos.get(d.event_id).y})`);n.append('circle');n.append('text');n.append('title');return n;});
+  ns.attr('class',d=>'n'+(key.has(d.event_id)?' key':''));
+  ns.select('circle').attr('r',rad).style('fill',d=>{const v=prop(d).affective_valence;return !isN(v)?'var(--soft)':`color-mix(in srgb,var(${v<0?'--neg':'--pos'}) ${Math.round(25+Math.abs(v)*75)}%,var(--panel))`});
+  ns.select('text').attr('y',d=>-rad(d)-4).text(d=>eshort(d.event_id));
+  ns.select('title').text('');
+  ns.on('mouseenter',showTip).on('mousemove',showTip).on('mouseleave',hideTip).on('click',(ev,d)=>{ev.stopPropagation();showTip(ev,d);});
+  ns.transition().duration(T).attr('transform',d=>`translate(${pos.get(d.event_id).x},${pos.get(d.event_id).y})`).attr('opacity',d=>fE&&!fE.has(d.event_id)?.2:1);
+  const ov=svg.select('.over'); ov.selectAll('*').remove();
+  if(mode==='e'&&fl[i]) [...key].forEach(s=>tg.forEach(c=>{if(!pos.has(s)||!cpos.has(c)||evOf(c).includes(s))return;const qq=seg(pos.get(s),cpos.get(c),rOf.get(s)||10,cpos.get(c).R);ov.append('line').attr('class','fe').attr('marker-end','url(#m-e)').attr('x1',qq.x1).attr('y1',qq.y1).attr('x2',qq.x2).attr('y2',qq.y2);}));
+  if(mode==='epe'&&ep[i]) fr.forEach(a=>lv.forEach(b=>{if(!cpos.has(a)||!cpos.has(b)||a===b)return;const A=cpos.get(a),B=cpos.get(b),qq=seg(A,B,A.R+2,B.R+4),mx=(qq.x1+qq.x2)/2,my=(qq.y1+qq.y2)/2;ov.append('path').attr('class','fp').attr('marker-end','url(#m-epe)').attr('d',`M${qq.x1},${qq.y1} Q${mx+(CX-mx)*.45},${my+(CY-my)*.45} ${qq.x2},${qq.y2}`);}));
+  ov.attr('opacity',0).transition().delay(T*.6).duration(T*.5).attr('opacity',1);
+  const L={aje:'<span><i class="o" style="background:var(--neg)"></i>valência negativa</span><span><i class="o" style="background:var(--pos)"></i>valência positiva</span><span>tamanho = intensidade emocional</span><span>seta = ligação entre eventos (tracejada = inibitória)</span>',
+    ire:'<span><i class="o" style="border:1px dashed var(--ire)"></i>cluster</span><span><i style="background:var(--ire);height:3px"></i>ligação entre clusters (espessura = força causal)</span>',
+    e:'<span><i style="background:var(--e);height:3px"></i>fluxo: eventos de origem → cluster de destino</span><span>contorno grosso = evento de origem</span>',
+    epe:'<span><i class="o" style="background:var(--neg)"></i>cluster de atrito</span><span><i class="o" style="background:var(--pos)"></i>cluster de alavancagem</span><span><i style="background:var(--epe);height:4px"></i>caminho</span><span>contorno grosso = evento-chave</span>',
+    all:'<span><i class="o" style="border:1px dashed var(--ire)"></i>clusters</span><span><i class="o" style="background:var(--neg)"></i><i class="o" style="background:var(--pos)"></i>eventos por valência</span>'};
+  $('#gem-legend',el).innerHTML=L[mode];
+}
+
+/* ---------- ao longo das consultas: temas que continuam, surgem e somem ---------- */
+let LONG=null;
+function prepLong(){
+  const cs=cons(), N=Math.max(1,...cs.map(c=>((GEM(c)||{gem:{}}).gem.ire||[]).length));
+  const lig=(temas&&temas.ligacoes)||[];
+  const slotXY=j=>{const a=-Math.PI/2+j*2*Math.PI/N;return N===1?{x:360,y:262}:{x:360+212*Math.cos(a),y:262+150*Math.sin(a)};};
+  const porC=[]; let prevKey=new Map(), prevSlot=new Map(), nk=0;
+  cs.forEach((c,k)=>{
+    const cl=((GEM(c)||{gem:{}}).gem.ire||[]).map(x=>({...x,id:c+'|'+x.cluster_id}));
+    const usedK=new Set(), usedS=new Set(), key=new Map(), slot=new Map(), de=new Map();
+    if(k>0){
+      const cand=[];
+      cl.forEach(b=>lig.filter(l=>l.para===b.id&&prevKey.has(l.de)).forEach(l=>cand.push({b:b.id,a:l.de,s:l.semelhanca})));
+      cand.sort((x,y)=>y.s-x.s).forEach(({a,b,s})=>{if(key.has(b)||usedK.has(prevKey.get(a)))return;key.set(b,prevKey.get(a));slot.set(b,prevSlot.get(a));usedK.add(prevKey.get(a));usedS.add(prevSlot.get(a));de.set(b,{a,s});});
+    }
+    cl.forEach(b=>{if(key.has(b.id))return;key.set(b.id,'t'+(nk++));let j=0;while(usedS.has(j))j++;slot.set(b.id,j);usedS.add(j);});
+    const fim=k>0?[...prevKey.keys()].filter(a=>![...key.values()].includes(prevKey.get(a))):[];
+    porC.push({c,cl,key,slot,de,fim});
+    prevKey=key; prevSlot=slot;
+  });
+  LONG={porC,slotXY,N};
+}
+function longScene(el,k){
+  if(!LONG) prepLong();
+  const {porC,slotXY}=LONG, X=porC[k], c=X.c, D=GEM(c); if(!D) return put(el,'');
+  const ev=D.gem.aje||[], byE=new Map(ev.map(e=>[e.event_id,e])), W=720,H=540,T=reduced?0:900;
+  if(el.dataset.kind!=='long'){el.dataset.kind='long';
+    el.innerHTML=`<svg class="gem" viewBox="0 0 ${W} ${H}" role="img" aria-label="Temas ao longo das consultas"><defs><marker id="l-ce" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" class="mk-ce"/></marker></defs><text x="18" y="30" class="lbl" id="l-cab"></text><g class="cedges"></g><g class="hulls"></g><g class="nodes"></g></svg><div class="legend"><span><i class="o" style="background:var(--neg)"></i>cluster de atrito</span><span><i class="o" style="background:var(--pos)"></i>cluster de alavancagem</span><span>contorno cheio = tema que continua da consulta anterior</span><span>pontos = eventos (cor pela valência)</span></div>`;}
+  const svg=d3.select(el).select('svg');
+  svg.select('#l-cab').text(`${rot.get(c)||''}`);
+  const H_=X.cl.map(b=>{const p=slotXY(X.slot.get(b.id)),m=(b.events||[]).length;return {...b,key:X.key.get(b.id),x:p.x,y:p.y,R:24+12*Math.sqrt(Math.max(1,m)),cont:X.de.has(b.id)};});
+  const pk=new Map(H_.map(h=>[h.cluster_id,h]));
+  const hs=svg.select('.hulls').selectAll('g.h').data(H_,d=>d.key).join(
+    en=>{const h=en.append('g').attr('class','h').attr('opacity',0).attr('transform',d=>`translate(${d.x},${d.y}) scale(.4)`);h.append('circle');h.append('text').attr('class','nm');h.append('text').attr('class','sub');return h;},
+    up=>up, ex=>ex.transition().duration(T).attr('opacity',0).attr('transform',function(){return (this.getAttribute('transform')||'')+' scale(.4)';}).remove());
+  hs.select('circle').attr('class',d=>(tipoC.get(d.id)==='alavancagem'?'lv':'fr')+(d.cont?' cont':'')).transition().duration(T).attr('r',d=>d.R);
+  hs.select('text.nm').attr('y',d=>d.y<262?-d.R-20:d.R+16).text(d=>{const s=cname(c,d.cluster_id);return s.length>34?s.slice(0,33)+'…':s;});
+  hs.select('text.sub').attr('y',d=>d.y<262?-d.R-7:d.R+29).text(d=>{const x=X.de.get(d.id);return x?`continua de ${cname(cons()[k-1],x.a.split('|')[1]).slice(0,30)}`:(k>0?'novo nesta consulta':'');});
+  hs.transition().duration(T).attr('opacity',1).attr('transform',d=>`translate(${d.x},${d.y}) scale(1)`);
+  const pts=[]; H_.forEach(h=>{const m=(h.events||[]).length;(h.events||[]).forEach((id,j)=>{const e=byE.get(id);if(!e)return;const b=j*2*Math.PI/m-Math.PI/2,r=m===1?0:h.R*.58;pts.push({id:c+'|'+id,eid:id,x:h.x+r*Math.cos(b),y:h.y+r*Math.sin(b),hx:h.x,hy:h.y,v:g(e,'dimensional_properties.affective_valence'),it:g(e,'dimensional_properties.emotional_intensity'),t:e.literal_text});});});
+  svg.select('.nodes').selectAll('g.n').data(pts,d=>d.id).join(
+    en=>{const n=en.append('g').attr('class','n').attr('opacity',0).attr('transform',d=>`translate(${d.hx},${d.hy})`);n.append('circle');n.append('title');return n;},
+    up=>up, ex=>ex.transition().duration(T*.5).attr('opacity',0).remove())
+   .call(s=>{s.select('circle').attr('r',d=>4+6*(isN(d.it)?d.it:.4)).style('fill',d=>!isN(d.v)?'var(--soft)':`color-mix(in srgb,var(${d.v<0?'--neg':'--pos'}) ${Math.round(25+Math.abs(d.v)*75)}%,var(--panel))`);s.select('title').text(d=>`${nota(c,d.eid)} · “${d.t||''}”`);})
+   .transition().delay(T*.4).duration(T).attr('opacity',1).attr('transform',d=>`translate(${d.x},${d.y})`);
+  const seg=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,ox=-uy*5,oy=ux*5;return{x1:a.x+ux*a.R+ox,y1:a.y+uy*a.R+oy,x2:b.x-ux*(b.R+3)+ox,y2:b.y-uy*(b.R+3)+oy};};
+  const ce=X.cl.flatMap(b=>(b.inter_cluster_edges||[]).map(e=>({A:pk.get(e.source_cluster),B:pk.get(e.target_cluster),s:e.causal_strength}))).filter(e=>e.A&&e.B&&e.A!==e.B).map(e=>({...e,id:e.A.key+'>'+e.B.key}));
+  svg.select('.cedges').selectAll('line').data(ce,d=>d.id).join(en=>en.append('line').attr('class','ce').attr('marker-end','url(#l-ce)').attr('opacity',0),up=>up,ex=>ex.transition().duration(T*.5).attr('opacity',0).remove())
+    .attr('stroke-width',d=>1+3*(d.s||.3)).transition().duration(T).attr('opacity',.6)
+    .attr('x1',d=>seg(d.A,d.B).x1).attr('y1',d=>seg(d.A,d.B).y1).attr('x2',d=>seg(d.A,d.B).x2).attr('y2',d=>seg(d.A,d.B).y2);
+}
+function barsScene(el,tipo){
+  const cs=cons(); const linhas=cs.map((c,k)=>{const G=(GEM(c)||{gem:{}}).gem;const arr=tipo==='epe'?(G.epe||[]).map(p=>({l:pname(c,p.pathway_id),v:p.emergenable_potential_score})):(G.e||[]).map(f=>({l:fname(c,f.flow_id),v:f.causal_strength}));return {c,k,arr:arr.filter(a=>isN(a.v)).sort((a,b)=>b.v-a.v)};});
+  const cor=tipo==='epe'?'--epe':'--e';
+  put(el,`<div class="cols">${linhas.map(L=>`<div class="bg"><span class="colh">${esc(rot.get(L.c)||L.c)}</span>${L.arr.map(a=>`<div class="br"><span class="bl" title="${esc(a.l)}">${esc(a.l)}</span><span class="bt"><i style="width:${Math.min(100,a.v*100)}%;background:var(${cor})"></i></span><span class="bv num">${num(a.v)}</span></div>`).join('')||'<p class="muted">—</p>'}</div>`).join('')}</div><div class="legend"><span>${tipo==='epe'?'potencial do caminho (viabilidade × impacto, 0 a 1)':'força causal do fluxo (0 a 1)'}</span></div>`);
+}
+
+/* ---------- passos ---------- */
+function build(){
+  steps=[]; LONG=null;
+  const cs=cons(), R=roteiro||{consultas:{},longo:[]};
+  const papelCls=r=>r==='recurso'?'lv':r==='fonte de sofrimento'?'fr':'';
+  const bloco=b=>{
+    if(b.h!=null) return `<h4>${esc(b.h)}</h4>`;
+    if(b.q!=null) return `${b.cod?`<span class="cod">${esc(b.cod)}</span>`:''}<blockquote class="q">“${esc(b.q)}”${b.nota?`<small>${esc(b.nota)}</small>`:''}</blockquote>`;
+    if(b.itens) return b.itens.map(x=>`<div class="dim"><div class="hd"><b>${esc(x.b)}</b>${x.rotulo?`<span class="role ${papelCls(x.rotulo)}">${esc(x.rotulo)}</span>`:''}</div>${x.t?`<p class="it">${esc(x.t)}</p>`:''}</div>`).join('');
+    if(b.dl) return `<dl>${b.dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+    if(b.ul) return `<ul>${b.ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    return P(b.p,b.nota?'muted':'');
+  };
+  const cena=c=>c.tipo==='gem'?(el=>gemScene(el,c.modo,c.i)):c.tipo==='long'?(el=>longScene(el,c.k)):(el=>barsScene(el,c.modo));
+  const add=p=>steps.push({sec:p.sec,title:p.titulo,html:p.blocos.map(bloco).join(''),scene:cena(p.cena)});
+  if(GEM(C)) (R.consultas[C]||[]).forEach(add);
+  if(cs.length>1){ prepLong(); R.longo.forEach(add); }
+  const NAME={gem:'Consulta',aje:'O que foi dito',ire:'Temas',e:'O que emergiu',epe:'O que pode emergir',long:'Ao longo das consultas'};
+  $('#steps').innerHTML=steps.map((s,i)=>`<section class="step" id="passo-${i+1}" data-i="${i}"><span class="eyebrow">${NAME[s.sec]} · passo ${i+1} de ${steps.length}</span><h2>${esc(s.title)}</h2>${s.html}</section>`).join('');
+  steps.forEach((s,i)=>s.el=$('#passo-'+(i+1)));
+  window.NAME=NAME; cur=-1; $('#stage-body').dataset.kind=''; onScroll();
+}
+function activate(i){
+  if(i===cur||!steps[i]) return; cur=i; const s=steps[i];
+  steps.forEach((x,j)=>x.el.classList.toggle('on',j===i));
+  $('#stage-tag').textContent=window.NAME[s.sec]; $('#stage-tag').className='tag'; $('#stage-title').textContent=s.title;
+  document.querySelectorAll('.sec').forEach(b=>b.classList.toggle('on',b.dataset.sec===s.sec));
+  $('#prog').style.width=((i+1)/steps.length*100)+'%'; $('#count').textContent=`${i+1} / ${steps.length}`;
+  try{s.scene($('#stage-body'))}catch(e){console.error(e);put($('#stage-body'),'<p class="empty">Não foi possível desenhar este passo.</p>')}
+}
+const narrow=()=>matchMedia('(max-width:860px)').matches;
+const line=()=>innerHeight*(narrow()?.72:.5);
+let tick=false;
+function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(()=>{tick=false; const y=line(); let b=0; steps.forEach((s,i)=>{if(s.el.getBoundingClientRect().top<=y) b=i;}); activate(b);}); }
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll);
+document.querySelectorAll('.sec').forEach(b=>b.addEventListener('click',()=>{const s=steps.find(s=>s.sec===b.dataset.sec); if(s) scrollTo({top:s.el.getBoundingClientRect().top+scrollY-line()+60,behavior:reduced?'auto':'smooth'});}));
+const say=(t,err)=>{const m=$('#msg');m.textContent=t;m.className='msg'+(err?' err':'');};
+
+async function J(u){const r=await fetch(u,{headers:{accept:'application/json'}});const j=await r.json().catch(()=>({error:'resposta inválida'}));if(!r.ok)throw new Error(j.error||('erro '+r.status));return j;}
+async function iniciar(){
+  if(!SLUG){$('#titulo').textContent='Escolha um paciente no painel.';return;}
+  try{
+    say('Carregando as consultas…');
+    painel=await J('/api/painel?p='+encodeURIComponent(SLUG));
+    $('#titulo').textContent=painel.nome;
+    painel.consultas.forEach(c=>rot.set(c.consulta,c.rotulo));
+    painel.clusters.forEach(c=>{nomeC.set(c.consulta+'|'+c.cluster_id,c.nome);tipoC.set(c.consulta+'|'+c.cluster_id,c.tipo);});
+    painel.eventos.forEach(e=>nomeE.set(e.consulta+'|'+e.event_id,e.nome));
+    painel.fluxos.forEach(f=>nomeF.set(f.consulta+'|'+f.flow_id,f.titulo));
+    painel.caminhos.forEach(p=>nomeP.set(p.consulta+'|'+p.pathway_id,p.titulo));
+    const cs=cons(); if(!cs.includes(C)) C=cs[cs.length-1];
+    const sel=$('#sel-c'); sel.innerHTML=painel.consultas.map(c=>`<option value="${esc(c.consulta)}">${esc(c.rotulo)} · ${esc(c.data)}</option>`).join(''); sel.value=C;
+    sel.onchange=()=>{C=sel.value;const u=new URL(location.href);u.searchParams.set('c',C);history.replaceState(null,'',u);try{parent.postMessage({wlsGrafoConsulta:C},location.origin);}catch(e){}build();scrollTo({top:0});};
+    const [ts]=await Promise.all([J('/api/temas?p='+encodeURIComponent(SLUG)).catch(()=>null),J('/api/roteiro?p='+encodeURIComponent(SLUG)).then(r=>{roteiro=r;}),...cs.map(c=>J(`/api/consulta?p=${encodeURIComponent(SLUG)}&c=${encodeURIComponent(c)}`).then(d=>{gems[c]=d.gem;}))]);
+    temas=ts; say(''); build();
+  }catch(e){say('Não foi possível carregar: '+e.message,true);}
+}
+iniciar();
+})();
+</script>
+</body>
+</html>

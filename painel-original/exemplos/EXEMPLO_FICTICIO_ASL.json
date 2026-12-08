@@ -1,0 +1,230 @@
+{
+  "contexto_identificado": {
+    "tipo_interacao": "conversa de acompanhamento (exemplo fictício)",
+    "papeis_participantes": {"falante_alvo": "falante A", "outros_falantes": "entrevistador"},
+    "dominio_tematico": ["rotina de trabalho", "sono", "relações familiares"],
+    "dinamica_interacional": "Colaborativa; o entrevistador faz perguntas abertas e o falante A ocupa a maior parte dos turnos.",
+    "evidencias_contexto": ["desde a última vez que a gente conversou", "você me perguntou do sono"]
+  },
+  "metadata": {
+    "falante_id": "FALANTE_EXEMPLO",
+    "identificador_falante": "Falante 2",
+    "num_turnos_falante": 42,
+    "total_palavras_falante": 3180,
+    "total_sentencas_falante": 286,
+    "palavras_por_turno_medio": 75.7,
+    "data_analise": "2026-11-08T16:00:00-03:00"
+  },
+  "transcricao_filtrada": {
+    "fala_falante_completa": "Texto fictício de demonstração.",
+    "turnos_individuais": [{"turno_n": 1, "texto": "Texto fictício de demonstração."}]
+  },
+  "morfossintaxe": {
+    "estrutura_sintatica": {
+      "metricas_quantitativas": {
+        "num_sentencas_total": 286,
+        "tipos_sentencas": {"declarativa": 241, "interrogativa": 18, "imperativa": 6, "exclamativa": 21},
+        "comprimento_sentencas": {"media_palavras": 11.1, "mediana": 9.0, "min": 1, "max": 48, "desvio_padrao": 7.4},
+        "complexidade_distribuicao": {"simples": 112, "composta_coordenacao": 84, "composta_subordinacao": 71, "complexa": 19},
+        "profundidade_sintatica_media": 2.8
+      },
+      "exemplos_textuais": {
+        "sentenca_mais_simples": "Dormi mal.",
+        "sentenca_mais_complexa": "Quando eu chego em casa depois das nove eu fico pensando no que ficou pra trás e aí não consigo desligar, mesmo sabendo que no outro dia vai ser igual.",
+        "sentencas_tipicas": ["Eu acho que tá melhorando", "Mas aí volta tudo de novo"]
+      },
+      "analise_contextual": {
+        "descricao_geral": "Predomínio de sentenças declarativas simples e coordenadas, com subordinação presente nos trechos narrativos.",
+        "padroes_observados": ["Narrativas longas encadeadas por 'e aí'", "Respostas curtas às perguntas diretas"],
+        "significado_observado": "Estrutura típica de fala espontânea narrativa.",
+        "comparacao_normativa": "Profundidade sintática de 2.8, dentro da faixa de 2 a 4 níveis da fala espontânea.",
+        "consideracoes_contextuais": "Perguntas abertas favorecem narrativas mais longas."
+      }
+    },
+    "classes_gramaticais": {
+      "metricas_quantitativas": {
+        "contagens_absolutas": {"substantivos": 512, "verbos": 498, "adjetivos": 141, "adverbios": 268, "pronomes": 402, "preposicoes": 377, "conjuncoes": 241, "artigos": 296, "interjeicoes": 37},
+        "proporcoes": {"palavras_conteudo": 0.45, "palavras_funcao": 0.55, "razao_conteudo_funcao": 0.82}
+      },
+      "exemplos_textuais": {"substantivos_frequentes": ["trabalho", "casa", "sono"], "verbos_frequentes": ["fico", "consigo", "acho"], "adjetivos_usados": ["cansado", "pesado", "tranquilo"]},
+      "analise_contextual": {
+        "descricao_geral": "Equilíbrio entre substantivos e verbos, com muitos pronomes.",
+        "padroes_observados": ["Verbos de estado frequentes"],
+        "significado_observado": "Fala centrada em descrição de estados.",
+        "comparacao_normativa": "Razão conteúdo/função de 0.82, próxima da fala conversacional."
+      }
+    },
+    "conjugacao_verbal": {
+      "metricas_quantitativas": {
+        "total_verbos": 498,
+        "tempos": {"passado": {"perfeito": 151, "imperfeito": 88, "mais_que_perfeito": 6}, "presente": 213, "futuro": {"simples": 9, "composto": 31}},
+        "tempos_proporcionais": {"passado_total": 0.49, "presente": 0.43, "futuro_total": 0.08},
+        "modos": {"indicativo": 452, "subjuntivo": 38, "imperativo": 8},
+        "vozes": {"ativa": 431, "passiva": 12, "reflexiva": 55},
+        "vozes_proporcionais": {"ativa": 0.87, "passiva": 0.02, "reflexiva": 0.11}
+      },
+      "exemplos_textuais": {"passado": ["Dormi mal"], "presente": ["Eu fico pensando"], "futuro": ["vou tentar sair mais cedo"], "voz_passiva": ["fui chamado de novo"]},
+      "analise_contextual": {
+        "descricao_geral": "Passado e presente próximos; futuro pouco presente.",
+        "padroes_observados": ["Futuro quase sempre perifrástico"],
+        "significado_observado": "Relato do que aconteceu com pouca projeção adiante.",
+        "comparacao_normativa": "Futuro abaixo de 10% das formas verbais."
+      }
+    },
+    "marcadores_morfologicos": {
+      "metricas_quantitativas": {
+        "pronomes_pessoais": {
+          "primeira_pessoa": {"total": 268, "formas": {"eu": 171, "me": 52, "meu": 18, "minha": 21, "mim": 6, "comigo": 0}},
+          "segunda_pessoa": {"total": 34, "formas": {"voce": 26, "te": 5, "seu": 2, "sua": 1, "ti": 0, "contigo": 0}},
+          "terceira_pessoa": {"total": 100, "formas": {"ele": 31, "ela": 44, "eles": 12, "elas": 3, "dele": 4, "dela": 6}}
+        },
+        "distribuicao_proporcional": {"primeira_pessoa": 0.67, "segunda_pessoa": 0.08, "terceira_pessoa": 0.25},
+        "densidade_primeira_pessoa": 0.084
+      },
+      "exemplos_textuais": ["Eu fico pensando", "minha irmã me ligou"],
+      "analise_contextual": {
+        "descricao_geral": "Primeira pessoa domina os pronomes.",
+        "padroes_observados": ["'ela' refere-se quase sempre à irmã"],
+        "significado_observado": "Foco no próprio relato com uma figura de terceira pessoa recorrente.",
+        "comparacao_normativa": "Esperado em entrevista sobre a própria rotina."
+      }
+    }
+  },
+  "semantica": {
+    "diversidade_lexical": {
+      "metricas_quantitativas": {"total_tokens": 3180, "total_types": 1034, "type_token_ratio": 0.33, "hapax_legomena": 612, "palavras_unicas_excluindo_stopwords": 820},
+      "analise_contextual": {
+        "descricao_geral": "TTR de 0.33, logo abaixo da faixa típica.",
+        "padroes_observados": ["Repetição de 'cansado' e 'pesado'"],
+        "significado_observado": "Vocabulário concentrado em poucos campos.",
+        "comparacao_normativa": "Faixa típica 0.35–0.55; amostras longas tendem a TTR menor."
+      }
+    },
+    "campos_semanticos": {
+      "metricas_quantitativas": {
+        "topicos_principais": ["trabalho", "sono", "família", "rotina"],
+        "densidade_por_campo": {"emocoes": 0.041, "cognicao": 0.036, "saude": 0.028, "social": 0.052, "tempo": 0.047, "espacial": 0.018, "outros": 0.778}
+      },
+      "exemplos_por_campo": {"emocoes": ["medo"], "cognicao": ["fico pensando"], "saude": ["dormi mal"], "social": ["minha irmã"], "tempo": ["depois das nove"], "espacial": ["em casa"]},
+      "analise_contextual": {
+        "descricao_geral": "Campos social e temporal são os mais densos.",
+        "padroes_observados": ["Tempo aparece ligado a horários de trabalho"],
+        "significado_observado": "Rotina organizada pelo relógio do trabalho.",
+        "consideracoes_contextuais": "O tema foi proposto pelo entrevistador."
+      }
+    },
+    "polaridade_emocional": {
+      "metricas_quantitativas": {
+        "palavras_positivas": [{"palavra": "bom", "freq": 14, "intensidade": 0.4}, {"palavra": "tranquilo", "freq": 6, "intensidade": 0.5}, {"palavra": "gostei", "freq": 4, "intensidade": 0.6}, {"palavra": "alívio", "freq": 2, "intensidade": 0.7}],
+        "palavras_negativas": [{"palavra": "cansado", "freq": 11, "intensidade": 0.6}, {"palavra": "difícil", "freq": 9, "intensidade": 0.6}, {"palavra": "chato", "freq": 6, "intensidade": 0.4}, {"palavra": "medo", "freq": 5, "intensidade": 0.8}, {"palavra": "pesado", "freq": 4, "intensidade": 0.6}],
+        "palavras_neutras": 3119,
+        "score_valencia_agregado": -0.15,
+        "intensidade_media_positiva": 0.5,
+        "intensidade_media_negativa": 0.6,
+        "balanco": {"total_positivas": 26, "total_negativas": 35, "razao_neg_pos": 1.35}
+      },
+      "intensificadores_atenuadores": {"intensificadores": ["muito", "demais", "super"], "atenuadores": ["meio", "um pouco", "acho que"]},
+      "analise_contextual": {
+        "descricao_geral": "Valência levemente negativa.",
+        "padroes_observados": ["Negativas concentradas em trabalho e sono"],
+        "significado_observado": "Desconforto localizado, não difuso.",
+        "comparacao_normativa": "Próximo do neutro.",
+        "consideracoes_contextuais": "Positivas aparecem ao falar da irmã."
+      }
+    },
+    "densidade_conteudo": {
+      "metricas_quantitativas": {"palavras_conteudo": 1430, "palavras_funcao": 1750, "razao_conteudo_funcao": 0.82},
+      "analise_contextual": {"descricao_geral": "Densidade média.", "significado_observado": "Fala informativa com muitos elementos de ligação.", "comparacao_normativa": "Dentro do esperado para fala oral."}
+    }
+  },
+  "coerencia_coesao": {
+    "coesao_gramatical": {
+      "metricas_quantitativas": {
+        "conectivos": {
+          "aditivos": {"palavras": ["e", "também", "além disso"], "count": 118},
+          "adversativos": {"palavras": ["mas", "só que", "porém"], "count": 47},
+          "causais": {"palavras": ["porque", "por causa"], "count": 39},
+          "temporais": {"palavras": ["quando", "depois", "antes"], "count": 31},
+          "conclusivos": {"palavras": ["então", "aí", "por isso"], "count": 14}
+        },
+        "total_conectivos": 249,
+        "densidade_conectivos": 0.078,
+        "referenciacao": {
+          "anaforas": [{"pronome": "ela", "antecedente_provavel": "irmã", "distancia_palavras": 6}],
+          "num_anaforas": 58,
+          "cadeias_referenciais": [{"entidade": "irmã", "mencoes": ["minha irmã", "ela", "a Ju"]}]
+        }
+      },
+      "exemplos_textuais": ["mas aí volta tudo de novo"],
+      "analise_contextual": {
+        "descricao_geral": "Coesão apoiada em aditivos e adversativos.",
+        "padroes_observados": ["'mas aí' marca retorno ao problema"],
+        "significado_observado": "Relato que avança e recua.",
+        "comparacao_normativa": "Densidade de 0.078, no topo da faixa típica 0.03–0.08."
+      }
+    },
+    "coerencia_textual": {
+      "metricas_quantitativas": {"score_coerencia_global": 0.71, "progressao_tematica": "linear com retornos ao tema do sono", "num_mudancas_topico_abruptas": 4},
+      "analise_contextual": {
+        "descricao_geral": "Fio condutor mantido.",
+        "padroes_observados": ["Quatro mudanças abruptas, todas para o sono"],
+        "significado_observado": "O sono funciona como tema de retorno.",
+        "comparacao_normativa": "Coerência boa para fala espontânea.",
+        "consideracoes_contextuais": "Perguntas abertas permitem digressões."
+      }
+    }
+  },
+  "pragmatica": {
+    "atos_de_fala": {
+      "metricas_quantitativas": {"assertivos": 214, "diretivos": 9, "comissivos": 12, "expressivos": 51, "total": 286, "proporcoes": {"assertivos": 0.75, "diretivos": 0.03, "expressivos": 0.18}},
+      "exemplos_por_tipo": {"assertivos": ["Saio às nove todo dia"], "expressivos": ["Que alívio quando ela ligou"]},
+      "analise_contextual": {"descricao_geral": "Assertivos dominam.", "padroes_observados": ["Comissivos aparecem no fim"], "significado_observado": "Relato com poucos compromissos.", "adequacao_ao_contexto": "Adequado a uma entrevista."}
+    },
+    "modalizacao": {
+      "metricas_quantitativas": {
+        "marcadores_certeza": {"palavras": ["com certeza", "sempre", "nunca"], "count": 22},
+        "marcadores_incerteza": {"palavras": ["talvez", "acho", "não sei"], "count": 41},
+        "hedge_words": {"palavras": ["meio que", "tipo"], "count": 33},
+        "balanco_certeza_incerteza": -0.30
+      },
+      "exemplos_textuais": ["acho que tá melhorando", "não sei se dá"],
+      "analise_contextual": {"descricao_geral": "Incerteza supera certeza.", "padroes_observados": ["'sempre' e 'nunca' ligados ao trabalho"], "significado_observado": "Dúvida sobre si e certeza sobre o trabalho.", "comparacao_normativa": "Hedging acima do esperado."}
+    }
+  },
+  "consistencia_temporal": {
+    "metricas_quantitativas": {"distribuicao_temporal_referencias": {"passado": 245, "presente": 213, "futuro": 40}, "proporcoes": {"passado": 0.49, "presente": 0.43, "futuro": 0.08}},
+    "linha_tempo_eventos": [{"evento": "mudança de setor", "timestamp_relativo": "há três meses"}, {"evento": "começou a dormir mal", "timestamp_relativo": "há dois meses"}, {"evento": "conversa com a irmã", "timestamp_relativo": "semana passada"}],
+    "marcadores_temporais": {"absolutos": ["em agosto"], "relativos": ["semana passada", "depois das nove"], "frequencia": ["todo dia", "sempre"]},
+    "analise_contextual": {"descricao_geral": "Cronologia clara.", "padroes_observados": ["Eventos ancorados na mudança de setor"], "significado_observado": "Há um marco temporal organizador.", "coerencia_cronologica": "Sem contradições de ordem."}
+  },
+  "fragmentacao_fluencia": {
+    "metricas_quantitativas": {
+      "disfluencias": {"false_starts": 27, "repeticoes_hesitantes": 19, "pausas_preenchidas": ["é", "né", "tipo", "assim"], "count_pausas_preenchidas": 88, "autocorrecoes": 14},
+      "completude_sintatica": {"sentencas_completas": 231, "sentencas_fragmentadas": 55, "proporcao_completas": 0.81},
+      "score_fluencia_geral": 0.68
+    },
+    "exemplos_textuais": {"false_starts": ["eu ia — eu fui"], "fragmentos": ["e aquela coisa de"]},
+    "analise_contextual": {"descricao_geral": "Fluência moderada.", "padroes_observados": ["Disfluências sobem no tema sono"], "significado_observado": "Esforço maior nos trechos mais carregados.", "comparacao_normativa": "Disfluência dentro do comum na fala oral.", "consideracoes_contextuais": "Transcrição automática pode inflar fragmentos."}
+  },
+  "complexidade_densidade": {
+    "complexidade_lexical": {
+      "metricas_quantitativas": {"palavras_unicas": 1034, "type_token_ratio": 0.33, "comprimento_medio_palavra": 4.6, "palavras_raras": 47},
+      "analise_contextual": {"descricao_geral": "Léxico cotidiano.", "significado_observado": "Poucas palavras raras.", "comparacao_normativa": "Comprimento médio típico do português falado."}
+    },
+    "densidade_informacional": {
+      "metricas_quantitativas": {"proposicoes_estimadas": 610, "proposicoes_por_sentenca": 2.13, "grau_elaboracao": "médio"},
+      "analise_contextual": {"descricao_geral": "Densidade média.", "padroes_observados": ["Narrativas mais densas que respostas diretas"], "significado_observado": "Elaboração depende do tema.", "comparacao_normativa": "Dentro de 1.5–3.0 proposições por sentença."}
+    }
+  },
+  "caracteristicas_prosodicas_textuais": {
+    "metricas_quantitativas": {"marcadores_enfase": {"maiusculas": 0, "exclamacoes": 21, "interrogacoes": 18}, "pausas_marcadas": 64, "alongamentos": ["éééé", "nãããão"]},
+    "analise_contextual": {"descricao_geral": "Marcadores textuais moderados.", "significado_observado": "Ênfase concentrada em trechos sobre o trabalho."}
+  },
+  "sintese_interpretativa": {
+    "perfil_linguistico_geral": "Fala narrativa, coerente, com valência levemente negativa, muita primeira pessoa, pouco futuro e incerteza acima da certeza.",
+    "achados_mais_salientes": ["Futuro em 8% das formas verbais", "Balanço certeza–incerteza de -0.30", "Sono como tema de retorno nas mudanças abruptas", "Positivas concentradas na irmã"],
+    "padroes_integrados": ["Disfluência e negatividade sobem juntas no tema sono", "Certezas absolutas só sobre o trabalho"],
+    "consideracoes_finais": "Exemplo fictício para demonstrar o painel.",
+    "limitacoes_analise": ["Dados fictícios", "Sem áudio"]
+  }
+}

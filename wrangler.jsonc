@@ -1,0 +1,90 @@
+/**
+ * wls — WorkerLinguisticSurface. Painel ASL · VDLP · GEM sobre os JSON reais do wai-bucket.
+ * Superfícies: painel (/), HTTP (/api/*, /health), RPC (WlsRPC), MCP (/mcp). Leitura do caso: LeituraAgent
+ * (gemini-4-argon, Google AI Studio pelo AI Gateway voither). Sem Access nesta etapa.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wls",
+  "main": "src/index.ts",
+  // Gera src/generated/ (html do painel e d3) antes de qualquer deploy, inclusive o do WDW.
+  "build": { "command": "node scripts/build.mjs" },
+  "account_id": "definido-na-implantacao",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "wls.exemplo.dev", "custom_domain": true }],
+  "keep_names": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "invocation_logs": true },
+    "traces": { "enabled": true }
+  },
+  // Workers AI / AI Gateway: o LeituraAgent chama o gemini-4-argon no Google AI Studio
+  // pelo gateway `voither` (env.AI.gateway("voither").run, chave do provedor no gateway).
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [
+      // Leitura do caso: um agente por paciente (nome = slug), histórico e rastreabilidade no SQLite.
+      { "name": "LEITURA", "class_name": "LeituraAgent" },
+      // Compilação LaTeX → PDF (Container com o TeX Live completo).
+      { "name": "LATEX", "class_name": "LatexContainer" },
+      // Memória e perguntas: um agente por paciente (nome = slug). Grava no Agent Memory o que cada ASL, VDLP e GEM diz e responde a outros agentes.
+      { "name": "LINGUAGEM", "class_name": "LinguagemAgent" }
+    ]
+  },
+  "containers": [
+    {
+      // Imagem oficial do TeX Live 2026 (esquema full, sem documentação), fixada pelo digest da tag latest de 01/11/2026. O wls a inicia com um
+      // servidor de compilação em Perl (src/latexContainer.ts).
+      "class_name": "LatexContainer",
+      "image": "docker.io/texlive/texlive@sha256:07e8062637249c4f780ca59f42cc2ed592bc2dc1db4320769406aee3f98aa70e",
+      "instance_type": "standard-2",
+      "max_instances": 3
+    }
+  ],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["LeituraAgent"] },
+    { "tag": "v2", "new_sqlite_classes": ["LatexContainer"] },
+    { "tag": "v3", "new_sqlite_classes": ["LinguagemAgent"] }
+  ],
+  // Agent Memory: um perfil por paciente (nome = slug) no namespace wls-patients.
+  "agent_memory": [{ "binding": "MEMORIA", "namespace": "wls-patients" }],
+  // A cada 2 horas: confere os pacientes com análise e grava na memória o que for novo.
+  "triggers": { "crons": ["17 */2 * * *"] },
+  "services": [
+    {
+      // uae: de quem é a sessão (sessaoFounder). Só o founder entra no Semiolex (src/acesso.ts).
+      "binding": "UAE",
+      "service": "uae"
+    },
+    {
+      // tnt: agente de decisão wls-pergunta (Clef) — de onde sai a resposta a uma pergunta.
+      "binding": "TNT",
+      "service": "tnt",
+      "entrypoint": "TntRpc",
+      "props": { "quem": "wls" }
+    },
+    {
+      // Workspace wai-bucket (patients/): list e getBytes; put só para o PDF exportado pela /wls (patients/<slug>/wls/).
+      "binding": "WAI",
+      "service": "wai-bucket",
+      "entrypoint": "WaiRPC"
+    }
+  ],
+  "assets": {
+    // Painel do zip painel-asl-vdlp-gem (index.html + d3.min.js 7.9.0).
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Todo pedido passa pelo worker primeiro: a entrada do founder vale também para o painel e os arquivos.
+    "run_worker_first": true
+  },
+  // src/generated/*.txt (cópias de public/ feitas por scripts/build.mjs) entram como texto no bundle.
+  // src/*.css (SettlerUI, fontes, tipografia, superfície) entram no Worker como texto e são servidos pelo wls.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.txt"], "fallthrough": true },
+    { "type": "Text", "globs": ["**/*.css"], "fallthrough": true }
+  ]
+}

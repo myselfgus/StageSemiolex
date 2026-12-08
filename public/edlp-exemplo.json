@@ -1,0 +1,2707 @@
+{
+ "slug": "exemplo",
+ "exemplo": true,
+ "consultas": [
+  {
+   "consulta": "2026-10-13_1",
+   "data": "2026-10-13",
+   "chave": "patients/exemplo/2026-10-13_1/edlp/M_2026-10-13_EDLP.json",
+   "sha256": "631f8f50ab076d75aec33153a9254f94b1c811ec6864de39da939896e15c1026",
+   "edlp": {
+    "consulta": {
+     "data": "2026-10-13",
+     "palavras": 1830,
+     "vezes_de_fala": 48,
+     "palavras_por_vez": 38.1
+    },
+    "versoes": {
+     "etiquetador": "spaCy pt_core_news_lg 3.8",
+     "liwc": "LIWC2015pt",
+     "normas_afetivas": "ANEW-Br; Oliveira et al. 2013",
+     "concretude": "Janczura et al. 2007",
+     "ciclos_terapeuticos": "dicionário brasileiro do TCM (Cassel et al. 2015)",
+     "absolutistas": "lista de Al-Mosaiwi e Johnstone traduzida (exemplo)",
+     "distorcoes": "n-gramas de Bathina et al. traduzidos (exemplo)",
+     "embeddings": "modelo de exemplo",
+     "grafo": {
+      "janela_palavras": 100,
+      "aleatorios": 1000
+     }
+    },
+    "calculado": {
+     "indicadores": {
+      "AF2": {
+       "valencia": 4.0,
+       "ativacao": 5.9,
+       "cobertura": 0.34
+      },
+      "AF3": {
+       "positivas_por_mil": 5.1,
+       "negativas_por_mil": 24.6
+      },
+      "AF5": {
+       "conexao": 0.08,
+       "experiencia": 0.46,
+       "reflexao": 0.14,
+       "relaxamento": 0.32,
+       "blocos": 0,
+       "vezes_com_conexao": []
+      },
+      "CG3": {
+       "por_mil": 14.2
+      },
+      "CG4": {
+       "por_mil": 9.8,
+       "por_tipo": {
+        "catastrofizacao": 3.1,
+        "tudo_ou_nada": 2.7,
+        "personalizacao": 2.2,
+        "leitura_mental": 1.1,
+        "rotulacao": 0.7
+       }
+      },
+      "CG5": {
+       "passado": 0.44,
+       "presente": 0.47,
+       "futuro": 0.09,
+       "distancia_temporal": 0.31
+      },
+      "CG6": {
+       "causa_por_mil": 9.0,
+       "compreensao_por_mil": 11.5
+      },
+      "LG2": {
+       "mattr": 0.68
+      },
+      "LG3": {
+       "arestas": 41.2,
+       "lcc": 37.9,
+       "lsc": 14.1,
+       "lsc_z": -0.4,
+       "janelas": 18
+      },
+      "LG4": {
+       "media": 0.61,
+       "minima": 0.22,
+       "variancia": 0.021
+      },
+      "LG5": {
+       "palavras_por_oracao": 7.4,
+       "oracoes_por_sentenca": 1.6,
+       "palavras_antes_do_verbo": 2.1,
+       "subordinacao": 0.21
+      },
+      "LG7": {
+       "falsos_comecos_por_cem": 2.4,
+       "repeticoes_por_cem": 3.1
+      },
+      "RR2": {
+       "concretude": 4.6,
+       "cobertura": 0.41
+      },
+      "RR3": {
+       "eu_por_mil": 74.3,
+       "nos_por_mil": 6.1,
+       "voce_por_mil": 9.8,
+       "terceira_por_mil": 38.0
+      },
+      "RR4": {
+       "distancia_social": 0.39,
+       "distancia_linguistica": 0.35
+      },
+      "RR6": {
+       "pessoas": [
+        {
+         "quem": "o ex-namorado",
+         "mencoes": 23
+        },
+        {
+         "quem": "a mãe",
+         "mencoes": 14
+        },
+        {
+         "quem": "a chefe",
+         "mencoes": 5
+        },
+        {
+         "quem": "a amiga Lu",
+         "mencoes": 3
+        }
+       ]
+      }
+     },
+     "por_tema": [
+      {
+       "tema": "o sono",
+       "vezes": 5,
+       "palavras": 191,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 5.1,
+         "negativas_por_mil": 24.6
+        },
+        "CG3": {
+         "por_mil": 12.8
+        },
+        "LG3": {
+         "lsc_z": -0.4
+        },
+        "LG4": {
+         "media": 0.61
+        },
+        "RR3": {
+         "eu_por_mil": 63.2
+        }
+       }
+      },
+      {
+       "tema": "o fim do namoro",
+       "vezes": 29,
+       "palavras": 1106,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 3.9,
+         "negativas_por_mil": 32.0
+        },
+        "CG3": {
+         "por_mil": 17.0
+        },
+        "LG3": {
+         "lsc_z": -0.9
+        },
+        "LG4": {
+         "media": 0.57
+        },
+        "RR3": {
+         "eu_por_mil": 74.3
+        }
+       }
+      },
+      {
+       "tema": "a mãe",
+       "vezes": 9,
+       "palavras": 343,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 3.8,
+         "negativas_por_mil": 33.2
+        },
+        "CG3": {
+         "por_mil": 17.8
+        },
+        "LG3": {
+         "lsc_z": -1.0
+        },
+        "LG4": {
+         "media": 0.57
+        },
+        "RR3": {
+         "eu_por_mil": 76.2
+        }
+       }
+      },
+      {
+       "tema": "o trabalho no banco",
+       "vezes": 5,
+       "palavras": 191,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 6.4,
+         "negativas_por_mil": 19.7
+        },
+        "CG3": {
+         "por_mil": 14.2
+        },
+        "LG3": {
+         "lsc_z": -0.1
+        },
+        "LG4": {
+         "media": 0.63
+        },
+        "RR3": {
+         "eu_por_mil": 66.9
+        }
+       }
+      }
+     ],
+     "instavel": [
+      "AF3",
+      "CG3",
+      "RR3"
+     ],
+     "instavel_temas": [
+      "o sono",
+      "o trabalho no banco"
+     ]
+    },
+    "da_asl": {
+     "AF1": {
+      "consulta": {
+       "valencia": 2,
+       "ativacao": 6,
+       "dominancia": 2,
+       "base": "Tristeza nomeada do começo ao fim, com picos de agitação quando fala da mãe.",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      "por_tema": [
+       {
+        "tema": "o sono",
+        "valencia": 2,
+        "ativacao": 4,
+        "dominancia": 3,
+        "base": "Cansaço e desânimo, sem pressa.",
+        "trechos": [
+         "acordo às três e fico olhando o teto"
+        ]
+       },
+       {
+        "tema": "o trabalho no banco",
+        "valencia": 4,
+        "ativacao": 5,
+        "dominancia": 3,
+        "base": "Pressão descrita de fora, como algo que acontece com ela.",
+        "trechos": [
+         "o banco é uma panela de pressão"
+        ]
+       },
+       {
+        "tema": "a mãe",
+        "valencia": 3,
+        "ativacao": 7,
+        "dominancia": 2,
+        "base": "Frases rápidas, interrompidas, e a sensação de não ter saída.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       },
+       {
+        "tema": "o fim do namoro",
+        "valencia": 1,
+        "ativacao": 7,
+        "dominancia": 2,
+        "base": "Perda dita com absolutistas e culpa.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       }
+      ]
+     },
+     "CG1": {
+      "explicacoes": [
+       {
+        "acontecimento": "não ser promovida",
+        "tema": "o trabalho no banco",
+        "tipo": "ruim",
+        "trecho": "é porque eu nunca sei me vender",
+        "internalidade": 6,
+        "estabilidade": 6,
+        "globalidade": 6
+       },
+       {
+        "acontecimento": "o fim do namoro",
+        "tema": "o fim do namoro",
+        "tipo": "ruim",
+        "trecho": "eu estrago tudo que dá certo",
+        "internalidade": 7,
+        "estabilidade": 7,
+        "globalidade": 7
+       },
+       {
+        "acontecimento": "a insônia",
+        "tema": "o sono",
+        "tipo": "ruim",
+        "trecho": "desde sempre eu sou assim, de cabeça ligada",
+        "internalidade": 6,
+        "estabilidade": 7,
+        "globalidade": 6
+       },
+       {
+        "acontecimento": "a briga com a mãe",
+        "tema": "a mãe",
+        "tipo": "ruim",
+        "trecho": "ela tava num dia ruim",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 2
+       }
+      ],
+      "sintese": "Com quatro acontecimentos ruins explicados, o estilo é interno, estável e global para o que diz respeito a ela; a exceção é a mãe, que ela desculpa. O único acontecimento bom vai para a sorte."
+     },
+     "CG2": {
+      "nota_tipica": 1,
+      "minima": 1,
+      "maxima": 2,
+      "base": "Quase sempre uma perspectiva só; chega a 4 quando considera o lado da mãe.",
+      "trechos": [
+       "por um lado eu entendo ela"
+      ]
+     },
+     "LG6": [
+      {
+       "fenomeno": "perda de meta",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "e aí o que eu ia dizer é que",
+       "vez": 33
+      },
+      {
+       "fenomeno": "tangencialidade",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "ah, mas isso é outra coisa",
+       "vez": 13
+      }
+     ],
+     "LG7": {
+      "comuns": "frequente",
+      "gagas": "rara"
+     },
+     "RR1": {
+      "episodios": [
+       {
+        "episodio": "a noite em que ele foi embora",
+        "tema": "o fim do namoro",
+        "concretude": 9,
+        "especificidade": 8,
+        "clareza": 8,
+        "imagem": 9,
+        "ra": 8.5
+       },
+       {
+        "episodio": "a ligação da mãe",
+        "tema": "a mãe",
+        "concretude": 5,
+        "especificidade": 5,
+        "clareza": 4,
+        "imagem": 4,
+        "ra": 4.5
+       },
+       {
+        "episodio": "o dia a dia no banco",
+        "tema": "o trabalho no banco",
+        "concretude": 4,
+        "especificidade": 3,
+        "clareza": 5,
+        "imagem": 3,
+        "ra": 3.5
+       }
+      ],
+      "base": "A RA sobe na cena da separação e cai no trabalho."
+     },
+     "RR7": {
+      "nota_tipica": 2,
+      "nota_maxima": 3,
+      "base": "Fala dos outros pelo que fazem, quase nunca pelo que sentem.",
+      "trechos": [
+       "acho que ela liga porque tem medo de ficar sozinha"
+      ]
+     },
+     "temas": [
+      "o sono",
+      "o fim do namoro",
+      "a mãe",
+      "o trabalho no banco"
+     ],
+     "percurso": [
+      {
+       "tema": "o sono",
+       "de": 1,
+       "ate": 5
+      },
+      {
+       "tema": "o fim do namoro",
+       "de": 6,
+       "ate": 17
+      },
+      {
+       "tema": "a mãe",
+       "de": 18,
+       "ate": 22
+      },
+      {
+       "tema": "o fim do namoro",
+       "de": 23,
+       "ate": 31
+      },
+      {
+       "tema": "o trabalho no banco",
+       "de": 32,
+       "ate": 36
+      },
+      {
+       "tema": "o fim do namoro",
+       "de": 37,
+       "ate": 44
+      },
+      {
+       "tema": "a mãe",
+       "de": 45,
+       "ate": 48
+      }
+     ]
+    },
+    "pontuado": {
+     "mas_a": {
+      "autorreflexividade": {
+       "nota": 3,
+       "base": "Nomeia emoções, mas não separa o que pensa do que acontece.",
+       "trechos": [
+        {
+         "trecho": "tô cansada de tudo",
+         "vez": 2
+        }
+       ]
+      },
+      "mente_do_outro": {
+       "nota": 2,
+       "base": "Reconhece que os outros têm mente própria; não diz o que sentem.",
+       "trechos": [
+        {
+         "trecho": "ele tem a vida dele",
+         "vez": 18
+        }
+       ]
+      },
+      "descentracao": {
+       "nota": 0,
+       "base": "Ainda não vê que os outros podem ter motivos que não passam por ela.",
+       "trechos": []
+      },
+      "dominio": {
+       "nota": 3,
+       "base": "Reconhece o problema e pede ajuda; não usa o que sabe de si para lidar com ele.",
+       "trechos": [
+        {
+         "trecho": "vim porque não tava dando",
+         "vez": 1
+        }
+       ]
+      },
+      "total": 8
+     },
+     "ccrt": {
+      "episodios": [
+       {
+        "de": 8,
+        "ate": 12,
+        "com_quem": "o ex-namorado",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "eu só queria que ele entendesse"
+        },
+        "resposta_do_outro": {
+         "categoria": "rejeita e se opõe",
+         "sinal": "negativo",
+         "trecho": "ele disse que cansou"
+        },
+        "resposta_de_si": {
+         "categoria": "desapontada e deprimida",
+         "sinal": "negativo",
+         "trecho": "aí eu fiquei sem chão"
+        }
+       },
+       {
+        "de": 19,
+        "ate": 22,
+        "com_quem": "a mãe",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "queria que ela me ouvisse"
+        },
+        "resposta_do_outro": {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "trecho": "ela já foi falando que eu nunca apareço"
+        },
+        "resposta_de_si": {
+         "categoria": "ansiosa e envergonhada",
+         "sinal": "negativo",
+         "trecho": "aí eu fui, né, fazer o quê"
+        }
+       },
+       {
+        "de": 39,
+        "ate": 43,
+        "com_quem": "o ex-namorado",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "eu só queria que ele entendesse"
+        },
+        "resposta_do_outro": {
+         "categoria": "rejeita e se opõe",
+         "sinal": "negativo",
+         "trecho": "ele disse que cansou"
+        },
+        "resposta_de_si": {
+         "categoria": "desapontada e deprimida",
+         "sinal": "negativo",
+         "trecho": "aí eu fiquei sem chão"
+        }
+       }
+      ],
+      "penetrancia": {
+       "desejo": [
+        {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "episodios": 3,
+         "proporcao": 1.0
+        }
+       ],
+       "resposta_do_outro": [
+        {
+         "categoria": "rejeita e se opõe",
+         "sinal": "negativo",
+         "episodios": 2,
+         "proporcao": 0.67
+        },
+        {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "episodios": 1,
+         "proporcao": 0.33
+        }
+       ],
+       "resposta_de_si": [
+        {
+         "categoria": "desapontada e deprimida",
+         "sinal": "negativo",
+         "episodios": 2,
+         "proporcao": 0.67
+        },
+        {
+         "categoria": "ansiosa e envergonhada",
+         "sinal": "negativo",
+         "episodios": 1,
+         "proporcao": 0.33
+        }
+       ]
+      },
+      "observacao": "Três episódios, todos com a mesma direção; poucos para afirmar o tema central."
+     },
+     "gottschalk_gleser": {
+      "referencias": [
+       {
+        "escala": "ansiedade",
+        "subescala": "separacao",
+        "peso": 3,
+        "trecho": "a casa ficou oca",
+        "vez": 9
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "separacao",
+        "peso": 3,
+        "trecho": "ele foi embora e levou tudo",
+        "vez": 11
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "difusa",
+        "peso": 2,
+        "trecho": "fico com um aperto que não passa",
+        "vez": 3
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "culpa",
+        "peso": 3,
+        "trecho": "eu estrago tudo que dá certo",
+        "vez": 16
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "vergonha",
+        "peso": 3,
+        "trecho": "tenho vergonha de contar no trabalho",
+        "vez": 33
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "para_dentro",
+        "peso": 3,
+        "trecho": "eu sou difícil mesmo",
+        "vez": 21
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "para_dentro",
+        "peso": 3,
+        "trecho": "eu não presto pra relação",
+        "vez": 41
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "ambivalente",
+        "peso": 2,
+        "trecho": "ela me liga só pra cobrar",
+        "vez": 46
+       }
+      ],
+      "escores": {
+       "ansiedade": 1.12,
+       "ansiedade_por_subescala": {
+        "morte": 0.71,
+        "mutilacao": 0.71,
+        "separacao": 0.91,
+        "culpa": 0.81,
+        "vergonha": 0.81,
+        "difusa": 0.78
+       },
+       "hostilidade_para_fora": 0.71,
+       "hostilidade_para_dentro": 0.91,
+       "hostilidade_ambivalente": 0.78,
+       "palavras": 1830
+      }
+     },
+     "voce_generico": [
+      {
+       "trecho": "cê chega em casa e não tem ninguém",
+       "vez": 10
+      }
+     ],
+     "fala_sobre_a_fala": [
+      {
+       "tipo": "autocorrecao",
+       "trecho": "ele, quer dizer, a gente",
+       "vez": 14
+      }
+     ],
+     "conjuntos": {
+      "afetivo": {
+       "leitura": "O tom da consulta é desagradável e agitado, e as duas formas de medir concordam: a leitura deu valência 2 e ativação 6, e as palavras ficam em 4,0 de valência nas normas brasileiras, com 34% de cobertura. As palavras de emoção negativa (24,6 por mil) são quase cinco vezes as positivas (5,1 por mil). A ansiedade que aparece é sobretudo de separação, presa à saída dele de casa, e a hostilidade quase toda se volta contra ela mesma. Não há nenhum bloco de Conexão: o afeto aparece cru, em Experiência, sem reflexão junto.",
+       "indicadores_citados": [
+        "AF1",
+        "AF2",
+        "AF3",
+        "AF4",
+        "AF5"
+       ],
+       "trechos": [],
+       "cuidados": [
+        "Cobertura do ANEW-Br de 34%: dois terços das palavras não entram na média."
+       ]
+      },
+      "cognitivo": {
+       "leitura": "Quando explica o que deu errado, ela põe a causa nela, como coisa que dura e que vale para tudo, e as palavras absolutistas (14,2 por mil) e os esquemas de distorção (9,8 por mil, mais catastrofização e tudo ou nada) dizem o mesmo por outro caminho. A fala gira no passado recente e no presente; o futuro quase não aparece (9%). A complexidade integrativa fica em 1: uma perspectiva só.",
+       "indicadores_citados": [
+        "CG1",
+        "CG2",
+        "CG3",
+        "CG4",
+        "CG5",
+        "CG6"
+       ],
+       "trechos": [],
+       "cuidados": [
+        "A lista de absolutistas e os n-gramas de distorção usados aqui são traduções ainda não testadas em português."
+       ]
+      },
+      "linguistico": {
+       "leitura": "A fala é organizada. A conectividade do grafo fica perto do esperado para palavras embaralhadas (LSCz −0,4) e a coerência entre falas seguidas é estável, sem quedas grandes. As frases são curtas e a diversidade de palavras é média. Os falsos começos se juntam nos dois temas de perda, que é onde ela planeja menos o que vai dizer.",
+       "indicadores_citados": [
+        "LG2",
+        "LG3",
+        "LG4",
+        "LG5",
+        "LG7"
+       ],
+       "trechos": [],
+       "cuidados": [
+        "O transcritor pode ter limpado parte das disfluências."
+       ]
+      },
+      "referencial_relacional_metalinguistico": {
+       "leitura": "O \"eu\" ocupa quase toda a fala (74 por mil) e o \"nós\" quase some. Três episódios relacionais, dois com o ex-namorado e um com a mãe, repetem o mesmo desenho: ela quer ser compreendida, o outro rejeita ou controla, e ela fica desapontada ou ansiosa. Três episódios bastam para nomear o padrão nesta consulta, não para afirmá-lo como tema central. A metacognição fica baixa (total 8): ela nomeia o que sente, mas ainda não separa o que pensa do que acontece.",
+       "indicadores_citados": [
+        "RR3",
+        "RR4",
+        "RR5",
+        "RR8",
+        "RR9"
+       ],
+       "trechos": [],
+       "cuidados": [
+        "Três episódios relacionais são poucos para afirmar o tema central."
+       ]
+      }
+     },
+     "referenciais": [
+      {
+       "referencial": "RDoC",
+       "posicao_na_asl": "Sistemas de valência negativa: perda, intensidade 3",
+       "indicadores": [
+        "AF3",
+        "AF4",
+        "CG3"
+       ],
+       "relacao": "sustenta",
+       "leitura": "Palavras negativas altas, ansiedade de separação e absolutistas apontam para a mesma perda."
+      },
+      {
+       "referencial": "HiTOP",
+       "posicao_na_asl": "Espectro internalizante",
+       "indicadores": [
+        "AF3",
+        "CG1",
+        "RR3"
+       ],
+       "relacao": "sustenta",
+       "leitura": "Afeto negativo, causa posta nela e muito \"eu\" vão na direção internalizante."
+      },
+      {
+       "referencial": "PERMA",
+       "posicao_na_asl": "Relações baixas",
+       "indicadores": [
+        "RR3",
+        "RR5"
+       ],
+       "relacao": "sustenta",
+       "leitura": "O \"nós\" quase some e os episódios terminam mal."
+      }
+     ],
+     "mudanca": null,
+     "limites": [
+      "Primeira consulta: sem linha de base."
+     ]
+    },
+    "serie": null
+   }
+  },
+  {
+   "consulta": "2026-10-27_1",
+   "data": "2026-10-27",
+   "chave": "patients/exemplo/2026-10-27_1/edlp/M_2026-10-27_EDLP.json",
+   "sha256": "7bc83c8aae0fa5d49c0a367bf769121116c590d22590c4263963370fcaebe731",
+   "edlp": {
+    "consulta": {
+     "data": "2026-10-27",
+     "palavras": 2140,
+     "vezes_de_fala": 56,
+     "palavras_por_vez": 38.2
+    },
+    "versoes": {
+     "etiquetador": "spaCy pt_core_news_lg 3.8",
+     "liwc": "LIWC2015pt",
+     "normas_afetivas": "ANEW-Br; Oliveira et al. 2013",
+     "concretude": "Janczura et al. 2007",
+     "ciclos_terapeuticos": "dicionário brasileiro do TCM (Cassel et al. 2015)",
+     "absolutistas": "lista de Al-Mosaiwi e Johnstone traduzida (exemplo)",
+     "distorcoes": "n-gramas de Bathina et al. traduzidos (exemplo)",
+     "embeddings": "modelo de exemplo",
+     "grafo": {
+      "janela_palavras": 100,
+      "aleatorios": 1000
+     }
+    },
+    "calculado": {
+     "indicadores": {
+      "AF2": {
+       "valencia": 4.3,
+       "ativacao": 5.6,
+       "cobertura": 0.36
+      },
+      "AF3": {
+       "positivas_por_mil": 6.4,
+       "negativas_por_mil": 20.9
+      },
+      "AF5": {
+       "conexao": 0.11,
+       "experiencia": 0.41,
+       "reflexao": 0.19,
+       "relaxamento": 0.29,
+       "blocos": 1,
+       "vezes_com_conexao": [
+        27
+       ]
+      },
+      "CG3": {
+       "por_mil": 11.8
+      },
+      "CG4": {
+       "por_mil": 8.1,
+       "por_tipo": {
+        "catastrofizacao": 2.3,
+        "tudo_ou_nada": 2.2,
+        "personalizacao": 2.0,
+        "leitura_mental": 1.0,
+        "rotulacao": 0.6
+       }
+      },
+      "CG5": {
+       "passado": 0.39,
+       "presente": 0.5,
+       "futuro": 0.11,
+       "distancia_temporal": 0.34
+      },
+      "CG6": {
+       "causa_por_mil": 10.7,
+       "compreensao_por_mil": 13.9
+      },
+      "LG2": {
+       "mattr": 0.7
+      },
+      "LG3": {
+       "arestas": 44.0,
+       "lcc": 40.6,
+       "lsc": 16.9,
+       "lsc_z": 0.2,
+       "janelas": 21
+      },
+      "LG4": {
+       "media": 0.63,
+       "minima": 0.25,
+       "variancia": 0.019
+      },
+      "LG5": {
+       "palavras_por_oracao": 7.9,
+       "oracoes_por_sentenca": 1.7,
+       "palavras_antes_do_verbo": 2.2,
+       "subordinacao": 0.24
+      },
+      "LG7": {
+       "falsos_comecos_por_cem": 2.1,
+       "repeticoes_por_cem": 2.6
+      },
+      "RR2": {
+       "concretude": 4.5,
+       "cobertura": 0.4
+      },
+      "RR3": {
+       "eu_por_mil": 68.2,
+       "nos_por_mil": 7.4,
+       "voce_por_mil": 10.1,
+       "terceira_por_mil": 41.5
+      },
+      "RR4": {
+       "distancia_social": 0.42,
+       "distancia_linguistica": 0.38
+      },
+      "RR6": {
+       "pessoas": [
+        {
+         "quem": "a mãe",
+         "mencoes": 21
+        },
+        {
+         "quem": "o ex-namorado",
+         "mencoes": 17
+        },
+        {
+         "quem": "a chefe",
+         "mencoes": 6
+        },
+        {
+         "quem": "a amiga Lu",
+         "mencoes": 4
+        }
+       ]
+      }
+     },
+     "por_tema": [
+      {
+       "tema": "o sono",
+       "vezes": 4,
+       "palavras": 153,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 6.4,
+         "negativas_por_mil": 20.9
+        },
+        "CG3": {
+         "por_mil": 10.6
+        },
+        "LG3": {
+         "lsc_z": 0.2
+        },
+        "LG4": {
+         "media": 0.63
+        },
+        "RR3": {
+         "eu_por_mil": 58.0
+        }
+       }
+      },
+      {
+       "tema": "a mãe",
+       "vezes": 25,
+       "palavras": 955,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 4.7,
+         "negativas_por_mil": 28.2
+        },
+        "CG3": {
+         "por_mil": 14.8
+        },
+        "LG3": {
+         "lsc_z": -0.4
+        },
+        "LG4": {
+         "media": 0.59
+        },
+        "RR3": {
+         "eu_por_mil": 69.9
+        }
+       }
+      },
+      {
+       "tema": "o fim do namoro",
+       "vezes": 15,
+       "palavras": 573,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 4.9,
+         "negativas_por_mil": 27.2
+        },
+        "CG3": {
+         "por_mil": 14.2
+        },
+        "LG3": {
+         "lsc_z": -0.3
+        },
+        "LG4": {
+         "media": 0.59
+        },
+        "RR3": {
+         "eu_por_mil": 68.2
+        }
+       }
+      },
+      {
+       "tema": "o trabalho no banco",
+       "vezes": 7,
+       "palavras": 268,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 8.0,
+         "negativas_por_mil": 16.7
+        },
+        "CG3": {
+         "por_mil": 11.8
+        },
+        "LG3": {
+         "lsc_z": 0.5
+        },
+        "LG4": {
+         "media": 0.65
+        },
+        "RR3": {
+         "eu_por_mil": 61.4
+        }
+       }
+      },
+      {
+       "tema": "voltar a estudar",
+       "vezes": 5,
+       "palavras": 191,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 11.6,
+         "negativas_por_mil": 11.5
+        },
+        "CG3": {
+         "por_mil": 8.3
+        },
+        "LG3": {
+         "lsc_z": 0.9
+        },
+        "LG4": {
+         "media": 0.68
+        },
+        "RR3": {
+         "eu_por_mil": 51.2
+        }
+       }
+      }
+     ],
+     "instavel": [
+      "AF3",
+      "CG3",
+      "RR3"
+     ],
+     "instavel_temas": [
+      "o sono",
+      "o trabalho no banco",
+      "voltar a estudar"
+     ]
+    },
+    "da_asl": {
+     "AF1": {
+      "consulta": {
+       "valencia": 3,
+       "ativacao": 6,
+       "dominancia": 3,
+       "base": "Tristeza nomeada do começo ao fim, com picos de agitação quando fala da mãe.",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      "por_tema": [
+       {
+        "tema": "o sono",
+        "valencia": 3,
+        "ativacao": 3,
+        "dominancia": 4,
+        "base": "Cansaço e desânimo, sem pressa.",
+        "trechos": [
+         "acordo às três e fico olhando o teto"
+        ]
+       },
+       {
+        "tema": "o trabalho no banco",
+        "valencia": 4,
+        "ativacao": 6,
+        "dominancia": 3,
+        "base": "Pressão descrita de fora, como algo que acontece com ela.",
+        "trechos": [
+         "o banco é uma panela de pressão"
+        ]
+       },
+       {
+        "tema": "a mãe",
+        "valencia": 3,
+        "ativacao": 8,
+        "dominancia": 2,
+        "base": "Frases rápidas, interrompidas, e a sensação de não ter saída.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       },
+       {
+        "tema": "o fim do namoro",
+        "valencia": 2,
+        "ativacao": 6,
+        "dominancia": 2,
+        "base": "Perda dita com absolutistas e culpa.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       },
+       {
+        "tema": "voltar a estudar",
+        "valencia": 5,
+        "ativacao": 4,
+        "dominancia": 4,
+        "base": "Planos no futuro, com dúvida, mas com verbo na primeira pessoa.",
+        "trechos": [
+         "eu quero abrir uma janela"
+        ]
+       }
+      ]
+     },
+     "CG1": {
+      "explicacoes": [
+       {
+        "acontecimento": "não ser promovida",
+        "tema": "o trabalho no banco",
+        "tipo": "ruim",
+        "trecho": "é porque eu nunca sei me vender",
+        "internalidade": 6,
+        "estabilidade": 6,
+        "globalidade": 5
+       },
+       {
+        "acontecimento": "o fim do namoro",
+        "tema": "o fim do namoro",
+        "tipo": "ruim",
+        "trecho": "eu estrago tudo que dá certo",
+        "internalidade": 7,
+        "estabilidade": 6,
+        "globalidade": 7
+       },
+       {
+        "acontecimento": "a insônia",
+        "tema": "o sono",
+        "tipo": "ruim",
+        "trecho": "desde sempre eu sou assim, de cabeça ligada",
+        "internalidade": 6,
+        "estabilidade": 7,
+        "globalidade": 5
+       },
+       {
+        "acontecimento": "a briga com a mãe",
+        "tema": "a mãe",
+        "tipo": "ruim",
+        "trecho": "ela tava num dia ruim",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 2
+       },
+       {
+        "acontecimento": "a vaga no curso",
+        "tema": "voltar a estudar",
+        "tipo": "bom",
+        "trecho": "acho que deram sorte comigo",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 3
+       }
+      ],
+      "sintese": "Com quatro acontecimentos ruins explicados, o estilo é interno, estável e global para o que diz respeito a ela; a exceção é a mãe, que ela desculpa. O único acontecimento bom vai para a sorte."
+     },
+     "CG2": {
+      "nota_tipica": 2,
+      "minima": 1,
+      "maxima": 3,
+      "base": "Quase sempre uma perspectiva só; chega a 4 quando considera o lado da mãe.",
+      "trechos": [
+       "por um lado eu entendo ela"
+      ]
+     },
+     "LG6": [
+      {
+       "fenomeno": "perda de meta",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "e aí o que eu ia dizer é que",
+       "vez": 33
+      },
+      {
+       "fenomeno": "tangencialidade",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "ah, mas isso é outra coisa",
+       "vez": 13
+      }
+     ],
+     "LG7": {
+      "comuns": "frequente",
+      "gagas": "rara"
+     },
+     "RR1": {
+      "episodios": [
+       {
+        "episodio": "a noite em que ele foi embora",
+        "tema": "o fim do namoro",
+        "concretude": 8,
+        "especificidade": 8,
+        "clareza": 7,
+        "imagem": 8,
+        "ra": 8.0
+       },
+       {
+        "episodio": "a ligação da mãe",
+        "tema": "a mãe",
+        "concretude": 6,
+        "especificidade": 6,
+        "clareza": 5,
+        "imagem": 5,
+        "ra": 5.5
+       },
+       {
+        "episodio": "o primeiro dia de aula imaginado",
+        "tema": "voltar a estudar",
+        "concretude": 3,
+        "especificidade": 2,
+        "clareza": 3,
+        "imagem": 4,
+        "ra": 3.0
+       },
+       {
+        "episodio": "o dia a dia no banco",
+        "tema": "o trabalho no banco",
+        "concretude": 4,
+        "especificidade": 3,
+        "clareza": 5,
+        "imagem": 3,
+        "ra": 3.8
+       }
+      ],
+      "base": "A RA sobe na cena da separação e cai no trabalho."
+     },
+     "RR7": {
+      "nota_tipica": 3,
+      "nota_maxima": 4,
+      "base": "Começa a perguntar o que a mãe sente, sem chegar a ligar com o que ela mesma sente.",
+      "trechos": [
+       "acho que ela liga porque tem medo de ficar sozinha"
+      ]
+     },
+     "temas": [
+      "o sono",
+      "a mãe",
+      "o fim do namoro",
+      "o trabalho no banco",
+      "voltar a estudar"
+     ],
+     "percurso": [
+      {
+       "tema": "o sono",
+       "de": 1,
+       "ate": 4
+      },
+      {
+       "tema": "a mãe",
+       "de": 5,
+       "ate": 14
+      },
+      {
+       "tema": "o fim do namoro",
+       "de": 15,
+       "ate": 24
+      },
+      {
+       "tema": "a mãe",
+       "de": 25,
+       "ate": 33
+      },
+      {
+       "tema": "o trabalho no banco",
+       "de": 34,
+       "ate": 40
+      },
+      {
+       "tema": "a mãe",
+       "de": 41,
+       "ate": 46
+      },
+      {
+       "tema": "o fim do namoro",
+       "de": 47,
+       "ate": 51
+      },
+      {
+       "tema": "voltar a estudar",
+       "de": 52,
+       "ate": 56
+      }
+     ]
+    },
+    "pontuado": {
+     "mas_a": {
+      "autorreflexividade": {
+       "nota": 4,
+       "base": "Distingue emoções e começa a separar pensamento de fato.",
+       "trechos": [
+        {
+         "trecho": "não é bem tristeza",
+         "vez": 7
+        }
+       ]
+      },
+      "mente_do_outro": {
+       "nota": 3,
+       "base": "Nomeia o que a mãe sente.",
+       "trechos": [
+        {
+         "trecho": "ela fica nervosa quando eu não ligo",
+         "vez": 12
+        }
+       ]
+      },
+      "descentracao": {
+       "nota": 1,
+       "base": "Uma vez considera que a mãe tem motivos próprios.",
+       "trechos": [
+        {
+         "trecho": "ela tem os medos dela",
+         "vez": 31
+        }
+       ]
+      },
+      "dominio": {
+       "nota": 3,
+       "base": "Reconhece o problema e usa o tratamento como ajuda.",
+       "trechos": [
+        {
+         "trecho": "vim falar disso aqui",
+         "vez": 1
+        }
+       ]
+      },
+      "total": 11
+     },
+     "ccrt": {
+      "episodios": [
+       {
+        "de": 6,
+        "ate": 10,
+        "com_quem": "a mãe",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "queria que ela me ouvisse"
+        },
+        "resposta_do_outro": {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "trecho": "ela já foi falando que eu nunca apareço"
+        },
+        "resposta_de_si": {
+         "categoria": "ansiosa e envergonhada",
+         "sinal": "negativo",
+         "trecho": "aí eu fui, né, fazer o quê"
+        }
+       },
+       {
+        "de": 17,
+        "ate": 21,
+        "com_quem": "o ex-namorado",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "eu só queria que ele entendesse"
+        },
+        "resposta_do_outro": {
+         "categoria": "rejeita e se opõe",
+         "sinal": "negativo",
+         "trecho": "ele disse que cansou"
+        },
+        "resposta_de_si": {
+         "categoria": "desapontada e deprimida",
+         "sinal": "negativo",
+         "trecho": "aí eu fiquei sem chão"
+        }
+       },
+       {
+        "de": 27,
+        "ate": 31,
+        "com_quem": "a mãe",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "queria que ela me ouvisse"
+        },
+        "resposta_do_outro": {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "trecho": "ela já foi falando que eu nunca apareço"
+        },
+        "resposta_de_si": {
+         "categoria": "ansiosa e envergonhada",
+         "sinal": "negativo",
+         "trecho": "aí eu fui, né, fazer o quê"
+        }
+       },
+       {
+        "de": 42,
+        "ate": 45,
+        "com_quem": "a mãe",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "queria que ela me ouvisse"
+        },
+        "resposta_do_outro": {
+         "categoria": "compreensiva",
+         "sinal": "positivo",
+         "trecho": "dessa vez ela ouviu"
+        },
+        "resposta_de_si": {
+         "categoria": "respeitada e aceita",
+         "sinal": "positivo",
+         "trecho": "consegui falar"
+        }
+       }
+      ],
+      "penetrancia": {
+       "desejo": [
+        {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "episodios": 4,
+         "proporcao": 1.0
+        }
+       ],
+       "resposta_do_outro": [
+        {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "episodios": 2,
+         "proporcao": 0.5
+        },
+        {
+         "categoria": "rejeita e se opõe",
+         "sinal": "negativo",
+         "episodios": 1,
+         "proporcao": 0.25
+        },
+        {
+         "categoria": "compreensiva",
+         "sinal": "positivo",
+         "episodios": 1,
+         "proporcao": 0.25
+        }
+       ],
+       "resposta_de_si": [
+        {
+         "categoria": "ansiosa e envergonhada",
+         "sinal": "negativo",
+         "episodios": 2,
+         "proporcao": 0.5
+        },
+        {
+         "categoria": "desapontada e deprimida",
+         "sinal": "negativo",
+         "episodios": 1,
+         "proporcao": 0.25
+        },
+        {
+         "categoria": "respeitada e aceita",
+         "sinal": "positivo",
+         "episodios": 1,
+         "proporcao": 0.25
+        }
+       ]
+      },
+      "observacao": "A mãe concentra os episódios; pela primeira vez um termina com resposta positiva."
+     },
+     "gottschalk_gleser": {
+      "referencias": [
+       {
+        "escala": "ansiedade",
+        "subescala": "separacao",
+        "peso": 3,
+        "trecho": "ainda acordo achando que ele tá do lado",
+        "vez": 2
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "culpa",
+        "peso": 3,
+        "trecho": "eu devia ter ido lá no domingo",
+        "vez": 9
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "difusa",
+        "peso": 2,
+        "trecho": "dá um nervoso",
+        "vez": 28
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "vergonha",
+        "peso": 3,
+        "trecho": "fiquei sem graça de pedir",
+        "vez": 37
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "para_dentro",
+        "peso": 3,
+        "trecho": "a culpa é minha de novo",
+        "vez": 30
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "para_fora_encoberta",
+        "peso": 2,
+        "trecho": "ela sempre acha um jeito de reclamar",
+        "vez": 43
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "ambivalente",
+        "peso": 2,
+        "trecho": "ela me cobra e eu fico mal",
+        "vez": 12
+       }
+      ],
+      "escores": {
+       "ansiedade": 1.01,
+       "ansiedade_por_subescala": {
+        "morte": 0.71,
+        "mutilacao": 0.71,
+        "separacao": 0.8,
+        "culpa": 0.8,
+        "vergonha": 0.8,
+        "difusa": 0.77
+       },
+       "hostilidade_para_fora": 0.77,
+       "hostilidade_para_dentro": 0.8,
+       "hostilidade_ambivalente": 0.77,
+       "palavras": 2140
+      }
+     },
+     "voce_generico": [
+      {
+       "trecho": "cê tenta e parece que nunca é suficiente",
+       "vez": 13
+      },
+      {
+       "trecho": "você fica esperando a mensagem",
+       "vez": 20
+      }
+     ],
+     "fala_sobre_a_fala": [
+      {
+       "tipo": "comentario",
+       "trecho": "não sei se tô explicando",
+       "vez": 29
+      },
+      {
+       "tipo": "autocorrecao",
+       "trecho": "minha mãe, quer dizer, meu pai",
+       "vez": 44
+      }
+     ],
+     "conjuntos": {
+      "afetivo": {
+       "leitura": "O tom continua desagradável, um pouco menos que na primeira consulta: valência 3 na leitura e 4,3 nas palavras. As palavras negativas caem para 20,9 por mil. A ansiedade de separação divide espaço com a culpa, que cresce quando o assunto é a mãe. Aparece o primeiro bloco de Conexão, na vez 27, quando ela fala da mãe e para para pensar no que sentiu.",
+       "indicadores_citados": [
+        "AF1",
+        "AF2",
+        "AF3",
+        "AF4",
+        "AF5"
+       ],
+       "trechos": [],
+       "cuidados": []
+      },
+      "cognitivo": {
+       "leitura": "O estilo de explicar continua interno e estável, mas as palavras absolutistas caem para 11,8 por mil e as de compreensão sobem (13,9 por mil). A complexidade integrativa chega a 2. O futuro aparece um pouco mais, com o curso.",
+       "indicadores_citados": [
+        "CG1",
+        "CG2",
+        "CG3",
+        "CG4",
+        "CG5",
+        "CG6"
+       ],
+       "trechos": [],
+       "cuidados": []
+      },
+      "linguistico": {
+       "leitura": "Sem mudança de forma: grafo, coerência e sintaxe ficam na faixa da primeira consulta. A diversidade de palavras sobe pouco.",
+       "indicadores_citados": [
+        "LG2",
+        "LG3",
+        "LG4",
+        "LG5",
+        "LG7"
+       ],
+       "trechos": [],
+       "cuidados": [
+        "O tema \"voltar a estudar\" tem menos de 300 palavras: os valores por tema ficam instáveis."
+       ]
+      },
+      "referencial_relacional_metalinguistico": {
+       "leitura": "A mãe passa a ocupar mais a fala do que ele. Dos quatro episódios, três são com a mãe; dois repetem o controle e um traz a mãe compreensiva, o primeiro episódio com resposta positiva. A metacognição sobe para 11: ela já percebe que pode estar lendo a mãe de um jeito só.",
+       "indicadores_citados": [
+        "RR3",
+        "RR4",
+        "RR5",
+        "RR8",
+        "RR9"
+       ],
+       "trechos": [],
+       "cuidados": []
+      }
+     },
+     "referenciais": [
+      {
+       "referencial": "RDoC",
+       "posicao_na_asl": "Sistemas de valência negativa: perda",
+       "indicadores": [
+        "AF3",
+        "AF4"
+       ],
+       "relacao": "sustenta",
+       "leitura": "A perda segue, com menos palavras negativas."
+      },
+      {
+       "referencial": "RDoC",
+       "posicao_na_asl": "Processos sociais: afiliação e apego",
+       "indicadores": [
+        "RR5",
+        "RR6"
+       ],
+       "relacao": "sustenta",
+       "leitura": "A mãe passa a ocupar a fala e os episódios relacionais."
+      },
+      {
+       "referencial": "HiTOP",
+       "posicao_na_asl": "Espectro internalizante",
+       "indicadores": [
+        "CG3",
+        "RR3"
+       ],
+       "relacao": "matiza",
+       "leitura": "Os absolutistas e o \"eu\" caem um pouco, sem mudar a direção."
+      }
+     ],
+     "mudanca": null,
+     "limites": [
+      "Duas consultas: ainda sem linha de base."
+     ]
+    },
+    "serie": null
+   }
+  },
+  {
+   "consulta": "2026-11-24_1",
+   "data": "2026-11-24",
+   "chave": "patients/exemplo/2026-11-24_1/edlp/M_2026-11-24_EDLP.json",
+   "sha256": "155908689b9d8078bb10260c2641c7735f72f3ea06ded91463e3cd19836b6350",
+   "edlp": {
+    "consulta": {
+     "data": "2026-11-24",
+     "palavras": 2480,
+     "vezes_de_fala": 64,
+     "palavras_por_vez": 38.8
+    },
+    "versoes": {
+     "etiquetador": "spaCy pt_core_news_lg 3.8",
+     "liwc": "LIWC2015pt",
+     "normas_afetivas": "ANEW-Br; Oliveira et al. 2013",
+     "concretude": "Janczura et al. 2007",
+     "ciclos_terapeuticos": "dicionário brasileiro do TCM (Cassel et al. 2015)",
+     "absolutistas": "lista de Al-Mosaiwi e Johnstone traduzida (exemplo)",
+     "distorcoes": "n-gramas de Bathina et al. traduzidos (exemplo)",
+     "embeddings": "modelo de exemplo",
+     "grafo": {
+      "janela_palavras": 100,
+      "aleatorios": 1000
+     }
+    },
+    "calculado": {
+     "indicadores": {
+      "AF2": {
+       "valencia": 4.6,
+       "ativacao": 5.3,
+       "cobertura": 0.38
+      },
+      "AF3": {
+       "positivas_por_mil": 8.2,
+       "negativas_por_mil": 17.3
+      },
+      "AF5": {
+       "conexao": 0.14,
+       "experiencia": 0.37,
+       "reflexao": 0.24,
+       "relaxamento": 0.25,
+       "blocos": 3,
+       "vezes_com_conexao": [
+        38,
+        48,
+        61
+       ]
+      },
+      "CG3": {
+       "por_mil": 9.4
+      },
+      "CG4": {
+       "por_mil": 6.6,
+       "por_tipo": {
+        "catastrofizacao": 1.8,
+        "tudo_ou_nada": 1.9,
+        "personalizacao": 1.6,
+        "leitura_mental": 0.8,
+        "rotulacao": 0.5
+       }
+      },
+      "CG5": {
+       "passado": 0.33,
+       "presente": 0.51,
+       "futuro": 0.16,
+       "distancia_temporal": 0.38
+      },
+      "CG6": {
+       "causa_por_mil": 12.5,
+       "compreensao_por_mil": 16.2
+      },
+      "LG2": {
+       "mattr": 0.71
+      },
+      "LG3": {
+       "arestas": 46.8,
+       "lcc": 43.0,
+       "lsc": 19.4,
+       "lsc_z": 0.7,
+       "janelas": 24
+      },
+      "LG4": {
+       "media": 0.65,
+       "minima": 0.27,
+       "variancia": 0.017
+      },
+      "LG5": {
+       "palavras_por_oracao": 8.3,
+       "oracoes_por_sentenca": 1.8,
+       "palavras_antes_do_verbo": 2.3,
+       "subordinacao": 0.27
+      },
+      "LG7": {
+       "falsos_comecos_por_cem": 1.9,
+       "repeticoes_por_cem": 2.4
+      },
+      "RR2": {
+       "concretude": 4.4,
+       "cobertura": 0.42
+      },
+      "RR3": {
+       "eu_por_mil": 61.5,
+       "nos_por_mil": 9.6,
+       "voce_por_mil": 12.3,
+       "terceira_por_mil": 44.8
+      },
+      "RR4": {
+       "distancia_social": 0.47,
+       "distancia_linguistica": 0.42
+      },
+      "RR6": {
+       "pessoas": [
+        {
+         "quem": "a mãe",
+         "mencoes": 24
+        },
+        {
+         "quem": "o ex-namorado",
+         "mencoes": 15
+        },
+        {
+         "quem": "a chefe",
+         "mencoes": 8
+        },
+        {
+         "quem": "a coordenadora do curso",
+         "mencoes": 4
+        },
+        {
+         "quem": "a amiga Lu",
+         "mencoes": 3
+        }
+       ]
+      }
+     },
+     "por_tema": [
+      {
+       "tema": "o sono",
+       "vezes": 10,
+       "palavras": 388,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 8.2,
+         "negativas_por_mil": 17.3
+        },
+        "CG3": {
+         "por_mil": 8.5
+        },
+        "LG3": {
+         "lsc_z": 0.7
+        },
+        "LG4": {
+         "media": 0.65
+        },
+        "RR3": {
+         "eu_por_mil": 52.3
+        }
+       }
+      },
+      {
+       "tema": "o trabalho no banco",
+       "vezes": 12,
+       "palavras": 465,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 10.2,
+         "negativas_por_mil": 13.8
+        },
+        "CG3": {
+         "por_mil": 9.4
+        },
+        "LG3": {
+         "lsc_z": 1.0
+        },
+        "LG4": {
+         "media": 0.67
+        },
+        "RR3": {
+         "eu_por_mil": 55.4
+        }
+       }
+      },
+      {
+       "tema": "a mãe",
+       "vezes": 15,
+       "palavras": 581,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 6.1,
+         "negativas_por_mil": 23.4
+        },
+        "CG3": {
+         "por_mil": 11.8
+        },
+        "LG3": {
+         "lsc_z": 0.1
+        },
+        "LG4": {
+         "media": 0.61
+        },
+        "RR3": {
+         "eu_por_mil": 63.0
+        }
+       }
+      },
+      {
+       "tema": "o fim do namoro",
+       "vezes": 17,
+       "palavras": 659,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 6.3,
+         "negativas_por_mil": 22.5
+        },
+        "CG3": {
+         "por_mil": 11.3
+        },
+        "LG3": {
+         "lsc_z": 0.2
+        },
+        "LG4": {
+         "media": 0.61
+        },
+        "RR3": {
+         "eu_por_mil": 61.5
+        }
+       }
+      },
+      {
+       "tema": "voltar a estudar",
+       "vezes": 10,
+       "palavras": 388,
+       "indicadores": {
+        "AF3": {
+         "positivas_por_mil": 14.9,
+         "negativas_por_mil": 9.5
+        },
+        "CG3": {
+         "por_mil": 6.6
+        },
+        "LG3": {
+         "lsc_z": 1.4
+        },
+        "LG4": {
+         "media": 0.7
+        },
+        "RR3": {
+         "eu_por_mil": 46.1
+        }
+       }
+      }
+     ],
+     "instavel": [],
+     "instavel_temas": []
+    },
+    "da_asl": {
+     "AF1": {
+      "consulta": {
+       "valencia": 3,
+       "ativacao": 5,
+       "dominancia": 4,
+       "base": "Tristeza nomeada do começo ao fim, com picos de agitação quando fala da mãe.",
+       "trechos": [
+        "tô cansada de tudo"
+       ]
+      },
+      "por_tema": [
+       {
+        "tema": "o sono",
+        "valencia": 3,
+        "ativacao": 3,
+        "dominancia": 4,
+        "base": "Cansaço e desânimo, sem pressa.",
+        "trechos": [
+         "acordo às três e fico olhando o teto"
+        ]
+       },
+       {
+        "tema": "o trabalho no banco",
+        "valencia": 4,
+        "ativacao": 6,
+        "dominancia": 3,
+        "base": "Pressão descrita de fora, como algo que acontece com ela.",
+        "trechos": [
+         "o banco é uma panela de pressão"
+        ]
+       },
+       {
+        "tema": "a mãe",
+        "valencia": 3,
+        "ativacao": 8,
+        "dominancia": 2,
+        "base": "Frases rápidas, interrompidas, e a sensação de não ter saída.",
+        "trechos": [
+         "ela liga e eu já fico com o coração na boca"
+        ]
+       },
+       {
+        "tema": "o fim do namoro",
+        "valencia": 2,
+        "ativacao": 6,
+        "dominancia": 3,
+        "base": "Perda dita com absolutistas e culpa.",
+        "trechos": [
+         "a casa ficou oca"
+        ]
+       },
+       {
+        "tema": "voltar a estudar",
+        "valencia": 6,
+        "ativacao": 5,
+        "dominancia": 6,
+        "base": "Planos no futuro, com dúvida, mas com verbo na primeira pessoa.",
+        "trechos": [
+         "eu quero abrir uma janela"
+        ]
+       }
+      ]
+     },
+     "CG1": {
+      "explicacoes": [
+       {
+        "acontecimento": "não ser promovida",
+        "tema": "o trabalho no banco",
+        "tipo": "ruim",
+        "trecho": "é porque eu nunca sei me vender",
+        "internalidade": 6,
+        "estabilidade": 6,
+        "globalidade": 5
+       },
+       {
+        "acontecimento": "o fim do namoro",
+        "tema": "o fim do namoro",
+        "tipo": "ruim",
+        "trecho": "eu estrago tudo que dá certo",
+        "internalidade": 7,
+        "estabilidade": 6,
+        "globalidade": 7
+       },
+       {
+        "acontecimento": "a insônia",
+        "tema": "o sono",
+        "tipo": "ruim",
+        "trecho": "desde sempre eu sou assim, de cabeça ligada",
+        "internalidade": 6,
+        "estabilidade": 7,
+        "globalidade": 5
+       },
+       {
+        "acontecimento": "a briga com a mãe",
+        "tema": "a mãe",
+        "tipo": "ruim",
+        "trecho": "ela tava num dia ruim",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 2
+       },
+       {
+        "acontecimento": "a vaga no curso",
+        "tema": "voltar a estudar",
+        "tipo": "bom",
+        "trecho": "acho que deram sorte comigo",
+        "internalidade": 2,
+        "estabilidade": 2,
+        "globalidade": 3
+       }
+      ],
+      "sintese": "Com quatro acontecimentos ruins explicados, o estilo é interno, estável e global para o que diz respeito a ela; a exceção é a mãe, que ela desculpa. O único acontecimento bom vai para a sorte."
+     },
+     "CG2": {
+      "nota_tipica": 2,
+      "minima": 1,
+      "maxima": 4,
+      "base": "Quase sempre uma perspectiva só; chega a 4 quando considera o lado da mãe.",
+      "trechos": [
+       "por um lado eu entendo ela"
+      ]
+     },
+     "LG6": [
+      {
+       "fenomeno": "perda de meta",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "e aí o que eu ia dizer é que",
+       "vez": 33
+      },
+      {
+       "fenomeno": "tangencialidade",
+       "gravidade": 1,
+       "maximo": 4,
+       "trecho": "ah, mas isso é outra coisa",
+       "vez": 13
+      }
+     ],
+     "LG7": {
+      "comuns": "frequente",
+      "gagas": "rara"
+     },
+     "RR1": {
+      "episodios": [
+       {
+        "episodio": "a noite em que ele foi embora",
+        "tema": "o fim do namoro",
+        "concretude": 8,
+        "especificidade": 8,
+        "clareza": 7,
+        "imagem": 8,
+        "ra": 7.8
+       },
+       {
+        "episodio": "a ligação da mãe",
+        "tema": "a mãe",
+        "concretude": 6,
+        "especificidade": 6,
+        "clareza": 5,
+        "imagem": 5,
+        "ra": 5.5
+       },
+       {
+        "episodio": "o primeiro dia de aula imaginado",
+        "tema": "voltar a estudar",
+        "concretude": 5,
+        "especificidade": 3,
+        "clareza": 4,
+        "imagem": 6,
+        "ra": 4.5
+       },
+       {
+        "episodio": "o dia a dia no banco",
+        "tema": "o trabalho no banco",
+        "concretude": 4,
+        "especificidade": 3,
+        "clareza": 5,
+        "imagem": 3,
+        "ra": 3.8
+       }
+      ],
+      "base": "A RA sobe na cena da separação e cai no trabalho, que ela descreve só em termos gerais."
+     },
+     "RR7": {
+      "nota_tipica": 3,
+      "nota_maxima": 5,
+      "base": "Descreve estados mentais dos outros de forma genérica; uma vez liga a ligação da mãe ao medo dela de ficar sozinha.",
+      "trechos": [
+       "acho que ela liga porque tem medo de ficar sozinha"
+      ]
+     },
+     "temas": [
+      "o sono",
+      "o trabalho no banco",
+      "a mãe",
+      "o fim do namoro",
+      "voltar a estudar"
+     ],
+     "percurso": [
+      {
+       "tema": "o sono",
+       "de": 1,
+       "ate": 6
+      },
+      {
+       "tema": "o trabalho no banco",
+       "de": 7,
+       "ate": 14
+      },
+      {
+       "tema": "a mãe",
+       "de": 15,
+       "ate": 19
+      },
+      {
+       "tema": "o sono",
+       "de": 20,
+       "ate": 23
+      },
+      {
+       "tema": "o fim do namoro",
+       "de": 24,
+       "ate": 31
+      },
+      {
+       "tema": "o trabalho no banco",
+       "de": 32,
+       "ate": 35
+      },
+      {
+       "tema": "a mãe",
+       "de": 36,
+       "ate": 41
+      },
+      {
+       "tema": "o fim do namoro",
+       "de": 42,
+       "ate": 46
+      },
+      {
+       "tema": "voltar a estudar",
+       "de": 47,
+       "ate": 50
+      },
+      {
+       "tema": "a mãe",
+       "de": 51,
+       "ate": 54
+      },
+      {
+       "tema": "o fim do namoro",
+       "de": 55,
+       "ate": 58
+      },
+      {
+       "tema": "voltar a estudar",
+       "de": 59,
+       "ate": 64
+      }
+     ]
+    },
+    "pontuado": {
+     "mas_a": {
+      "autorreflexividade": {
+       "nota": 5,
+       "base": "Distingue emoções e reconhece que suas ideias podem não corresponder ao que acontece; não descreve como os estados mudam ao longo do tempo.",
+       "trechos": [
+        {
+         "trecho": "vai ver eu que tô vendo coisa onde não tem",
+         "vez": 44
+        }
+       ]
+      },
+      "mente_do_outro": {
+       "nota": 4,
+       "base": "Nomeia o que a mãe sente e liga a ligação ao medo dela de ficar sozinha.",
+       "trechos": [
+        {
+         "trecho": "acho que ela liga porque tem medo de ficar sozinha",
+         "vez": 39
+        }
+       ]
+      },
+      "descentracao": {
+       "nota": 1,
+       "base": "Vê que a mãe tem motivos que não passam por ela.",
+       "trechos": [
+        {
+         "trecho": "ela tem os medos dela também",
+         "vez": 41
+        }
+       ]
+      },
+      "dominio": {
+       "nota": 4,
+       "base": "Usa o que entende do próprio cansaço para planejar o curso.",
+       "trechos": [
+        {
+         "trecho": "vou fazer a matrícula na sexta",
+         "vez": 62
+        }
+       ]
+      },
+      "total": 14
+     },
+     "ccrt": {
+      "episodios": [
+       {
+        "de": 9,
+        "ate": 13,
+        "com_quem": "a chefe",
+        "desejo": {
+         "categoria": "realizar e ajudar os outros",
+         "sinal": "positivo",
+         "trecho": "eu queria mostrar que dou conta"
+        },
+        "resposta_do_outro": {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "trecho": "ela passou o projeto pra outra pessoa"
+        },
+        "resposta_de_si": {
+         "categoria": "desamparada",
+         "sinal": "negativo",
+         "trecho": "fiquei sem saber o que fazer"
+        }
+       },
+       {
+        "de": 16,
+        "ate": 19,
+        "com_quem": "a mãe",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "queria que ela me ouvisse"
+        },
+        "resposta_do_outro": {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "trecho": "ela já foi falando que eu nunca apareço"
+        },
+        "resposta_de_si": {
+         "categoria": "ansiosa e envergonhada",
+         "sinal": "negativo",
+         "trecho": "aí eu fui, né, fazer o quê"
+        }
+       },
+       {
+        "de": 37,
+        "ate": 40,
+        "com_quem": "a mãe",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "queria que ela me ouvisse"
+        },
+        "resposta_do_outro": {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "trecho": "ela já foi falando que eu nunca apareço"
+        },
+        "resposta_de_si": {
+         "categoria": "ansiosa e envergonhada",
+         "sinal": "negativo",
+         "trecho": "aí eu fui, né, fazer o quê"
+        }
+       },
+       {
+        "de": 43,
+        "ate": 46,
+        "com_quem": "o ex-namorado",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "eu só queria que ele entendesse"
+        },
+        "resposta_do_outro": {
+         "categoria": "rejeita e se opõe",
+         "sinal": "negativo",
+         "trecho": "ele disse que cansou"
+        },
+        "resposta_de_si": {
+         "categoria": "desapontada e deprimida",
+         "sinal": "negativo",
+         "trecho": "aí eu fiquei sem chão"
+        }
+       },
+       {
+        "de": 52,
+        "ate": 54,
+        "com_quem": "a mãe",
+        "desejo": {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "trecho": "queria que ela me ouvisse"
+        },
+        "resposta_do_outro": {
+         "categoria": "compreensiva",
+         "sinal": "positivo",
+         "trecho": "dessa vez ela ouviu"
+        },
+        "resposta_de_si": {
+         "categoria": "respeitada e aceita",
+         "sinal": "positivo",
+         "trecho": "consegui falar"
+        }
+       }
+      ],
+      "penetrancia": {
+       "desejo": [
+        {
+         "categoria": "ser amada e compreendida",
+         "sinal": "positivo",
+         "episodios": 4,
+         "proporcao": 0.8
+        },
+        {
+         "categoria": "realizar e ajudar os outros",
+         "sinal": "positivo",
+         "episodios": 1,
+         "proporcao": 0.2
+        }
+       ],
+       "resposta_do_outro": [
+        {
+         "categoria": "controladora",
+         "sinal": "negativo",
+         "episodios": 3,
+         "proporcao": 0.6
+        },
+        {
+         "categoria": "rejeita e se opõe",
+         "sinal": "negativo",
+         "episodios": 1,
+         "proporcao": 0.2
+        },
+        {
+         "categoria": "compreensiva",
+         "sinal": "positivo",
+         "episodios": 1,
+         "proporcao": 0.2
+        }
+       ],
+       "resposta_de_si": [
+        {
+         "categoria": "ansiosa e envergonhada",
+         "sinal": "negativo",
+         "episodios": 2,
+         "proporcao": 0.4
+        },
+        {
+         "categoria": "desamparada",
+         "sinal": "negativo",
+         "episodios": 1,
+         "proporcao": 0.2
+        },
+        {
+         "categoria": "desapontada e deprimida",
+         "sinal": "negativo",
+         "episodios": 1,
+         "proporcao": 0.2
+        },
+        {
+         "categoria": "respeitada e aceita",
+         "sinal": "positivo",
+         "episodios": 1,
+         "proporcao": 0.2
+        }
+       ]
+      },
+      "observacao": "Os episódios com a mãe e com ele repetem o desejo de ser compreendida e a resposta de controle ou rejeição."
+     },
+     "gottschalk_gleser": {
+      "referencias": [
+       {
+        "escala": "ansiedade",
+        "subescala": "separacao",
+        "peso": 3,
+        "trecho": "a casa ficou oca",
+        "vez": 25
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "difusa",
+        "peso": 2,
+        "trecho": "acordo às três e fico olhando o teto",
+        "vez": 3
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "culpa",
+        "peso": 3,
+        "trecho": "eu estrago tudo que dá certo",
+        "vez": 27
+       },
+       {
+        "escala": "ansiedade",
+        "subescala": "vergonha",
+        "peso": 2,
+        "trecho": "achei que todo mundo ia ver",
+        "vez": 47
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "para_dentro",
+        "peso": 3,
+        "trecho": "eu que sou difícil",
+        "vez": 38
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "para_dentro",
+        "peso": 3,
+        "trecho": "é porque eu nunca sei me vender",
+        "vez": 11
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "para_fora_encoberta",
+        "peso": 2,
+        "trecho": "ela já foi falando que eu nunca apareço",
+        "vez": 37
+       },
+       {
+        "escala": "hostilidade",
+        "subescala": "ambivalente",
+        "peso": 2,
+        "trecho": "ela liga e eu já fico com o coração na boca",
+        "vez": 52
+       }
+      ],
+      "escores": {
+       "ansiedade": 0.95,
+       "ansiedade_por_subescala": {
+        "morte": 0.71,
+        "mutilacao": 0.71,
+        "separacao": 0.79,
+        "culpa": 0.79,
+        "vergonha": 0.76,
+        "difusa": 0.76
+       },
+       "hostilidade_para_fora": 0.76,
+       "hostilidade_para_dentro": 0.86,
+       "hostilidade_ambivalente": 0.76,
+       "palavras": 2480
+      }
+     },
+     "voce_generico": [
+      {
+       "trecho": "cê chega em casa e não tem ninguém",
+       "vez": 21
+      },
+      {
+       "trecho": "você estuda à noite e ainda dá conta",
+       "vez": 60
+      }
+     ],
+     "fala_sobre_a_fala": [
+      {
+       "tipo": "comentario",
+       "trecho": "não sei se tô explicando",
+       "vez": 40
+      },
+      {
+       "tipo": "autocorrecao",
+       "trecho": "meu pai, minha mãe disse",
+       "vez": 53
+      },
+      {
+       "tipo": "comentario",
+       "trecho": "como é que eu falo isso",
+       "vez": 44
+      }
+     ],
+     "conjuntos": {
+      "afetivo": {
+       "leitura": "A valência que a leitura deu à consulta (3 de 9) e a das palavras (4,6 nas normas brasileiras, com 38% de cobertura) apontam juntas para um tom desagradável, menos que nas consultas anteriores, e as palavras de emoção negativa (17,3 por mil) seguem acima das positivas (8,2 por mil). A divergência está na mãe: a ASL dá ativação 8 a esse tema, mas a fala dela nesse tema tem poucas palavras de emoção e muitas referências de hostilidade para dentro (\"eu que sou difícil\", vez 38). O afeto ali não é nomeado: aparece como culpa. A Conexão aparece em três blocos, dois deles quando ela fala do curso.",
+       "indicadores_citados": [
+        "AF1",
+        "AF2",
+        "AF3",
+        "AF4",
+        "AF5"
+       ],
+       "trechos": [
+        {
+         "trecho": "eu que sou difícil",
+         "vez": 38
+        }
+       ],
+       "cuidados": [
+        "Cobertura do ANEW-Br de 38%."
+       ]
+      },
+      "cognitivo": {
+       "leitura": "A causa do que dá errado continua posta nela, mas as palavras absolutistas caem pela terceira vez (9,4 por mil, abaixo da variação das duas primeiras consultas) e as de compreensão sobem (16,2 por mil). O futuro aparece em 16% das formas verbais, quase o dobro da primeira consulta, quase todo no tema do curso.",
+       "indicadores_citados": [
+        "CG1",
+        "CG2",
+        "CG3",
+        "CG4",
+        "CG5",
+        "CG6"
+       ],
+       "trechos": [],
+       "cuidados": [
+        "A lista de absolutistas usada aqui é uma tradução ainda não testada em português."
+       ]
+      },
+      "linguistico": {
+       "leitura": "A forma da fala continua organizada e um pouco mais conectada (LSCz 0,7). A queda de coerência mais funda fica na passagem do sono para o trabalho, que é uma troca de tema e não um sinal sobre o fio do pensamento. Os falsos começos continuam juntos na mãe e nele.",
+       "indicadores_citados": [
+        "LG2",
+        "LG3",
+        "LG4",
+        "LG5",
+        "LG7"
+       ],
+       "trechos": [],
+       "cuidados": [
+        "O transcritor pode ter limpado parte das disfluências."
+       ]
+      },
+      "referencial_relacional_metalinguistico": {
+       "leitura": "O \"eu\" cai (61,5 por mil) e o \"nós\" e a terceira pessoa sobem; a distância social é a maior das três consultas. Com cinco episódios, o padrão com a mãe e com ele se firma somando as consultas: ela quer ser compreendida e o outro controla ou rejeita. Com a chefe aparece o mesmo controle, num desejo diferente (mostrar que dá conta). A metacognição chega a 14 e a autorreflexividade a 5: ela distingue emoções e admite que pode estar vendo coisa onde não tem.",
+       "indicadores_citados": [
+        "RR3",
+        "RR4",
+        "RR5",
+        "RR8",
+        "RR9"
+       ],
+       "trechos": [],
+       "cuidados": []
+      }
+     },
+     "referenciais": [
+      {
+       "referencial": "RDoC",
+       "posicao_na_asl": "Sistemas de valência negativa: perda, intensidade 3",
+       "indicadores": [
+        "AF3",
+        "AF4",
+        "CG3"
+       ],
+       "relacao": "matiza",
+       "leitura": "A perda segue no centro, mas as palavras negativas e os absolutistas caem pela terceira consulta."
+      },
+      {
+       "referencial": "RDoC",
+       "posicao_na_asl": "Sistemas de valência positiva: antecipação de recompensa, intensidade 1",
+       "indicadores": [
+        "CG5",
+        "AF5"
+       ],
+       "relacao": "sustenta",
+       "leitura": "O futuro e os blocos de Conexão aparecem no tema do curso."
+      },
+      {
+       "referencial": "HiTOP",
+       "posicao_na_asl": "Espectro internalizante",
+       "indicadores": [
+        "AF3",
+        "CG1",
+        "RR3"
+       ],
+       "relacao": "matiza",
+       "leitura": "O estilo de explicar não mudou, mas o \"eu\" e os absolutistas caíram."
+      },
+      {
+       "referencial": "PERMA",
+       "posicao_na_asl": "Relações: nota 3",
+       "indicadores": [
+        "RR3",
+        "RR4",
+        "RR5"
+       ],
+       "relacao": "contradiz",
+       "leitura": "A distância social e o \"nós\" sobem, e um episódio com a mãe teve resposta positiva: as relações não estão tão baixas quanto a nota sugere."
+      }
+     ],
+     "mudanca": "Em relação às duas primeiras consultas, caíram as palavras negativas, os absolutistas, as distorções e o \"eu\"; subiram as palavras de compreensão, o futuro e a distância social. O total da MAS-A subiu 6 pontos desde a primeira consulta, perto do mínimo de 7 para uma mudança confiável. A forma da fala (grafo, coerência, sintaxe) ficou na mesma faixa.",
+     "limites": [
+      "A linha de base usa só duas consultas; o desvio é instável."
+     ]
+    },
+    "serie": {
+     "consultas_anteriores": 2,
+     "regra": "dentro: até 2 desvios da média das consultas anteriores",
+     "por_indicador": {
+      "AF2.valencia": {
+       "media": 4.15,
+       "dp": 0.212,
+       "atual": 4.6,
+       "situacao": "acima",
+       "mudanca_confiavel": null
+      },
+      "AF3.negativas_por_mil": {
+       "media": 22.75,
+       "dp": 2.616,
+       "atual": 17.3,
+       "situacao": "abaixo",
+       "mudanca_confiavel": null
+      },
+      "AF3.positivas_por_mil": {
+       "media": 5.75,
+       "dp": 0.919,
+       "atual": 8.2,
+       "situacao": "acima",
+       "mudanca_confiavel": null
+      },
+      "AF5.conexao": {
+       "media": 0.095,
+       "dp": 0.021,
+       "atual": 0.14,
+       "situacao": "acima",
+       "mudanca_confiavel": null
+      },
+      "CG3.por_mil": {
+       "media": 13.0,
+       "dp": 1.697,
+       "atual": 9.4,
+       "situacao": "abaixo",
+       "mudanca_confiavel": null
+      },
+      "CG4.por_mil": {
+       "media": 8.95,
+       "dp": 1.202,
+       "atual": 6.6,
+       "situacao": "dentro",
+       "mudanca_confiavel": null
+      },
+      "CG5.futuro": {
+       "media": 0.1,
+       "dp": 0.014,
+       "atual": 0.16,
+       "situacao": "acima",
+       "mudanca_confiavel": null
+      },
+      "CG6.compreensao_por_mil": {
+       "media": 12.7,
+       "dp": 1.697,
+       "atual": 16.2,
+       "situacao": "acima",
+       "mudanca_confiavel": null
+      },
+      "LG2.mattr": {
+       "media": 0.69,
+       "dp": 0.014,
+       "atual": 0.71,
+       "situacao": "dentro",
+       "mudanca_confiavel": null
+      },
+      "LG3.lsc_z": {
+       "media": -0.1,
+       "dp": 0.424,
+       "atual": 0.7,
+       "situacao": "dentro",
+       "mudanca_confiavel": null
+      },
+      "LG4.media": {
+       "media": 0.62,
+       "dp": 0.014,
+       "atual": 0.65,
+       "situacao": "acima",
+       "mudanca_confiavel": null
+      },
+      "RR2.concretude": {
+       "media": 4.55,
+       "dp": 0.071,
+       "atual": 4.4,
+       "situacao": "abaixo",
+       "mudanca_confiavel": null
+      },
+      "RR3.eu_por_mil": {
+       "media": 71.25,
+       "dp": 4.313,
+       "atual": 61.5,
+       "situacao": "abaixo",
+       "mudanca_confiavel": null
+      },
+      "RR3.nos_por_mil": {
+       "media": 6.75,
+       "dp": 0.919,
+       "atual": 9.6,
+       "situacao": "acima",
+       "mudanca_confiavel": null
+      },
+      "RR4.distancia_social": {
+       "media": 0.405,
+       "dp": 0.021,
+       "atual": 0.47,
+       "situacao": "acima",
+       "mudanca_confiavel": null
+      },
+      "RR8.total": {
+       "media": 9.5,
+       "dp": 2.12,
+       "atual": 14,
+       "situacao": "acima",
+       "mudanca_confiavel": {
+        "desde": "2026-10-13",
+        "rc": 1.73,
+        "confiavel": false,
+        "epm": 2.45
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

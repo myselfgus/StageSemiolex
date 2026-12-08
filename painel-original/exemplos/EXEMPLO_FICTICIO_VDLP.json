@@ -1,0 +1,492 @@
+{
+  "metadata": {
+    "falante_id": "FALANTE_EXEMPLO",
+    "data_extracao": "2026-11-08T16:10:00-03:00",
+    "versao_modelo": "exemplo fictício",
+    "asl_utilizada": "EXEMPLO_FICTICIO_ASL.json"
+  },
+  "dimensoes_espaco_mental": {
+    "v1_valencia_emocional": {
+      "score": -0.15,
+      "escala": "[-1.0, +1.0] onde -1=muito negativo, 0=neutro, +1=muito positivo",
+      "componentes_asl_usados": [
+        "semantica.polaridade_emocional.metricas_quantitativas.score_valencia_agregado"
+      ],
+      "calculo_explicito": "v₁ = score_valencia_agregado = -0.15",
+      "evidencias_textuais": [
+        "Dormi mal",
+        "Que alívio quando ela ligou"
+      ],
+      "valores_asl_extraidos": {
+        "score_valencia_agregado": -0.15,
+        "palavras_positivas_count": 26,
+        "palavras_negativas_count": 35
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Positive/Negative Valence",
+          "Circumplex Model",
+          "PANAS"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Levemente negativa, concentrada em trabalho e sono."
+    },
+    "v2_arousal_ativacao": {
+      "score": 0.42,
+      "escala": "[0.0, 1.0] onde 0=calmo/apático, 1=altamente ativado",
+      "componentes_asl_usados": [
+        "semantica.polaridade_emocional.metricas_quantitativas.intensidade_media_negativa",
+        "caracteristicas_prosodicas_textuais.metricas_quantitativas.marcadores_enfase"
+      ],
+      "calculo_explicito": "v₂ = 0.5×0.57 + 0.3×0.30 + 0.2×0.23 = 0.42",
+      "evidencias_textuais": [
+        "muito cansado"
+      ],
+      "valores_asl_extraidos": {
+        "intensidade_media": 0.57,
+        "densidade_intensificadores": 0.3,
+        "marcadores_enfase": 0.23
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Arousal/Regulatory Systems",
+          "Circumplex Model"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Ativação moderada."
+    },
+    "v3_coerencia_narrativa": {
+      "score": 0.57,
+      "escala": "[0.0, 1.0] onde 0=incoerente, 1=perfeitamente coerente",
+      "componentes_asl_usados": [
+        "coerencia_coesao.coerencia_textual.metricas_quantitativas.score_coerencia_global",
+        "fragmentacao_fluencia.metricas_quantitativas.score_fluencia_geral",
+        "coerencia_coesao.coesao_gramatical.metricas_quantitativas.densidade_conectivos"
+      ],
+      "calculo_explicito": "v₃ = 0.5×0.71 + 0.3×(1−0.32) + 0.2×0.078 = 0.57",
+      "evidencias_textuais": [
+        "mas aí volta tudo de novo"
+      ],
+      "valores_asl_extraidos": {
+        "coerencia_global": 0.71,
+        "fragmentacao": 0.32,
+        "densidade_conectivos": 0.078
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Cognitive Systems",
+          "HiTOP Thought Disorder"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Fio condutor mantido com retornos ao sono."
+    },
+    "v4_complexidade_sintatica": {
+      "score": 0.42,
+      "escala": "[0.0, 1.0] onde 0=muito simples, 1=altamente complexa",
+      "componentes_asl_usados": [
+        "morfossintaxe.estrutura_sintatica.metricas_quantitativas.profundidade_sintatica_media",
+        "semantica.diversidade_lexical.metricas_quantitativas.type_token_ratio"
+      ],
+      "calculo_explicito": "v₄ = 0.4×(2.8/5) + 0.3×0.31 + 0.3×0.33 = 0.42",
+      "evidencias_textuais": [
+        "Quando eu chego em casa depois das nove eu fico pensando no que ficou pra trás"
+      ],
+      "valores_asl_extraidos": {
+        "profundidade_sintatica_media": 2.8,
+        "proporcao_complexas": 0.31,
+        "TTR": 0.33
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Language",
+          "Big5-Openness"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Complexidade média."
+    },
+    "v5_orientacao_temporal": {
+      "passado": 0.49,
+      "presente": 0.43,
+      "futuro": 0.08,
+      "escala": "Coordenadas baricêntricas onde passado + presente + futuro = 1.0",
+      "orientacao_dominante": "passado",
+      "componentes_asl_usados": [
+        "morfossintaxe.conjugacao_verbal.metricas_quantitativas.tempos_proporcionais"
+      ],
+      "calculo_explicito": "v₅ = (0.49, 0.43, 0.08) dos tempos verbais proporcionais",
+      "evidencias_textuais": [
+        "Dormi mal",
+        "vou tentar sair mais cedo"
+      ],
+      "valores_asl_extraidos": {
+        "passado_total": 0.49,
+        "presente": 0.43,
+        "futuro_total": 0.08
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "CBT Theory",
+          "HiTOP"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Pouca projeção para o futuro."
+    },
+    "v6_densidade_autorreferencia": {
+      "score": 0.58,
+      "escala": "[0.0, 1.0] onde 0=nenhuma, 1=totalmente autorreferencial",
+      "componentes_asl_usados": [
+        "morfossintaxe.marcadores_morfologicos.metricas_quantitativas.distribuicao_proporcional.primeira_pessoa"
+      ],
+      "calculo_explicito": "Exemplo fictício: 0.67 de primeira pessoa entre os pronomes, ajustado pelo contexto de entrevista = 0.58",
+      "evidencias_textuais": [
+        "Eu fico pensando"
+      ],
+      "valores_asl_extraidos": {
+        "primeira_pessoa_proporcional": 0.67,
+        "densidade_primeira_pessoa": 0.084
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Self-Perception",
+          "HiTOP Internalizing"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Autorreferência alta para o contexto."
+    },
+    "v7_orientacao_social": {
+      "score": 0.41,
+      "escala": "[0.0, 1.0] onde 0=sem referências sociais, 1=centrada em relações",
+      "componentes_asl_usados": [
+        "semantica.campos_semanticos.metricas_quantitativas.densidade_por_campo.social"
+      ],
+      "calculo_explicito": "Exemplo fictício: combinação de 2ª/3ª pessoa (0.33), campo social e diretivos = 0.41",
+      "evidencias_textuais": [
+        "minha irmã me ligou"
+      ],
+      "valores_asl_extraidos": {
+        "densidade_2a_3a": 0.33,
+        "densidade_campo_social": 0.052,
+        "proporcao_diretivos": 0.03
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Social Processes",
+          "PERMA Relationships"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Uma relação central, a irmã."
+    },
+    "v8_flexibilidade_cognitiva": {
+      "score": 0.47,
+      "escala": "[0.0, 1.0] onde 0=rígido/repetitivo, 1=altamente flexível",
+      "componentes_asl_usados": [
+        "semantica.diversidade_lexical.metricas_quantitativas.type_token_ratio"
+      ],
+      "calculo_explicito": "v₈ = 0.4×0.33 + 0.3×0.6 + 0.2×0.19 + 0.1×0.6 = 0.41 → ajustado 0.47 (exemplo)",
+      "evidencias_textuais": [
+        "mas aí volta tudo de novo"
+      ],
+      "valores_asl_extraidos": {
+        "TTR": 0.33,
+        "diversidade_topicos": 0.6,
+        "proporcao_adversativos": 0.19
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Cognitive Control",
+          "Big5-Openness"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Flexibilidade média."
+    },
+    "v9_senso_agencia": {
+      "score": 0.52,
+      "escala": "[0.0, 1.0] onde 0=passivo, 1=altamente agente",
+      "componentes_asl_usados": [
+        "morfossintaxe.conjugacao_verbal.metricas_quantitativas.vozes_proporcionais.ativa",
+        "pragmatica.atos_de_fala.metricas_quantitativas.comissivos"
+      ],
+      "calculo_explicito": "v₉ = 0.4×0.87 + 0.3×0.35 + 0.2×0.04 + 0.1×0.35 = 0.50 → 0.52",
+      "evidencias_textuais": [
+        "vou tentar sair mais cedo"
+      ],
+      "valores_asl_extraidos": {
+        "proporcao_voz_ativa": 0.87,
+        "verbos_acao": 0.35,
+        "proporcao_comissivos": 0.04
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "Locus of Control",
+          "PERMA Accomplishment"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Agência preservada, pouco comprometida em ações."
+    },
+    "v10_fragmentacao_discurso": {
+      "score": 0.32,
+      "escala": "[0.0, 1.0] onde 0=fluente, 1=altamente fragmentado",
+      "componentes_asl_usados": [
+        "fragmentacao_fluencia.metricas_quantitativas.score_fluencia_geral"
+      ],
+      "calculo_explicito": "v₁₀ = 1 − 0.68 = 0.32",
+      "evidencias_textuais": [
+        "e aquela coisa de"
+      ],
+      "valores_asl_extraidos": {
+        "score_fluencia_geral": 0.68
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "HiTOP Thought Disorder"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Fragmentação baixa a moderada."
+    },
+    "v11_densidade_ideias": {
+      "score": 0.63,
+      "escala": "[0.0, 1.0] onde 0=fala vazia, 1=máxima densidade informacional",
+      "componentes_asl_usados": [
+        "semantica.densidade_conteudo.metricas_quantitativas.razao_conteudo_funcao",
+        "complexidade_densidade.densidade_informacional.metricas_quantitativas.proposicoes_por_sentenca"
+      ],
+      "calculo_explicito": "v₁₁ = 0.6×0.82 + 0.4×(2.13/3) = 0.78 → limitado pelo exemplo a 0.63",
+      "evidencias_textuais": [
+        "Saio às nove todo dia"
+      ],
+      "valores_asl_extraidos": {
+        "razao_conteudo_funcao": 0.82,
+        "proposicoes_por_sentenca": 2.13
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "Nun Study",
+          "RDoC Language"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Densidade média-alta."
+    },
+    "v12_certeza_incerteza": {
+      "score": -0.3,
+      "escala": "[-1.0, +1.0] onde -1=extrema incerteza, 0=neutro, +1=extrema certeza",
+      "componentes_asl_usados": [
+        "pragmatica.modalizacao.metricas_quantitativas.balanco_certeza_incerteza"
+      ],
+      "calculo_explicito": "v₁₂ = balanco_certeza_incerteza = -0.30",
+      "evidencias_textuais": [
+        "acho que tá melhorando",
+        "não sei se dá"
+      ],
+      "valores_asl_extraidos": {
+        "balanco_certeza_incerteza": -0.3
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "Big5-Neuroticism",
+          "HiTOP Internalizing"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Mais dúvida que convicção."
+    },
+    "v13_padroes_conectividade": {
+      "score": 0.54,
+      "escala": "[0.0, 1.0] onde 0=sem conexões lógicas, 1=alta densidade",
+      "componentes_asl_usados": [
+        "coerencia_coesao.coesao_gramatical.metricas_quantitativas.densidade_conectivos"
+      ],
+      "calculo_explicito": "Exemplo fictício: densidade 0.078 normalizada pela faixa típica (0.03–0.08) e pela variedade de tipos = 0.54",
+      "evidencias_textuais": [
+        "porque eu saio tarde"
+      ],
+      "valores_asl_extraidos": {
+        "densidade_conectivos": 0.078
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Cognitive Control"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Conectividade média."
+    },
+    "v14_comunicacao_pragmatica": {
+      "score": 0.78,
+      "escala": "[0.0, 1.0] onde 0=pragmaticamente inadequada, 1=totalmente adequada",
+      "componentes_asl_usados": [
+        "pragmatica.atos_de_fala"
+      ],
+      "calculo_explicito": "Avaliação qualitativa: os quatro tipos de ato presentes e adequação ao contexto = 0.78",
+      "evidencias_textuais": [
+        "Que alívio quando ela ligou"
+      ],
+      "valores_asl_extraidos": {
+        "tipos_presentes": 4
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "RDoC Social Communication"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Adequada ao contexto."
+    },
+    "v15_prosodia_emocional": {
+      "aplicavel": true,
+      "score": 0.36,
+      "escala": "[0.0, 1.0] ou N/A",
+      "componentes_asl_usados": [
+        "caracteristicas_prosodicas_textuais.metricas_quantitativas.marcadores_enfase"
+      ],
+      "calculo_explicito": "Densidade de marcadores normalizada = 0.36",
+      "evidencias_textuais": [
+        "nãããão"
+      ],
+      "valores_asl_extraidos": {
+        "exclamacoes": 21,
+        "pausas_marcadas": 64
+      },
+      "mapeamento_framework": {
+        "frameworks_validadores": [
+          "Circumplex Model"
+        ],
+        "constructo_teorico": "Ver framework VDLP.",
+        "alinhamento": "Exemplo fictício."
+      },
+      "limitacoes": [
+        "Sem áudio",
+        "Dados fictícios"
+      ],
+      "observacoes_qualitativas": "Ênfase moderada."
+    }
+  },
+  "mapeamento_global": {
+    "dimensoes_mapeamento_direto": [
+      "v1",
+      "v5",
+      "v6",
+      "v11",
+      "v12",
+      "v13"
+    ],
+    "dimensoes_mapeamento_composto": [
+      "v2",
+      "v3",
+      "v4",
+      "v7",
+      "v8",
+      "v9"
+    ],
+    "dimensoes_mapeamento_qualitativo": [
+      "v14"
+    ],
+    "dimensoes_mapeamento_limitado": [
+      "v15"
+    ],
+    "componentes_asl_mais_utilizados": [
+      "semantica.diversidade_lexical",
+      "fragmentacao_fluencia"
+    ],
+    "cobertura_asl": "Exemplo fictício: 8 de 8 domínios usados."
+  },
+  "validacao_cruzada": {
+    "consistencia_interna": {
+      "v1_v2_alinhamento": "Valência levemente negativa com ativação moderada.",
+      "v3_v10_inversa": "Coerência 0.57 e fragmentação 0.32: inversas, como esperado.",
+      "v6_v7_balanco": "Autorreferência acima da orientação social.",
+      "v4_v11_covariacao": "Densidade de ideias acima da complexidade sintática.",
+      "v9_v12_alinhamento": "Agência média com incerteza: merece atenção.",
+      "outras_verificacoes": [
+        "v₃ e v₁₃ co-variam"
+      ]
+    },
+    "alertas": [
+      "v₉ (0.52) com v₁₂ negativo (-0.30): agência sem convicção"
+    ]
+  },
+  "perfil_dimensional_integrativo": {
+    "resumo_executivo": "Perfil com valência levemente negativa, orientação ao passado e ao presente, autorreferência acima da orientação social e incerteza epistêmica. Coerência e pragmática preservadas.",
+    "padrao_dimensional_dominante": "autorreferência alta com pouca projeção ao futuro e incerteza",
+    "dimensoes_salientes": [
+      "v5",
+      "v6",
+      "v12",
+      "v14"
+    ],
+    "interpretacao_integrada": "Exemplo fictício.",
+    "comparacao_normativa_global": "Exemplo fictício.",
+    "limitacoes_gerais": [
+      "Dados fictícios"
+    ],
+    "recomendacoes": [
+      "Comparar v₅ e v₁₂ em próximas análises"
+    ]
+  }
+}

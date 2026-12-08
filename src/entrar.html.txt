@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="dr" data-accent="ametista">
+<head>
+<title>Entrar · Semiolex</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Semiolex" />
+<meta property="og:title" content="Semiolex · Análise linguística" />
+<meta property="og:description" content="Entrar com a sua conta Cloudflare." />
+<meta property="og:url" content="https://wls.exemplo.dev/" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:image" content="https://wls.exemplo.dev/previa.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Semiolex · Análise linguística" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://wls.exemplo.dev/previa.png" />
+<link rel="icon" href="/icone.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icone-180.png" sizes="180x180" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="robots" content="noindex" />
+<meta name="color-scheme" content="light" />
+<link rel="stylesheet" href="/entrar/settlerui.css?v=00533fae" />
+<style>
+/* Fontes das páginas: gerado por script a partir do Google Fonts (latin e latin-ext). Lexend com size-adjust 78,2%
+   (altura de x da League Spartan) e Commissioner com 97,6% (altura de x da Nunito Sans).
+   A marca (nome no topo e título do cartão) usa a família "Lexend Marca", a mesma do site: arquivo variável, sem size-adjust. */
+/* Commissioner · latin-ext */
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  size-adjust: 97.6%;
+  src: url(https://fonts.gstatic.com/s/commissioner/v24/tDbw2o2WnlgI0FNDgduEk4jAhwgumbU1SVfU5BD8OuRL8OstC6KOhgvBYWSFJ-Mgdrgiju6fF8m0ZEXaaRg2_rah.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Commissioner · latin */
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  size-adjust: 97.6%;
+  src: url(https://fonts.gstatic.com/s/commissioner/v24/tDbw2o2WnlgI0FNDgduEk4jAhwgumbU1SVfU5BD8OuRL8OstC6KOhgvBYWSFJ-Mgdrgiju6fF8m0akXaaRg2_g.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Mulish · latin-ext */
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/mulish/v18/1Ptvg83HX_SGhgqk0QotYKNnBcif.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Mulish · latin */
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/mulish/v18/1Ptvg83HX_SGhgqk3wotYKNnBQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Familjen Grotesk · latin-ext */
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/familjengrotesk/v11/Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHQEj7E49PCrfQ.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Familjen Grotesk · latin */
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/familjengrotesk/v11/Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHoEj7E49PA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Lexend Marca · latin-ext: a marca do site (nome em 200, "Dr." em 150). Arquivo variável (100-900) com a métrica
+   original do Google Fonts, sem size-adjust, igual ao "Lexend Marca" do exemplo.com. */
+@font-face {
+  font-family: 'Lexend Marca';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexend/v26/wlpwgwvFAVdoq2_v9aQU82RHaBBX.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Lexend Marca · latin */
+@font-face {
+  font-family: 'Lexend Marca';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexend/v26/wlpwgwvFAVdoq2_v-6QU82RHaA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* League Spartan · latin-ext */
+@font-face {
+  font-family: 'League Spartan';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/leaguespartan/v15/kJEqBuEW6A0lliaV_m88ja5TwvZ-LZmXD4ZhoJo.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* League Spartan · latin */
+@font-face {
+  font-family: 'League Spartan';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/leaguespartan/v15/kJEqBuEW6A0lliaV_m88ja5TwvZwLZmXD4Zh.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Lexend · latin-ext */
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  size-adjust: 78.2%;
+  src: url(https://fonts.gstatic.com/s/lexend/v26/wlpwgwvFAVdoq2_v9aQU82RHaBBX.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Lexend · latin */
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  size-adjust: 78.2%;
+  src: url(https://fonts.gstatic.com/s/lexend/v26/wlpwgwvFAVdoq2_v-6QU82RHaA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Nunito Sans · latin-ext */
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/nunitosans/v19/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp7t7R-tQKr51pE8.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Nunito Sans · latin */
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/nunitosans/v19/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp7t1R-tQKr51.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Rethink Sans · latin-ext */
+@font-face {
+  font-family: 'Rethink Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rethinksans/v7/AMOWz4SDuXOMCPfdoglY9JQEWli34dpL4xSr.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Rethink Sans · latin */
+@font-face {
+  font-family: 'Rethink Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rethinksans/v7/AMOWz4SDuXOMCPfdoglY9JQEVFi34dpL4w.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Schibsted Grotesk · latin-ext */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9IayojdSFOd1I.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Schibsted Grotesk · latin */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9GayojdSFO.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Tipografia por função, escolhida pelo usuário em 19/11/2026. Vem depois do CSS do SettlerUI (:root:root vence o :root
+   do bundle; as regras de classe vêm depois das do bundle e da página).
+   Marca: Lexend (a do site), nome 200 e "Dr." 150, −0,065em · Título grande: Commissioner 300, 59 px (40 px no celular), −0,04em · Título do painel: Mulish 300,
+   18 px · Título do cartão: Mulish 500, 17 px · Subtítulo: Rethink Sans (o peso mais leve é 400), 12 px ·
+   Rótulo: Lexend 500, 11 px · Botão: Schibsted Grotesk 400, 11 px · Navegação: League Spartan 300, 13 px (ativo 500) ·
+   Texto: Nunito Sans 400, 14 px · Notas e listas: Lexend 600, 14 px · Legenda: Schibsted Grotesk 400, 11 px ·
+   Números (horários e valores): Familjen Grotesk 400, 13 px, −0,03em. */
+:root:root {
+  --font-display: "Lexend Marca", "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+  --font-emphasis: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --weight-medium: 500;
+  --weight-semibold: 500;
+}
+body { font-family: var(--font-body); font-weight: 400; }
+/* Marca */
+.quem .nome, .marca, [class*="font-[family-name:var(--font-display)]"] { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.065em; }
+.marca-dr { font-weight: 150; color: #52525b; }
+/* Título grande */
+h1, .font-display { font-family: var(--font-serif); font-weight: 300; letter-spacing: -0.04em; }
+.font-display { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 3.6875rem); line-height: 1.05; }
+/* Títulos do painel e do cartão */
+.fg-title, .painel-topo h2 { font-family: "Mulish", ui-sans-serif, system-ui, sans-serif; font-weight: 300; }
+.painel-topo h2 { font-size: 18px; }
+.cartao strong { font-family: "Mulish", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.3; }
+/* Subtítulo (mês, primeira coluna das listas) */
+.cal-topo strong, .lista .p { font-family: "Rethink Sans", ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: 12px; }
+/* Rótulo em caixa alta */
+.fg-eyebrow, .fg-field-label { font-family: "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 11px; }
+/* Botão */
+.fg-btn { font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 400; font-size: 11px; }
+/* Navegação */
+.fg-nav-item { font-family: "League Spartan", ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: 13px; }
+.fg-nav-item--active { font-weight: 500; }
+/* Texto */
+.boas-vindas .lead, .bolha { font-family: var(--font-body); font-weight: 400; font-size: 14px; }
+/* Notas e listas */
+.lista .s, .nota { font-family: "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 14px; }
+/* Legenda */
+.cartao span.s, .cal-grade .sem, .legenda, .fg-status, .fg-meta { font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 400; font-size: 11px; }
+/* Números (horários e valores) */
+.lista .t, .total strong { font-family: var(--font-mono); font-weight: 400; font-size: 13px; letter-spacing: -0.03em; }
+/* Campos com 16 px no celular para o Safari do iPhone não dar zoom */
+@media (max-width: 767px) { .fg-input, .caixa textarea, input, textarea, select { font-size: 16px; } }
+/* Sala do RealtimeKit: o UI Kit usa uma fonte só, a desta variável */
+.meeting-stage rtk-meeting { --rtk-font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; }
+
+/* Superfície das páginas (21/11/2026), por cima do SettlerUI e da tipografia: cinza zinco neutro (sem o tom azulado do
+   SettlerUI), sombra em três níveis e botões lisos.
+   Nível 0 · informação (painel que não é clicável, calendário, resumo, campo): branco, borda fina, sem sombra.
+   Nível 1 · clicável (cartão que é botão ou link): vidro branco com sombra levíssima; com o cursor sobe 3 px, borda
+   branca e sombra mais longa; no toque afunda, com sombra por dentro.
+   Nível 2 · por cima da página (painel lateral, folha, menu, janela): sombra grande.
+   Botões: principal grafite, secundário branco com borda, discreto sem fundo — sem relevo. */
+:root:root {
+  --zinco-50: #fafafa; --zinco-100: #f4f4f5; --zinco-200: #e4e4e7; --zinco-300: #d4d4d8; --zinco-400: #a1a1aa;
+  --zinco-500: #71717a; --zinco-700: #3f3f46; --zinco-800: #27272a; --zinco-900: #18181b;
+  --tint-1: var(--zinco-50); --tint-2: var(--zinco-100); --tint-3: var(--zinco-100); --tint-4: var(--zinco-200);
+  --tint-line: var(--zinco-200); --surface-line-strong: var(--zinco-300);
+  --border: var(--zinco-200); --input: var(--zinco-200); --ring: var(--zinco-400);
+  --sombra-1: 0 0 0 0.5px rgb(24 24 27 / 0.06), 0 1px 3px rgb(24 24 27 / 0.05);
+  --sombra-1-cursor: 0 0 0 0.5px rgb(24 24 27 / 0.04), 0 6px 14px rgb(24 24 27 / 0.06), 0 14px 32px rgb(24 24 27 / 0.08);
+  --sombra-2: 0 0 0 1px rgb(24 24 27 / 0.05), 0 16px 40px rgb(24 24 27 / 0.12);
+  --foco: 0 0 0 3px rgb(24 24 27 / 0.08);
+  --shadow-panel: var(--sombra-1); --shadow-panel-hover: var(--sombra-1-cursor); --shadow-panel-selected: var(--sombra-1-cursor);
+  --shadow-card: var(--sombra-1); --shadow-card-hover: var(--sombra-1-cursor);
+  --shadow-neo: var(--sombra-1); --shadow-neo-hover: var(--sombra-1-cursor); --shadow-recessed: none;
+  --shadow-overlay: var(--sombra-2); --shadow-glass: var(--sombra-2); --shadow-glass-sm: var(--sombra-2); --shadow-float: var(--sombra-2);
+  --shadow-xs: 0 1px 2px rgb(24 24 27 / 0.05); --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.05);
+  --shadow-md: var(--sombra-1); --shadow-lg: var(--sombra-2); --shadow-xl: var(--sombra-2);
+}
+
+/* Nível 0 */
+:root:root :is(div, section, article, aside, form, li).fg-panel,
+:root:root :is(div, section, article, aside, form, li).fg-panel:hover {
+  background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid var(--zinco-200); box-shadow: none; transform: none;
+}
+
+/* Nível 1 */
+:root:root :is(button, a).fg-panel {
+  background: rgb(255 255 255 / 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / 0.9); box-shadow: var(--sombra-1); color: inherit;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s, background 0.22s, border-color 0.22s;
+}
+:root:root :is(button, a).fg-panel:hover {
+  transform: translateY(-3px); border-color: #fff; background: rgb(255 255 255 / 0.9); box-shadow: var(--sombra-1-cursor);
+}
+:root:root :is(button, a).fg-panel:active {
+  transform: scale(0.99); border-color: #fff; background: #fafafa; box-shadow: none;
+}
+:root:root :is(button, a).fg-panel:focus-visible { outline: none; box-shadow: var(--sombra-1), 0 0 0 3px rgb(24 24 27 / 0.18); }
+@media (prefers-reduced-motion: reduce) {
+  :root:root :is(button, a).fg-panel, :root:root :is(button, a).fg-panel:hover, :root:root :is(button, a).fg-panel:active { transform: none; }
+}
+
+/* Nível 2 */
+:root:root :is([role="dialog"], dialog).fg-panel { background: #fff; border: 1px solid var(--zinco-200); box-shadow: var(--sombra-2); }
+
+/* Botões */
+:root:root .fg-btn.fg-btn { box-shadow: none !important; text-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite) { background: var(--zinco-800); color: var(--zinco-50); border-color: transparent; }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite) svg { color: var(--zinco-50); }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite):hover { background: var(--zinco-700); }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite):active { background: var(--zinco-900); }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite):disabled { background: var(--zinco-300); color: #fff; }
+:root:root .fg-btn.fg-btn--outline { background: #fff; border: 1px solid var(--zinco-200); color: #0a0a0a; }
+:root:root .fg-btn.fg-btn--outline:hover { background: var(--zinco-100); border-color: var(--zinco-300); }
+:root:root .fg-btn.fg-btn--outline:active { background: var(--zinco-200); }
+:root:root .fg-btn.fg-btn--ghost { background: transparent; border-color: transparent; }
+:root:root .fg-btn.fg-btn--ghost:hover { background: var(--zinco-100); }
+:root:root .fg-btn.fg-btn--ghost:active { background: var(--zinco-200); }
+:root:root .fg-btn.fg-btn:focus-visible { outline: 2px solid var(--zinco-400); outline-offset: 2px; }
+
+/* Campos e caixa de mensagem */
+:root:root .fg-input.fg-input { background: #fff; border: 1px solid var(--zinco-200); box-shadow: none; }
+:root:root .fg-input.fg-input:focus-visible, :root:root .fg-input.fg-input:focus { border-color: var(--zinco-500); box-shadow: var(--foco); outline: none; }
+:root:root .fg-composer-box.fg-composer-box { background: #fff; border: 1px solid var(--zinco-200); box-shadow: var(--sombra-1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root:root .fg-composer-box.fg-composer-box:focus-within { border-color: var(--zinco-500); box-shadow: var(--foco); }
+
+/* Navegação, chips e grupos */
+:root:root .fg-nav-item.fg-nav-item { box-shadow: none; }
+:root:root .fg-nav-item.fg-nav-item:hover { background: var(--zinco-100); }
+:root:root .fg-nav-item.fg-nav-item--active, :root:root .fg-nav-item.fg-nav-item--active:hover { background: var(--zinco-100); box-shadow: none; }
+:root:root .fg-chip.fg-chip { background: #fff; border: 1px solid var(--zinco-200); box-shadow: none; }
+:root:root .fg-toggle-group.fg-toggle-group { background: var(--zinco-100); box-shadow: none; }
+
+
+body.uae-c { display: flex; flex-direction: column; place-items: stretch; min-height: var(--altura, 100dvh); margin: 0; padding: 0; overflow-x: hidden; overflow-y: auto; color: var(--foreground); font-family: var(--font-body); font-weight: 400; font-size: 14px; -webkit-font-smoothing: antialiased; }
+.uae-c-topo { position: relative; z-index: 5; padding-top: env(safe-area-inset-top); background: rgb(255 255 255 / 0.5); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.7), 0 0.5px 0 rgb(17 17 27 / 0.10); }
+.uae-c-topo-in { max-width: 420px; margin: 0 auto; padding: 0 22px; height: 64px; display: flex; align-items: center; gap: 12px; box-sizing: border-box; }
+.uae-c-ic { flex: none; width: 36px; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: rgb(255 255 255 / 0.85); color: var(--accent); box-shadow: var(--rim), var(--rim-out), 0 1px 2px rgb(17 17 27 / 0.08); }
+.uae-c-ic svg { width: 16px; height: 16px; }
+/* Entradas do médico e do paciente (30/11/2026): o mesmo topo das páginas, no centro e maior — bastão ou pessoa sem círculo,
+   nome na marca do site (Lexend Marca: nome 200, "Dr." 150 em cinza), sem a linha de baixo. O traço fica fino no tamanho maior (cerca de 1,5 px na tela). */
+.uae-c-topo-in.uae-c-centro { justify-content: center; }
+.uae-c-ic.uae-c-ic-linha { width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; }
+.uae-c-ic.uae-c-ic-linha svg { width: 9.5px; height: 27px; stroke-width: 1.1; }
+.uae-c-ic.uae-c-ic-pessoa svg { width: 18.4px; height: 23px; stroke-width: 1.1; }
+/* Semiolex: o signo (viewBox 20,4 × 19,2) na altura da pessoa da entrada do paciente */
+.uae-c-ic.uae-c-ic-signo svg { width: 24.4px; height: 23px; stroke-width: 1.1; }
+.uae-c-marca.uae-c-nome { font-family: "Lexend Marca", "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 200; font-size: 22px; letter-spacing: -0.065em; line-height: 1; color: #0a0a0a; -webkit-font-smoothing: antialiased; }
+.uae-c-nome > span:first-child { font-weight: 150; color: #52525b; }
+@media (min-width: 768px) { .uae-c-ic.uae-c-ic-linha svg { width: 11px; height: 31.5px; stroke-width: 0.95; } .uae-c-ic.uae-c-ic-pessoa svg { width: 21.5px; height: 27px; stroke-width: 1; } .uae-c-ic.uae-c-ic-signo svg { width: 28.7px; height: 27px; stroke-width: 1; } .uae-c-marca.uae-c-nome { font-size: 26px; } }
+/* Título do cartão (Entrar, Seu código…) na mesma Lexend fina do nome no topo */
+[data-tema="dr"] .uae-c-titulo { font-family: "Lexend Marca", "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 200; font-size: 40px; letter-spacing: -0.065em; color: #0a0a0a; -webkit-font-smoothing: antialiased; }
+.uae-c-topo-txt { display: grid; gap: 6px; min-width: 0; line-height: 1; }
+.uae-c-marca { font-family: var(--font-display); font-weight: 200; font-size: clamp(15px, 4.6vw, 20px); letter-spacing: -0.065em; line-height: 1.1; white-space: nowrap; color: var(--foreground); }
+.uae-c-rot { font-family: "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+/* Cartão no centro da tela nos dois eixos: o espaço de baixo soma a altura do cabeçalho (64 px e a área segura do topo),
+   e o rodapé fica fora do fluxo. Com teclado aberto, a altura vem da parte visível da tela (--altura, script no fim). */
+.uae-c-corpo { flex: 1; display: grid; place-items: center; padding: 24px 20px calc(88px + env(safe-area-inset-top)); box-sizing: border-box; }
+.uae-c-card { width: min(380px, 100%); box-sizing: border-box; display: grid; justify-items: center; gap: 14px; padding: 34px 26px 26px; border-radius: var(--radius-3xl, 28px); text-align: center; background: rgb(255 255 255 / 0.72); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.82), inset 0 1px 0 #fff, 0 0 0 0.5px rgb(17 17 27 / 0.10), var(--shadow-overlay); animation: uae-c-entra 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.uae-c-selo { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent); font-family: "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; }
+.uae-c-titulo { margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: 40px; letter-spacing: -0.04em; line-height: 1; color: var(--foreground); }
+.uae-c-sub { max-width: 30ch; margin: -4px 0 4px; color: #71717a; font-size: 13px; font-weight: 300; line-height: 1.55; letter-spacing: 0.005em; text-wrap: balance; }
+.uae-c-form { width: 100%; display: grid; gap: 12px; margin: 4px 0 0; text-align: left; }
+.uae-c-campo { display: grid; gap: 6px; }
+.uae-c-campo label { padding-left: 4px; font-family: "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.uae-c-inp { box-sizing: border-box; width: 100%; height: 48px; border: 0; border-radius: var(--radius-md, 12px); padding: 0 14px; background: var(--notch-fill); box-shadow: var(--notch); color: var(--foreground); font-family: var(--font-body); font-size: 16px; outline: none; transition: background-color 150ms ease, box-shadow 150ms ease; }
+.uae-c-inp:hover { background: var(--notch-fill-hover); }
+.uae-c-inp:focus { background: #fff; box-shadow: var(--notch), 0 0 0 2px #fff, 0 0 0 4px var(--ring); }
+.uae-c-inp[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--destructive), var(--notch-lip); }
+.uae-c-inp[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 1.5px var(--destructive), 0 0 0 2px #fff, 0 0 0 4px color-mix(in oklab, var(--destructive) 45%, transparent); }
+.uae-c-inp.codigo { text-align: center; font-family: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 22px; letter-spacing: 0.45em; padding-left: calc(14px + 0.45em); }
+.uae-c-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius-pill); cursor: pointer; font-family: var(--font-emphasis); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; -webkit-tap-highlight-color: transparent; transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, color 150ms ease; }
+.uae-c-btn.pri { background: var(--primary); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.10), inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 0.5px rgb(0 0 0 / 0.5), 0 1px 2px rgb(17 17 27 / 0.18); }
+.uae-c-btn.pri:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.26), 0 0 0 0.5px rgb(0 0 0 / 0.5), 0 2px 4px rgb(17 17 27 / 0.16), 0 8px 18px -8px rgb(17 17 27 / 0.35); }
+.uae-c-btn.pri:active { background: var(--primary-press, color-mix(in oklab, var(--primary) 86%, black)); transform: translateY(0); box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.38), 0 0 0 0.5px rgb(0 0 0 / 0.5); }
+.uae-c-btn.sec { background: var(--notch-fill); color: var(--foreground); box-shadow: var(--notch); }
+.uae-c-btn.sec:hover { background: var(--notch-fill-hover); box-shadow: var(--notch-hover); }
+.uae-c-btn.sec:active { box-shadow: var(--notch-press); }
+.uae-c-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ring); }
+.uae-c-btn .seta { width: 16px; height: 16px; flex: none; transition: transform 180ms ease; }
+.uae-c-btn:hover .seta { transform: translateX(3px); }
+.uae-c-btn .gira { display: none; width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 999px; border: 2px solid color-mix(in oklab, currentColor 30%, transparent); border-top-color: currentColor; animation: uae-c-gira 0.7s linear infinite; }
+.uae-c-btn[aria-busy="true"] { cursor: progress; pointer-events: none; transform: none; }
+.uae-c-btn.pri[aria-busy="true"] { background: var(--primary-hover); }
+.uae-c-btn.sec[aria-busy="true"] { background: var(--notch-fill-hover); }
+.uae-c-btn[aria-busy="true"] .gira { display: inline-block; }
+.uae-c-btn[aria-busy="true"] .seta { display: none; }
+.uae-c-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; }
+.uae-c-links form { margin: 0; }
+.uae-c-link { background: none; border: 0; padding: 6px 2px; color: var(--muted-foreground); font-family: var(--font-emphasis); font-size: 12px; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-underline-offset: 3px; cursor: pointer; transition: color 150ms ease, opacity 150ms ease; }
+.uae-c-link:hover { color: var(--foreground); text-decoration-color: currentColor; }
+.uae-c-link:focus-visible { outline: none; border-radius: 6px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ring); }
+.uae-c-link[aria-busy="true"] { cursor: progress; pointer-events: none; opacity: 0.6; }
+.uae-c-escolhas { width: 100%; display: grid; gap: 10px; }
+.uae-c-escolhas form { margin: 0; }
+.uae-c-erro { width: 100%; box-sizing: border-box; margin: 0; padding: 10px 14px; border-radius: var(--radius-md, 12px); background: color-mix(in oklab, var(--destructive) 7%, white); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--destructive) 24%, transparent); color: var(--destructive); font-size: 13px; line-height: 1.45; text-align: center; animation: uae-c-aviso 260ms ease both; }
+.uae-c-quem { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; box-sizing: border-box; padding: 9px 14px; border-radius: var(--radius-pill); background: var(--notch-fill); box-shadow: var(--notch); font-size: 13px; color: var(--foreground); overflow-wrap: anywhere; }
+.uae-c-quem .ponto { flex: none; width: 8px; height: 8px; border-radius: 999px; background: var(--fg-success); box-shadow: 0 0 0 3px color-mix(in oklab, var(--fg-success) 20%, transparent); }
+.uae-c-pe { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); text-align: center; font-family: var(--font-emphasis); font-size: 12px; color: var(--muted-foreground); }
+.uae-c-pe a { color: inherit; text-underline-offset: 3px; transition: color 150ms ease; }
+.uae-c-pe a:hover { color: var(--foreground); }
+@keyframes uae-c-entra { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes uae-c-aviso { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes uae-c-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .uae-c-card, .uae-c-erro { animation: none; } .uae-c-btn, .uae-c-btn .seta { transition: none; } .uae-c-btn.pri:hover, .uae-c-btn:hover .seta { transform: none; } }
+
+/* Tema dr (paciente e médico): zinco, como superficie.css, sobre fundo branco puro (sem véu nem grão) */
+:root:root[data-tema="dr"] {
+  --primary: var(--zinco-800); --primary-hover: var(--zinco-700); --primary-press: var(--zinco-900);
+  --accent: var(--zinco-800); --accent-soft: var(--zinco-100); --ring: var(--zinco-400);
+}
+/* Paciente: o índigo da entrada do founder (data-accent="indigo") no botão, selo, ícone e foco, sobre o mesmo fundo branco */
+:root:root[data-tema="dr"][data-accent="indigo"] {
+  --accent: oklch(50% 0.17 268); --primary: var(--accent);
+  --primary-hover: color-mix(in oklab, var(--accent) 86%, black); --primary-press: color-mix(in oklab, var(--accent) 74%, black);
+  --accent-soft: color-mix(in oklab, var(--accent) 10%, white); --ring: var(--accent);
+}
+/* Semiolex: ametista (oklch 48% 0.17 300) no lugar do esmeralda da entrada do médico */
+:root:root[data-tema="dr"][data-accent="ametista"] {
+  --accent: oklch(48% 0.17 300); --primary: var(--accent);
+  --primary-hover: color-mix(in oklab, var(--accent) 86%, black); --primary-press: color-mix(in oklab, var(--accent) 74%, black);
+  --accent-soft: color-mix(in oklab, var(--accent) 10%, white); --ring: var(--accent);
+}
+[data-tema="dr"] body.uae-c { background: #fff; background-image: none; }
+[data-tema="dr"] body.uae-c::before, [data-tema="dr"] body.uae-c::after { display: none; }
+[data-tema="dr"] .uae-c-topo { background: rgb(255 255 255 / 0.85); }
+[data-tema="dr"] .uae-c-card { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Vinheta (entradas do médico e do paciente), em código: o próprio cartão sobe de baixo e pousa no centro, o botão aparece e um brilho
+   passa por ele, e o texto (e o campo, se houver) entra por último. Só enquanto <html> tem "vinheta-tocando". */
+.uae-c-corpo.vinheta .uae-c-card { animation: none; }
+.vinheta-tocando body.uae-c { overflow: hidden; }
+.vinheta-tocando .uae-c-corpo.vinheta .uae-c-card { animation: uae-v-sobe 1600ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+.vinheta-tocando .uae-c-corpo.vinheta .uae-c-card > :not(form),
+.vinheta-tocando .uae-c-corpo.vinheta .uae-c-card form > :not(.uae-c-btn) { animation: uae-v-texto 600ms ease 2300ms both; }
+.vinheta-tocando .uae-c-corpo.vinheta .uae-c-card .uae-c-btn { animation: uae-v-botao 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 1950ms both; }
+.vinheta-tocando .uae-c-corpo.vinheta .uae-c-card .uae-c-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.38) 50%, transparent 62%) no-repeat; background-size: 260% 100%; animation: uae-v-brilho 800ms ease-in-out 2500ms both; }
+@keyframes uae-v-sobe { 0% { opacity: 0; transform: translateY(min(52vh, 420px)); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes uae-v-texto { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes uae-v-botao { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes uae-v-brilho { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+/* Tema founder (exemplo.dev): paleta do SettlerUI com acento índigo (data-accent) e nome em Familjen Grotesk */
+[data-tema="founder"] .uae-c-marca { font-family: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 600; }
+
+html:not([data-icones="solar"]) .ic-so, html[data-icones="solar"] .ic-nu { display: none; }
+.bt-icones { position: fixed; z-index: 6; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: rgb(255 255 255 / 0.6); color: rgb(17 17 27 / 0.45); box-shadow: var(--rim), 0 0.5px 0 rgb(17 17 27 / 0.08); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; transition: color .15s, background .15s; }
+.bt-icones:hover { color: rgb(17 17 27 / 0.8); background: rgb(255 255 255 / 0.85); }
+.bt-icones:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bt-icones svg { width: 16px; height: 16px; }
+</style>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("vinheta-tocando")}catch(e){}</script>
+<script>try{if(/(?:^|;\s*)icones=solar(?:;|$)/.test(document.cookie))document.documentElement.setAttribute("data-icones","solar")}catch(e){}</script>
+</head>
+<body class="fg-auth-page uae-c">
+<header class="uae-c-topo"><div class="uae-c-topo-in uae-c-centro"><span class="uae-c-ic uae-c-ic-linha uae-c-ic-signo"><svg viewBox="1.8 2.4 20.4 19.2" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5.2" ry="8.6"/><path d="M6.8 12h10.4"/><path d="M4.3 15.6c-.9-2.3-.9-4.9 0-7.2"/><path d="M3.1 9.4 4.3 8.2l1.3 1"/><path d="M19.7 8.4c.9 2.3.9 4.9 0 7.2"/><path d="M20.9 14.6l-1.2 1.2-1.3-1"/></svg></span><span class="uae-c-topo-txt"><span class="uae-c-marca uae-c-nome">Semiolex</span></span></div></header>
+<main class="uae-c-corpo vinheta">
+<section class="uae-c-card" aria-labelledby="uae-c-t">
+<span class="uae-c-selo">Análise linguística</span>
+<h1 class="uae-c-titulo" id="uae-c-t">Entrar</h1>
+<p class="uae-c-sub">Com a sua conta Cloudflare.</p>
+<form class="uae-c-form" method="post" action="%%ACAO%%" data-carrega>
+  <input type="hidden" name="voltar" value="%%VOLTAR%%" />
+  
+  <button class="uae-c-btn pri" type="submit" data-carregando="Abrindo o Cloudflare…"><span class="gira" aria-hidden="true"></span><span class="txt">Entrar com Cloudflare</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+</form>
+</section>
+</main>
+
+<script>
+(() => {
+  const raiz = document.documentElement;
+  if (!raiz.classList.contains("vinheta-tocando")) return;
+  setTimeout(() => raiz.classList.remove("vinheta-tocando"), 3500);
+})();
+</script>
+<script>
+for (const f of document.querySelectorAll("form[data-carrega]")) {
+  f.addEventListener("submit", (e) => {
+    const b = e.submitter || f.querySelector("[type=submit]");
+    if (!b) return;
+    if (b.getAttribute("aria-busy") === "true") { e.preventDefault(); return; }
+    const t = b.querySelector(".txt") || b;
+    b.dataset.texto = t.textContent;
+    b.setAttribute("aria-busy", "true");
+    if (b.dataset.carregando) t.textContent = b.dataset.carregando;
+  });
+}
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  const altura = () => document.body.style.setProperty("--altura", Math.round(vv.height) + "px");
+  vv.addEventListener("resize", altura);
+  altura();
+}
+addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  for (const b of document.querySelectorAll('[aria-busy="true"]')) {
+    b.removeAttribute("aria-busy");
+    const t = b.querySelector(".txt") || b;
+    if (b.dataset.texto) t.textContent = b.dataset.texto;
+  }
+});
+</script>
+<button class="bt-icones" type="button" aria-label="Trocar os ícones (Nucleo UI ou Solar)" title="Trocar os ícones (Nucleo UI ou Solar)"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-nu" transform="scale(1.33333)"><path d="M14.5,8.25h-5.067L6.899,3.862c-.207-.359-.667-.481-1.024-.274-.359,.207-.481,.666-.274,1.024l2.534,4.388-2.534,4.389c-.207,.359-.084,.817,.274,1.024,.118,.068,.247,.101,.375,.101,.259,0,.511-.134,.65-.375l2.534-4.389h5.067c.414,0,.75-.336,.75-.75s-.336-.75-.75-.75Z" fill="currentColor"/><path d="M16.25,8.25h-1.049c-.072-.597-.225-1.169-.453-1.702l.906-.523c.359-.207,.481-.666,.274-1.024-.207-.359-.666-.481-1.024-.274l-.913,.527c-.354-.471-.773-.889-1.243-1.243l.527-.914c.207-.359,.084-.817-.274-1.024-.358-.208-.817-.085-1.024,.274l-.523,.906c-.533-.229-1.105-.381-1.702-.453V1.75c0-.414-.336-.75-.75-.75s-.75,.336-.75,.75v1.049c-.597,.072-1.169,.225-1.702,.453l-.523-.906c-.208-.359-.667-.482-1.024-.274-.359,.207-.481,.666-.274,1.024l.527,.914c-.471,.354-.889,.772-1.243,1.243l-.913-.527c-.357-.207-.817-.085-1.024,.274-.207,.359-.084,.817,.274,1.024l.906,.523c-.228,.533-.381,1.105-.453,1.702H1.75c-.414,0-.75,.336-.75,.75s.336,.75,.75,.75h1.049c.072,.597,.225,1.169,.453,1.702l-.906,.523c-.359,.207-.481,.666-.274,1.024,.139,.241,.391,.375,.65,.375,.127,0,.256-.032,.375-.101l.913-.527c.354,.471,.773,.889,1.243,1.243l-.527,.914c-.207,.359-.084,.817,.274,1.024,.118,.068,.247,.101,.375,.101,.259,0,.511-.134,.65-.375l.523-.906c.533,.229,1.105,.381,1.702,.453v1.049c0,.414,.336,.75,.75,.75s.75-.336,.75-.75v-1.049c.597-.072,1.169-.225,1.702-.453l.523,.906c.139,.241,.391,.375,.65,.375,.127,0,.256-.032,.375-.101,.359-.207,.481-.666,.274-1.024l-.527-.914c.471-.354,.889-.772,1.243-1.243l.913,.527c.118,.068,.247,.101,.375,.101,.259,0,.511-.134,.65-.375,.207-.359,.084-.817-.274-1.024l-.906-.523c.228-.533,.381-1.105,.453-1.702h1.049c.414,0,.75-.336,.75-.75s-.336-.75-.75-.75Zm-7.25,5.5c-2.619,0-4.75-2.131-4.75-4.75s2.131-4.75,4.75-4.75,4.75,2.131,4.75,4.75-2.131,4.75-4.75,4.75Z" fill="currentColor"/></g><g class="ic-so"><path fill="currentColor" fill-rule="evenodd" d="M14.2788 2.15224C13.9085 2 13.439 2 12.5 2C11.561 2 11.0915 2 10.7212 2.15224C10.2274 2.35523 9.83509 2.74458 9.63056 3.23463C9.53719 3.45834 9.50065 3.7185 9.48635 4.09799C9.46534 4.65568 9.17716 5.17189 8.69017 5.45093C8.20318 5.72996 7.60864 5.71954 7.11149 5.45876C6.77318 5.2813 6.52789 5.18262 6.28599 5.15102C5.75609 5.08178 5.22018 5.22429 4.79616 5.5472C4.47814 5.78938 4.24339 6.1929 3.7739 6.99993C3.30441 7.80697 3.06967 8.21048 3.01735 8.60491C2.94758 9.1308 3.09118 9.66266 3.41655 10.0835C3.56506 10.2756 3.77377 10.437 4.0977 10.639C4.57391 10.936 4.88032 11.4419 4.88029 12C4.88026 12.5581 4.57386 13.0639 4.0977 13.3608C3.77372 13.5629 3.56497 13.7244 3.41645 13.9165C3.09108 14.3373 2.94749 14.8691 3.01725 15.395C3.06957 15.7894 3.30432 16.193 3.7738 17C4.24329 17.807 4.47804 18.2106 4.79606 18.4527C5.22008 18.7756 5.75599 18.9181 6.28589 18.8489C6.52778 18.8173 6.77305 18.7186 7.11133 18.5412C7.60852 18.2804 8.2031 18.27 8.69012 18.549C9.17714 18.8281 9.46533 19.3443 9.48635 19.9021C9.50065 20.2815 9.53719 20.5417 9.63056 20.7654C9.83509 21.2554 10.2274 21.6448 10.7212 21.8478C11.0915 22 11.561 22 12.5 22C13.439 22 13.9085 22 14.2788 21.8478C14.7726 21.6448 15.1649 21.2554 15.3694 20.7654C15.4628 20.5417 15.4994 20.2815 15.5137 19.902C15.5347 19.3443 15.8228 18.8281 16.3098 18.549C16.7968 18.2699 17.3914 18.2804 17.8886 18.5412C18.2269 18.7186 18.4721 18.8172 18.714 18.8488C19.2439 18.9181 19.7798 18.7756 20.2038 18.4527C20.5219 18.2105 20.7566 17.807 21.2261 16.9999C21.6956 16.1929 21.9303 15.7894 21.9827 15.395C22.0524 14.8691 21.9088 14.3372 21.5835 13.9164C21.4349 13.7243 21.2262 13.5628 20.9022 13.3608C20.4261 13.0639 20.1197 12.558 20.1197 11.9999C20.1197 11.4418 20.4261 10.9361 20.9022 10.6392C21.2263 10.4371 21.435 10.2757 21.5836 10.0835C21.9089 9.66273 22.0525 9.13087 21.9828 8.60497C21.9304 8.21055 21.6957 7.80703 21.2262 7C20.7567 6.19297 20.522 5.78945 20.2039 5.54727C19.7799 5.22436 19.244 5.08185 18.7141 5.15109C18.4722 5.18269 18.2269 5.28136 17.8887 5.4588C17.3915 5.71959 16.7969 5.73002 16.3099 5.45096C15.8229 5.17191 15.5347 4.65566 15.5136 4.09794C15.4993 3.71848 15.4628 3.45833 15.3694 3.23463C15.1649 2.74458 14.7726 2.35523 14.2788 2.15224ZM12.5 15C14.1695 15 15.5228 13.6569 15.5228 12C15.5228 10.3431 14.1695 9 12.5 9C10.8305 9 9.47716 10.3431 9.47716 12C9.47716 13.6569 10.8305 15 12.5 15Z" clip-rule="evenodd"/></g></svg></button>
+<script>document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".bt-icones"):null;if(!b)return;e.preventDefault();var h=document.documentElement,s=h.getAttribute("data-icones")==="solar"?"nucleo":"solar";if(s==="solar")h.setAttribute("data-icones","solar");else h.removeAttribute("data-icones");var p=location.hostname.split("."),d=p.length>1?";domain=."+p.slice(-2).join("."):"";document.cookie="icones="+s+";path=/;max-age=31536000;samesite=lax"+d;});</script>
+</body>
+</html>

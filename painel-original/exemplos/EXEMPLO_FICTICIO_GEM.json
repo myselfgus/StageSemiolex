@@ -1,0 +1,589 @@
+{
+  "gem": {
+    "aje": [
+      {
+        "event_id": "E1_SONO_INTERROMPIDO",
+        "timestamp_audio": 120,
+        "speaker": "Falante 2",
+        "literal_text": "Dormi mal. Acordo três, quatro vezes.",
+        "semantic_summary": "Relata sono interrompido nas últimas semanas.",
+        "dimensional_properties": {
+          "emotional_intensity": 0.55,
+          "cognitive_complexity": 0.3,
+          "temporal_significance": 0.7,
+          "semantic_centrality": 0.6,
+          "relational_density": 0.35,
+          "novelty_score": 0.3,
+          "coherence": 0.7,
+          "affective_valence": -0.55,
+          "arousal_level": 0.5,
+          "certainty": 0.6,
+          "agency": 0.3,
+          "abstraction_level": 0.25
+        },
+        "paralinguistic_context": {
+          "dominant_emotion": "cansaço",
+          "emotion_distribution": {
+            "cansaço": 0.6,
+            "tristeza": 0.3,
+            "neutra": 0.1
+          }
+        },
+        "relational_vectors": [
+          {
+            "target_event_id": "E3_NAO_DESLIGA",
+            "influence_magnitude": 0.7,
+            "temporal_lag": 660,
+            "directionality": "bidirectional",
+            "causal_strength": 0.6,
+            "semantic_similarity": 0.7
+          }
+        ]
+      },
+      {
+        "event_id": "E2_MUDANCA_SETOR",
+        "timestamp_audio": 410,
+        "speaker": "Falante 2",
+        "literal_text": "Desde que me mudaram de setor eu saio às nove todo dia.",
+        "semantic_summary": "Marca a mudança de setor como início da sobrecarga.",
+        "dimensional_properties": {
+          "emotional_intensity": 0.48,
+          "cognitive_complexity": 0.45,
+          "temporal_significance": 0.85,
+          "semantic_centrality": 0.75,
+          "relational_density": 0.4,
+          "novelty_score": 0.4,
+          "coherence": 0.8,
+          "affective_valence": -0.4,
+          "arousal_level": 0.45,
+          "certainty": 0.8,
+          "agency": 0.35,
+          "abstraction_level": 0.35
+        },
+        "paralinguistic_context": {
+          "dominant_emotion": "frustração",
+          "emotion_distribution": {
+            "frustração": 0.5,
+            "cansaço": 0.3,
+            "neutra": 0.2
+          }
+        },
+        "relational_vectors": [
+          {
+            "target_event_id": "E4_SEMPRE_EU",
+            "influence_magnitude": 0.75,
+            "temporal_lag": 620,
+            "directionality": "causal",
+            "causal_strength": 0.7,
+            "semantic_similarity": 0.6
+          },
+          {
+            "target_event_id": "E3_NAO_DESLIGA",
+            "influence_magnitude": 0.6,
+            "temporal_lag": 370,
+            "directionality": "causal",
+            "causal_strength": 0.55,
+            "semantic_similarity": 0.5
+          }
+        ]
+      },
+      {
+        "event_id": "E3_NAO_DESLIGA",
+        "timestamp_audio": 780,
+        "speaker": "Falante 2",
+        "literal_text": "Quando eu chego em casa eu fico pensando no que ficou pra trás e aí não consigo desligar.",
+        "semantic_summary": "Descreve ruminação noturna ligada ao trabalho.",
+        "dimensional_properties": {
+          "emotional_intensity": 0.62,
+          "cognitive_complexity": 0.55,
+          "temporal_significance": 0.6,
+          "semantic_centrality": 0.7,
+          "relational_density": 0.3,
+          "novelty_score": 0.35,
+          "coherence": 0.65,
+          "affective_valence": -0.6,
+          "arousal_level": 0.65,
+          "certainty": 0.4,
+          "agency": 0.2,
+          "abstraction_level": 0.45
+        },
+        "paralinguistic_context": {
+          "dominant_emotion": "ansiedade",
+          "emotion_distribution": {
+            "ansiedade": 0.6,
+            "cansaço": 0.3,
+            "neutra": 0.1
+          }
+        },
+        "relational_vectors": [
+          {
+            "target_event_id": "E1_SONO_INTERROMPIDO",
+            "influence_magnitude": 0.7,
+            "temporal_lag": -660,
+            "directionality": "bidirectional",
+            "causal_strength": 0.6,
+            "semantic_similarity": 0.7
+          }
+        ]
+      },
+      {
+        "event_id": "E4_SEMPRE_EU",
+        "timestamp_audio": 1030,
+        "speaker": "Falante 2",
+        "literal_text": "Sempre sobra pra mim, nunca tem outra pessoa.",
+        "semantic_summary": "Generalização sobre a distribuição das tarefas.",
+        "dimensional_properties": {
+          "emotional_intensity": 0.66,
+          "cognitive_complexity": 0.35,
+          "temporal_significance": 0.5,
+          "semantic_centrality": 0.65,
+          "relational_density": 0.45,
+          "novelty_score": 0.25,
+          "coherence": 0.6,
+          "affective_valence": -0.65,
+          "arousal_level": 0.7,
+          "certainty": 0.85,
+          "agency": 0.25,
+          "abstraction_level": 0.3
+        },
+        "paralinguistic_context": {
+          "dominant_emotion": "raiva",
+          "emotion_distribution": {
+            "raiva": 0.5,
+            "frustração": 0.4,
+            "neutra": 0.1
+          }
+        },
+        "relational_vectors": [
+          {
+            "target_event_id": "E6_SEM_TEMPO_AMIGOS",
+            "influence_magnitude": 0.55,
+            "temporal_lag": 690,
+            "directionality": "causal",
+            "causal_strength": 0.5,
+            "semantic_similarity": 0.4
+          }
+        ]
+      },
+      {
+        "event_id": "E5_IRMA_LIGOU",
+        "timestamp_audio": 1390,
+        "speaker": "Falante 2",
+        "literal_text": "Que alívio quando ela ligou, a gente ficou uma hora conversando.",
+        "semantic_summary": "Contato com a irmã como momento de alívio.",
+        "dimensional_properties": {
+          "emotional_intensity": 0.58,
+          "cognitive_complexity": 0.4,
+          "temporal_significance": 0.55,
+          "semantic_centrality": 0.55,
+          "relational_density": 0.8,
+          "novelty_score": 0.45,
+          "coherence": 0.8,
+          "affective_valence": 0.65,
+          "arousal_level": 0.5,
+          "certainty": 0.65,
+          "agency": 0.55,
+          "abstraction_level": 0.3
+        },
+        "paralinguistic_context": {
+          "dominant_emotion": "alívio",
+          "emotion_distribution": {
+            "alívio": 0.7,
+            "alegria": 0.2,
+            "neutra": 0.1
+          }
+        },
+        "relational_vectors": [
+          {
+            "target_event_id": "E7_ELA_PERGUNTOU",
+            "influence_magnitude": 0.65,
+            "temporal_lag": 620,
+            "directionality": "correlational",
+            "causal_strength": 0.45,
+            "semantic_similarity": 0.6
+          }
+        ]
+      },
+      {
+        "event_id": "E6_SEM_TEMPO_AMIGOS",
+        "timestamp_audio": 1720,
+        "speaker": "Falante 2",
+        "literal_text": "Faz tempo que eu não vejo ninguém, não dá tempo.",
+        "semantic_summary": "Afastamento social atribuído à falta de tempo.",
+        "dimensional_properties": {
+          "emotional_intensity": 0.45,
+          "cognitive_complexity": 0.3,
+          "temporal_significance": 0.55,
+          "semantic_centrality": 0.5,
+          "relational_density": 0.6,
+          "novelty_score": 0.3,
+          "coherence": 0.7,
+          "affective_valence": -0.45,
+          "arousal_level": 0.35,
+          "certainty": 0.55,
+          "agency": 0.25,
+          "abstraction_level": 0.3
+        },
+        "paralinguistic_context": {
+          "dominant_emotion": "tristeza",
+          "emotion_distribution": {
+            "tristeza": 0.6,
+            "cansaço": 0.3,
+            "neutra": 0.1
+          }
+        },
+        "relational_vectors": [
+          {
+            "target_event_id": "E5_IRMA_LIGOU",
+            "influence_magnitude": 0.4,
+            "temporal_lag": -330,
+            "directionality": "inhibitory",
+            "causal_strength": 0.3,
+            "semantic_similarity": 0.35
+          }
+        ]
+      },
+      {
+        "event_id": "E7_ELA_PERGUNTOU",
+        "timestamp_audio": 2010,
+        "speaker": "Falante 2",
+        "literal_text": "Ela me perguntou se eu tava dormindo e eu falei a verdade pela primeira vez.",
+        "semantic_summary": "Abertura sobre o sono para a irmã.",
+        "dimensional_properties": {
+          "emotional_intensity": 0.52,
+          "cognitive_complexity": 0.5,
+          "temporal_significance": 0.6,
+          "semantic_centrality": 0.65,
+          "relational_density": 0.75,
+          "novelty_score": 0.7,
+          "coherence": 0.75,
+          "affective_valence": 0.3,
+          "arousal_level": 0.45,
+          "certainty": 0.6,
+          "agency": 0.6,
+          "abstraction_level": 0.4
+        },
+        "paralinguistic_context": {
+          "dominant_emotion": "ambivalência",
+          "emotion_distribution": {
+            "ambivalência": 0.5,
+            "alívio": 0.4,
+            "neutra": 0.1
+          }
+        },
+        "relational_vectors": [
+          {
+            "target_event_id": "E1_SONO_INTERROMPIDO",
+            "influence_magnitude": 0.5,
+            "temporal_lag": -1890,
+            "directionality": "correlational",
+            "causal_strength": 0.35,
+            "semantic_similarity": 0.55
+          }
+        ]
+      },
+      {
+        "event_id": "E8_PROJETO_ANTIGO",
+        "timestamp_audio": 2380,
+        "speaker": "Falante 2",
+        "literal_text": "Talvez eu volte a desenhar, eu gostava muito, era meu.",
+        "semantic_summary": "Retomada possível de uma atividade própria.",
+        "dimensional_properties": {
+          "emotional_intensity": 0.5,
+          "cognitive_complexity": 0.55,
+          "temporal_significance": 0.4,
+          "semantic_centrality": 0.55,
+          "relational_density": 0.3,
+          "novelty_score": 0.85,
+          "coherence": 0.7,
+          "affective_valence": 0.55,
+          "arousal_level": 0.4,
+          "certainty": 0.25,
+          "agency": 0.6,
+          "abstraction_level": 0.55
+        },
+        "paralinguistic_context": {
+          "dominant_emotion": "esperança",
+          "emotion_distribution": {
+            "esperança": 0.6,
+            "ambivalência": 0.3,
+            "neutra": 0.1
+          }
+        },
+        "relational_vectors": [
+          {
+            "target_event_id": "E2_MUDANCA_SETOR",
+            "influence_magnitude": 0.45,
+            "temporal_lag": -1970,
+            "directionality": "inhibitory",
+            "causal_strength": 0.35,
+            "semantic_similarity": 0.3
+          }
+        ]
+      }
+    ],
+    "ire": [
+      {
+        "cluster_id": "C1_SONO_FRAGMENTADO",
+        "events": [
+          "E1_SONO_INTERROMPIDO",
+          "E3_NAO_DESLIGA"
+        ],
+        "semantic_centrality": 0.72,
+        "relational_density": 0.7,
+        "novelty_score": 0.3,
+        "emergent_properties": {
+          "coherence": 0.78,
+          "hiTOP_spectrum": "Internalizing"
+        },
+        "inter_cluster_edges": [
+          {
+            "source_cluster": "C1_SONO_FRAGMENTADO",
+            "target_cluster": "C2_SOBRECARGA_TRABALHO",
+            "causal_strength": 0.55,
+            "semantic_similarity": 0.5
+          }
+        ]
+      },
+      {
+        "cluster_id": "C2_SOBRECARGA_TRABALHO",
+        "events": [
+          "E2_MUDANCA_SETOR",
+          "E4_SEMPRE_EU",
+          "E6_SEM_TEMPO_AMIGOS"
+        ],
+        "semantic_centrality": 0.8,
+        "relational_density": 0.62,
+        "novelty_score": 0.25,
+        "emergent_properties": {
+          "coherence": 0.74,
+          "hiTOP_spectrum": "Internalizing"
+        },
+        "inter_cluster_edges": [
+          {
+            "source_cluster": "C2_SOBRECARGA_TRABALHO",
+            "target_cluster": "C1_SONO_FRAGMENTADO",
+            "causal_strength": 0.7,
+            "semantic_similarity": 0.5
+          },
+          {
+            "source_cluster": "C2_SOBRECARGA_TRABALHO",
+            "target_cluster": "C3_VINCULO_IRMA",
+            "causal_strength": 0.35,
+            "semantic_similarity": 0.3
+          }
+        ]
+      },
+      {
+        "cluster_id": "C3_VINCULO_IRMA",
+        "events": [
+          "E5_IRMA_LIGOU",
+          "E7_ELA_PERGUNTOU"
+        ],
+        "semantic_centrality": 0.58,
+        "relational_density": 0.68,
+        "novelty_score": 0.55,
+        "emergent_properties": {
+          "coherence": 0.8,
+          "hiTOP_spectrum": "None/Subthreshold"
+        },
+        "inter_cluster_edges": [
+          {
+            "source_cluster": "C3_VINCULO_IRMA",
+            "target_cluster": "C1_SONO_FRAGMENTADO",
+            "causal_strength": 0.4,
+            "semantic_similarity": 0.45
+          }
+        ]
+      },
+      {
+        "cluster_id": "C4_PROJETO_PROPRIO",
+        "events": [
+          "E8_PROJETO_ANTIGO"
+        ],
+        "semantic_centrality": 0.4,
+        "relational_density": 0.3,
+        "novelty_score": 0.85,
+        "emergent_properties": {
+          "coherence": 0.7,
+          "hiTOP_spectrum": "None/Subthreshold"
+        },
+        "inter_cluster_edges": [
+          {
+            "source_cluster": "C4_PROJETO_PROPRIO",
+            "target_cluster": "C2_SOBRECARGA_TRABALHO",
+            "causal_strength": 0.3,
+            "semantic_similarity": 0.25
+          }
+        ]
+      }
+    ],
+    "e": [
+      {
+        "flow_id": "F1_SOBRECARGA_PARA_INSONIA",
+        "description": "A mudança de setor e a generalização 'sempre sobra pra mim' convergem para o sono fragmentado.",
+        "source_events": [
+          "E2_MUDANCA_SETOR",
+          "E4_SEMPRE_EU"
+        ],
+        "target_clusters": [
+          "C1_SONO_FRAGMENTADO"
+        ],
+        "causal_strength": 0.72,
+        "directionality": "convergent",
+        "emergent_properties": {
+          "trajectory_coherence": 0.78,
+          "attractor_stability": 0.7
+        },
+        "mapped_dimensions": {
+          "v1_valencia": -0.5,
+          "v5_temporal_distribution": "0.55 passado, 0.40 presente, 0.05 futuro",
+          "v9_agencia": 0.3,
+          "v7_social": 0.25,
+          "narrative": "Sobrecarga diurna que se prolonga na noite."
+        }
+      },
+      {
+        "flow_id": "F2_ISOLAMENTO_CICLICO",
+        "description": "Ruminação noturna e falta de tempo alimentam o afastamento, que reforça a sobrecarga.",
+        "source_events": [
+          "E3_NAO_DESLIGA",
+          "E6_SEM_TEMPO_AMIGOS"
+        ],
+        "target_clusters": [
+          "C2_SOBRECARGA_TRABALHO",
+          "C1_SONO_FRAGMENTADO"
+        ],
+        "causal_strength": 0.6,
+        "directionality": "cyclic",
+        "emergent_properties": {
+          "trajectory_coherence": 0.65,
+          "attractor_stability": 0.62
+        },
+        "mapped_dimensions": {
+          "v1_valencia": -0.5,
+          "v5_temporal_distribution": "0.45 passado, 0.50 presente, 0.05 futuro",
+          "v9_agencia": 0.25,
+          "v7_social": 0.3,
+          "narrative": "Ciclo de afastamento e sobrecarga."
+        }
+      },
+      {
+        "flow_id": "F3_APOIO_RELACIONAL",
+        "description": "O contato com a irmã abre espaço para falar do sono.",
+        "source_events": [
+          "E5_IRMA_LIGOU",
+          "E7_ELA_PERGUNTOU"
+        ],
+        "target_clusters": [
+          "C3_VINCULO_IRMA"
+        ],
+        "causal_strength": 0.55,
+        "directionality": "unidirectional",
+        "emergent_properties": {
+          "trajectory_coherence": 0.72,
+          "attractor_stability": 0.48
+        },
+        "mapped_dimensions": {
+          "v1_valencia": 0.45,
+          "v5_temporal_distribution": "0.40 passado, 0.50 presente, 0.10 futuro",
+          "v9_agencia": 0.55,
+          "v7_social": 0.75,
+          "narrative": "Vínculo que sustenta abertura."
+        }
+      }
+    ],
+    "epe": [
+      {
+        "pathway_id": "EPE_1_RITMO_PROPRIO",
+        "description": "A vontade de voltar a desenhar (E8) pode funcionar como contraponto ao 'sempre sobra pra mim' (E4), criando um tempo que não pertence ao trabalho.",
+        "source_friction_clusters": [
+          "C2_SOBRECARGA_TRABALHO"
+        ],
+        "leverage_clusters": [
+          "C4_PROJETO_PROPRIO"
+        ],
+        "key_leverage_events": [
+          "E8_PROJETO_ANTIGO",
+          "E4_SEMPRE_EU"
+        ],
+        "required_conditions": "Um horário fixo fora do trabalho protegido na semana.",
+        "emergenable_potential_score": 0.71
+      },
+      {
+        "pathway_id": "EPE_2_SONO_COMO_SINAL",
+        "description": "A primeira conversa franca sobre o sono com a irmã (E7) pode tornar o sono um assunto partilhado em vez de solitário.",
+        "source_friction_clusters": [
+          "C1_SONO_FRAGMENTADO"
+        ],
+        "leverage_clusters": [
+          "C3_VINCULO_IRMA"
+        ],
+        "key_leverage_events": [
+          "E7_ELA_PERGUNTOU"
+        ],
+        "required_conditions": "Continuidade dos contatos com a irmã.",
+        "emergenable_potential_score": 0.58
+      },
+      {
+        "pathway_id": "EPE_3_DIVIDIR_TAREFAS",
+        "description": "A experiência de alívio ao dividir com a irmã (E5) pode servir de referência para dividir tarefas no setor.",
+        "source_friction_clusters": [
+          "C2_SOBRECARGA_TRABALHO"
+        ],
+        "leverage_clusters": [
+          "C3_VINCULO_IRMA"
+        ],
+        "key_leverage_events": [
+          "E5_IRMA_LIGOU"
+        ],
+        "required_conditions": "Nomear concretamente uma tarefa a delegar.",
+        "emergenable_potential_score": 0.46
+      }
+    ]
+  },
+  "statistics": {
+    "total_distinct_events": 8,
+    "event_categories": {
+      "revelação": 2,
+      "escalação": 2,
+      "insight": 1,
+      "reconexão": 2,
+      "decisão": 1
+    },
+    "semantic_clusters": 4,
+    "key_articulation_points": 2
+  },
+  "cross_references": {
+    "aje_to_ire_mappings": {
+      "E1_SONO_INTERROMPIDO": "C1_SONO_FRAGMENTADO",
+      "E3_NAO_DESLIGA": "C1_SONO_FRAGMENTADO",
+      "E2_MUDANCA_SETOR": "C2_SOBRECARGA_TRABALHO",
+      "E4_SEMPRE_EU": "C2_SOBRECARGA_TRABALHO",
+      "E6_SEM_TEMPO_AMIGOS": "C2_SOBRECARGA_TRABALHO",
+      "E5_IRMA_LIGOU": "C3_VINCULO_IRMA",
+      "E7_ELA_PERGUNTOU": "C3_VINCULO_IRMA",
+      "E8_PROJETO_ANTIGO": "C4_PROJETO_PROPRIO"
+    },
+    "cluster_flow_relationships": {
+      "C1_SONO_FRAGMENTADO": [
+        "F1_SOBRECARGA_PARA_INSONIA",
+        "F2_ISOLAMENTO_CICLICO"
+      ],
+      "C2_SOBRECARGA_TRABALHO": [
+        "F2_ISOLAMENTO_CICLICO"
+      ],
+      "C3_VINCULO_IRMA": [
+        "F3_APOIO_RELACIONAL"
+      ],
+      "C4_PROJETO_PROPRIO": []
+    }
+  },
+  "key_insights": [
+    "Exemplo fictício: o sono é o atrator para onde convergem os fluxos de sobrecarga.",
+    "Exemplo fictício: a irmã é o único vínculo ativo e o ponto de maior abertura.",
+    "Exemplo fictício: o futuro só aparece no projeto próprio (E8).",
+    "Exemplo fictício: certezas absolutas aparecem só no tema trabalho (E4).",
+    "Exemplo fictício: EPE_1 tem o maior potencial e depende de um horário protegido."
+  ]
+}

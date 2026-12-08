@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASL · Semiolex</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.8 2.4 20.4 19.2' fill='none' stroke='%236e3ead' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='12' rx='5.2' ry='8.6'/%3E%3Cpath d='M6.8 12h10.4'/%3E%3Cpath d='M4.3 15.6c-.9-2.3-.9-4.9 0-7.2'/%3E%3Cpath d='M3.1 9.4 4.3 8.2l1.3 1'/%3E%3Cpath d='M19.7 8.4c.9 2.3.9 4.9 0 7.2'/%3E%3Cpath d='M20.9 14.6l-1.2 1.2-1.3-1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/settler-extra.css?v=00533fae">
+<script src="/settler-wls.js?v=925079e7" defer></script>
+<style>
+/* VOICE trabalho do médico, calmo e denso: reler uma consulta pela linguagem do paciente e entender por quê
+   IDEA a consulta como partitura e como mapa: um percurso no tempo, oito domínios que se cruzam, referenciais explicados
+   PICTURE em cada vista um desenho próprio: percurso tocável, plano do afeto com o caminho, anel dos domínios, dois tempos da história, rede
+   COLOUR Filete: branco e zinco, ametista só para o que está escolhido; valência terracota ↔ azul com cinza no meio (validada para daltonismo)
+   TYPE as fontes do Semiolex (Commissioner nos títulos, Nunito Sans no texto, Lexend nos rótulos, Familjen Grotesk nos números)
+   LAYOUT trilho de vistas à esquerda no computador e barra embaixo no celular; uma vista por tela, nada corrido */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121214);--sup:light-dark(#fafafa,#1a1a1d);--sup2:light-dark(#f4f4f5,#232327);
+--ink:light-dark(#18181b,#f4f4f5);--ink2:light-dark(#52525b,#a1a1aa);--ink3:light-dark(#71717a,#8b8b94);
+--line:light-dark(#e4e4e7,#2b2b30);--line2:light-dark(#d4d4d8,#3f3f46);
+--ac:light-dark(#6e3ead,#a98be0);--ac2:light-dark(#f2eef9,#2a2236);--ac3:light-dark(#c7b8e5,#56437a);
+--neg:light-dark(#b24f37,#e0775e);--pos:light-dark(#2f6fd6,#5b93ee);--mid:light-dark(#d4d4d8,#52525b);
+--f-tit:var(--font-serif,"Commissioner"),ui-sans-serif,system-ui,sans-serif;--f-txt:var(--font-body,"Nunito Sans"),ui-sans-serif,system-ui,sans-serif;
+--f-rot:"Lexend",ui-sans-serif,system-ui,sans-serif;--f-num:var(--font-mono,"Familjen Grotesk"),ui-sans-serif,system-ui,sans-serif;
+--trilho:212px;--barra:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--f-txt);overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:300 clamp(30px,3.6vw,44px)/1.06 var(--f-tit);letter-spacing:-.04em}
+h2{font:300 clamp(24px,2.6vw,32px)/1.1 var(--f-tit);letter-spacing:-.035em}
+h3{font:500 17px/1.3 Mulish,var(--f-txt)}
+p{margin:0 0 10px;max-width:72ch}
+.rot{font:500 13px/1.3 var(--f-rot);color:var(--ink2)}
+.obs{font-size:14px;color:var(--ink2)}
+.num{font-family:var(--f-num);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fio{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;background:linear-gradient(90deg,transparent,var(--ac),var(--ac),transparent)}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));min-height:58px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:200 20px/1 var(--font-display,"Lexend"),sans-serif;letter-spacing:-.065em}
+.marca svg{width:22px;height:22px;color:var(--ac)}
+.pagina{font:500 13px var(--f-rot);color:var(--ac);background:var(--ac2);border-radius:6px;padding:4px 8px}
+.inicio{font:500 13px var(--f-rot);color:var(--ink2);text-decoration:none;padding:4px 2px;border-bottom:1px solid transparent}.inicio:hover{color:var(--ink);border-bottom-color:var(--line2)}.inicio:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sel{font:500 14px var(--f-rot);color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:0 30px 0 12px;height:40px;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat;max-width:220px}
+.consultas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 300px;padding:2px}
+.consultas::-webkit-scrollbar{display:none}
+.cons{flex:none;display:flex;align-items:baseline;gap:6px;border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:0 14px;height:40px;cursor:pointer;font:500 13px var(--f-rot);color:var(--ink2)}
+.cons b{font:500 13px var(--f-num);color:var(--ink)}
+.cons[aria-current=true]{border-color:var(--ac);background:var(--ac2);color:var(--ac)}
+.cons[aria-current=true] b{color:var(--ac)}
+/* corpo */
+.app{display:grid;grid-template-columns:var(--trilho) minmax(0,1fr);min-height:calc(100vh - 58px)}
+.trilho{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.vb{display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:0 12px;height:44px;cursor:pointer;color:var(--ink2);font:300 15px "League Spartan",var(--f-rot);text-align:left}
+.vb .ic{width:18px;height:18px;flex:none;display:grid;place-items:center}
+.vb .ic svg{width:18px;height:18px}
+.vb:hover{background:var(--sup2);color:var(--ink)}
+.vb[aria-current=true]{background:var(--ac2);color:var(--ac);font-weight:500}
+.vb:focus-visible,.cons:focus-visible,.bt:focus-visible,.chip:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.trilho .rodape{margin-top:auto;padding:8px 12px}
+.trilho .rodape a{color:var(--ink2);font:500 13px var(--f-rot);text-decoration:none;display:block;padding:6px 0}
+main{padding:clamp(20px,3vw,40px) clamp(16px,3.4vw,48px) 64px;max-width:1240px;width:100%;outline:none}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.cab .rot{margin-bottom:6px}
+.sub{color:var(--ink2);max-width:68ch;margin-top:8px}
+.bloco{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:clamp(16px,2.2vw,26px);margin-bottom:16px}
+.bloco.sup{background:var(--sup)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g12{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.tit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.bt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--bg);border-radius:10px;padding:0 12px;min-height:36px;cursor:pointer;font:400 13px "Schibsted Grotesk",var(--f-rot);color:var(--ink)}
+.bt:hover{background:var(--sup2)}
+.bt.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bt.q{border-radius:999px;min-height:30px;padding:0 10px;color:var(--ink2)}
+.bt.q::before{content:"?";font:600 12px var(--f-rot);width:16px;height:16px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
+.leitura{font-size:18px;line-height:1.6;max-width:68ch}
+.perfil{font:300 clamp(20px,2vw,24px)/1.45 var(--f-tit);letter-spacing:-.02em;max-width:60ch;margin:0}
+.quotes{display:flex;flex-wrap:wrap;gap:6px}
+q.t{font-size:14px;background:var(--sup);border:1px solid var(--line);border-radius:8px;padding:4px 10px;quotes:"“" "”"}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--f-rot);border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
+.tag{display:inline-block;font:500 12.5px/1 var(--f-rot);border:1px solid var(--line2);border-radius:6px;padding:4px 6px;color:var(--ink2);white-space:nowrap}
+.camadas{display:grid;gap:14px}
+.camada h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.camada h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--ac)}
+/* estatísticas */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--bg);padding:14px 16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;border:0;text-align:left}
+.stat:hover{background:var(--sup)}
+.stat b{font:400 30px/1 var(--f-num);letter-spacing:-.04em}
+.stat b small{font-size:15px;color:var(--ink2);margin-left:2px}
+.stat .rot{color:var(--ink2)}
+.stat .sig{font-size:14px;color:var(--ink)}
+.achados{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.achado{border-top:2px solid var(--ink);padding-top:10px;font-size:15px}
+/* escalas */
+.trk{position:relative;height:26px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:var(--line2);border-radius:2px}
+.trk i{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bg)}
+.trk i.o{background:var(--bg);border:2px solid var(--ink)}
+.trk u{position:absolute;top:8px;height:10px;border-radius:5px;background:color-mix(in oklab,var(--ac) 26%,transparent)}
+.ancoras{display:grid;font:400 12.5px/1.25 var(--f-num);color:var(--ink3);margin-top:2px}
+.ancoras span{text-align:center}.ancoras span:first-child{text-align:left}.ancoras span:last-child{text-align:right}
+.medida{display:grid;gap:4px}
+.medida .val{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.medida .val b{font:400 28px/1 var(--f-num);letter-spacing:-.04em}
+/* linhas */
+.lin{display:grid;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lin:first-child{border-top:0}
+.barra{height:10px;border-radius:0 5px 5px 0;background:var(--ink)}
+.pips{display:inline-flex;gap:4px}.pips i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink2)}.pips i.on{background:var(--ink);border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.seg i{height:12px;border-radius:3px;background:var(--sup2)}.seg i.on{background:var(--ink)}
+/* figura */
+.fig{position:relative;width:100%}
+.fig>svg{display:block;width:100%;height:100%;overflow:visible}
+svg text{font:500 13px var(--f-rot);fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text.t{fill:var(--ink)}svg text.n{font-family:var(--f-num)}
+.lado{position:absolute;font:500 13px/1.2 var(--f-rot);color:var(--ink);text-align:center;padding:0 2px;pointer-events:none}
+/* agora (percurso) */
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+input[type=range]{flex:1 1 220px;accent-color:var(--ac);height:36px}
+.agora-lugar{position:sticky;top:66px;z-index:3;margin-bottom:12px}
+.perc{display:flex;flex-direction:column}
+@media (max-width:639px){.perc .agora-lugar{top:auto;bottom:calc(var(--barra) + 8px);order:3;margin:12px 0 0}.perc .fig{order:2}.perc .agora{max-height:30vh;overflow:auto;padding:10px 12px;font-size:14px}.perc .agora h3{font-size:15px}.perc .legd{order:4}.perc details{order:5}.agora{min-height:0}}
+.agora{min-height:96px;box-shadow:0 6px 20px rgb(0 0 0/.06);border:1px solid var(--ac3);background:var(--ac2);border-radius:14px;padding:14px 16px}
+.agora .q{margin-top:6px}
+.agora h3 .num{color:var(--ac)}
+/* domínios */
+.doms{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.domb{flex:none;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:150px}
+.domb b{display:block;font:500 15px Mulish,var(--f-txt)}
+.domb span{font-size:13px;color:var(--ink2)}
+.domb[aria-current=true]{border-color:var(--ac);background:var(--ac2)}
+.domb[aria-current=true] b{color:var(--ac)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ladder>div{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:96px;background:var(--sup)}
+.ladder>div>b{display:block;font:500 13px var(--f-rot);color:var(--ink2);margin-bottom:8px}
+.ladder .ato{font:500 15px Mulish,var(--f-txt);padding:2px 0;cursor:help}
+.ponte{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ponte:first-child{border-top:0}
+.ponte .o,.ponte .d{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;text-align:center;font:500 14px var(--f-rot)}
+.ponte .d{border-color:var(--ac3);background:var(--ac2);color:var(--ac)}
+.ponte .s{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+.dic dt{font:500 17px Mulish,var(--f-txt)}.dic dd{margin:2px 0 12px;color:var(--ink2)}
+.colunas3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.colunas3>div{border-top:2px solid var(--ink);padding-top:8px}
+.colunas3 ul{margin:6px 0 0;padding-left:18px}
+.potencia{display:flex;align-items:center;gap:12px}
+.potencia .seta{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--sup2);font:400 28px var(--f-num)}
+.navdom{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+/* referenciais */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.refc{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px}
+.refc:hover{border-color:var(--line2);background:var(--sup)}
+.refc h3{font-size:19px}
+.item{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item .cabi{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.item .cabi b{font:500 17px Mulish,var(--f-txt)}
+.item .k{font:500 12.5px var(--f-rot);color:var(--ac);margin-right:6px}
+.vazio{color:var(--ink3);font-style:italic}
+/* folha de explicação e dica */
+.veu{position:fixed;inset:0;background:rgb(0 0 0/.28);z-index:40}
+.folha{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);border-left:1px solid var(--line2);box-shadow:0 16px 48px rgb(0 0 0/.18);padding:24px;overflow:auto}
+.folha h2{margin:8px 0 12px}
+.folha .anc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:15px}
+.folha .anc b{font-family:var(--f-num);font-weight:500}
+.folha .fonte{font-size:14px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.tip{position:fixed;z-index:50;pointer-events:none;max-width:320px;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:0 10px 30px rgb(0 0 0/.14)}
+.tip b{display:block;font:500 13px var(--f-rot);color:var(--ink2);margin-bottom:4px}
+.aviso{border:1px dashed var(--line2);border-radius:12px;padding:12px 14px;color:var(--ink2);font-size:14px;margin-bottom:16px}
+.matriz{display:grid;gap:4px}
+.matriz .c{border-radius:6px;min-height:36px;display:flex;align-items:center;padding:0 8px;font:500 13px var(--f-num)}
+.legd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink2);margin-top:8px}
+.legd i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.cont{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto minmax(0,1.1fr)}
+.ret{grid-template-columns:minmax(0,1fr) auto minmax(0,2fr)}
+.mults{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mult{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.mult .fig{height:120px}
+@media (max-width:1100px){.g12{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  :root{--trilho:0px}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .trilho{position:fixed;top:auto;bottom:0;left:0;right:0;height:calc(var(--barra) + env(safe-area-inset-bottom));z-index:25;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);
+    background:color-mix(in oklab,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:4px 4px env(safe-area-inset-bottom)}
+  .trilho .rodape{display:none}
+  .vb{flex-direction:column;gap:2px;height:auto;padding:6px 4px;font-size:12px;flex:1;justify-content:center}
+  .vb .ic svg{width:20px;height:20px}
+  main{padding-bottom:calc(var(--barra) + 40px)}
+  .g2,.g3,.colunas3{grid-template-columns:minmax(0,1fr)}
+  .topo{gap:8px}.consultas{flex-basis:100%;order:3}
+}
+@media (max-width:600px){.ret{grid-template-columns:minmax(0,1fr) auto}.ret .oqm{grid-column:1/-1;margin-top:-6px}.cont{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.cont .onde{grid-column:1/-1;margin-top:-6px}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.leitura{font-size:17px}.sel{max-width:150px}.marca span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="fio" aria-hidden="true"></div>
+<header class="topo">
+  <a class="marca" href="/" title="Painel"><svg viewBox="1.8 2.4 20.4 19.2" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5.2" ry="8.6"/><path d="M6.8 12h10.4"/><path d="M4.3 15.6c-.9-2.3-.9-4.9 0-7.2"/><path d="M3.1 9.4 4.3 8.2l1.3 1"/><path d="M19.7 8.4c.9 2.3.9 4.9 0 7.2"/><path d="M20.9 14.6l-1.2 1.2-1.3-1"/></svg><span>Semiolex</span></a>
+  <span class="pagina">ASL</span>
+  <a class="inicio" id="ir-inicio" href="/wls" title="Início do paciente: leitura do caso, consultas e páginas">Início</a>
+  <select class="sel" id="paciente" aria-label="Paciente"></select>
+  <div class="consultas" id="consultas" role="group" aria-label="Consulta"></div>
+  <button class="bt-icones" type="button" data-icone="config" aria-label="Trocar os ícones (Nucleo UI ou Solar)" title="Trocar os ícones (Nucleo UI ou Solar)"></button>
+</header>
+<div class="app">
+  <nav class="trilho" id="trilho" aria-label="Vistas">
+    <button class="vb" data-v="visao"><span class="ic" data-icone="visao"></span>Visão</button>
+    <button class="vb" data-v="percurso"><span class="ic" data-icone="caminhos"></span>Percurso</button>
+    <button class="vb" data-v="afeto"><span class="ic" data-icone="oscila"></span>Afeto</button>
+    <button class="vb" data-v="dominio"><span class="ic" data-icone="leitura_linguagem"></span>Domínios</button>
+    <button class="vb" data-v="referenciais"><span class="ic" data-icone="frameworks"></span>Referenciais</button>
+    <button class="vb" data-v="ao-longo"><span class="ic" data-icone="evolucao"></span>Ao longo</button>
+    <div class="rodape"><a href="/edlp" id="ir-edlp">EDLP desta consulta</a><a href="/">Painel ASL · VDLP · GEM</a><a href="/grafo">Grafo em movimento</a></div>
+  </nav>
+  <main id="vista" tabindex="-1"><p class="nota">Carregando…</p></main>
+</div>
+<div class="tip" id="tip" hidden></div>
+<div id="camada-folha" hidden><div class="veu" id="veu"></div><aside class="folha" role="dialog" aria-modal="true" aria-labelledby="folha-t" id="folha"></aside></div>
+<script>
+{
+/* ======================= utilidades ======================= */
+const _rc = Element.prototype.replaceChildren; Element.prototype.replaceChildren = function (...k) { return _rc.apply(this, k.flat().filter((x) => x != null && x !== false && x !== '')); };
+const $ = (id) => document.getElementById(id);
+const atribui = (n, at) => { for (const [k, v] of Object.entries(at)) { if (v == null || v === false) continue; if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v); } };
+const ehAttr = (f) => f && typeof f === 'object' && !(f instanceof Node) && !Array.isArray(f);
+const h = (tag, at, ...filhos) => {
+  const n = document.createElement(tag);
+  if (typeof at === 'string') n.className = at; else if (ehAttr(at)) atribui(n, at); else if (at != null) filhos.unshift(at);
+  for (const f of filhos.flat()) { if (f == null || f === false || f === '') continue; if (ehAttr(f)) atribui(n, f); else n.append(f instanceof Node ? f : document.createTextNode(String(f))); }
+  return n;
+};
+const NS = 'http://www.w3.org/2000/svg';
+const s = (tag, at, txt) => { const n = document.createElementNS(NS, tag); for (const k in at || {}) if (at[k] != null) n.setAttribute(k, at[k]); if (txt != null) n.textContent = txt; return n; };
+const L = (v) => (Array.isArray(v) ? v.filter((x) => x != null && x !== '') : []);
+const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+const fmt = (v, d = 0) => (v == null ? '—' : new Intl.NumberFormat('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v));
+const dataCurta = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? m[3] + '/' + m[2] : (d || '—'); };
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const q = (t) => h('q', 't', t);
+const quotes = (ts) => { const v = L(ts); return v.length ? h('div', 'quotes', v.map(q)) : null; };
+const vcor = (v) => { const t = (v - 5) / 4, p = Math.round(Math.min(1, Math.abs(t)) * 100); return 'color-mix(in oklab,var(' + (t < 0 ? '--neg' : '--pos') + ') ' + p + '%,var(--mid))'; };
+
+/* dica: passar o mouse ou tocar */
+const tip = $('tip');
+function dica(node, titulo, linhas) {
+  const mostra = (e) => { tip.replaceChildren(h('b', null, titulo), ...L([].concat(linhas)).map((l) => h('div', null, l))); tip.hidden = false;
+    const w = tip.offsetWidth, hh = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 16; if (x + w > innerWidth - 8) x = Math.max(8, e.clientX - w - 14); if (y + hh > innerHeight - 8) y = Math.max(8, e.clientY - hh - 16); tip.style.left = x + 'px'; tip.style.top = y + 'px'; };
+  node.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mostra(e); });
+  node.addEventListener('pointerleave', () => { tip.hidden = true; });
+  node.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { mostra(e); clearTimeout(dica.t); dica.t = setTimeout(() => { tip.hidden = true; }, 3200); } });
+  return node;
+}
+
+/* ======================= o que cada medida é (texto fixo, não vem do modelo) ======================= */
+const EXPLICA = {
+  vad: { t: 'Valência, ativação e dominância', o: 'São as três dimensões básicas do afeto. Valência é quanto o que se sente é agradável ou desagradável; ativação é quanta energia ou agitação há; dominância é quanto a pessoa se sente no controle ou à mercê da situação. Aqui não são respondidas pela pessoa: são lidas na fala de cada tema.', a: [['1–2', 'muito baixa'], ['3–4', 'baixa'], ['5', 'neutra ou média'], ['6–7', 'alta'], ['8–9', 'muito alta']], f: 'Bradley e Lang (1994), Self-Assessment Manikin, escala de 1 a 9; Russell (1980), modelo circumplexo do afeto.' },
+  cave: { t: 'Estilo explicativo', o: 'É como a pessoa explica por que as coisas acontecem. Cada explicação recebe três notas: se a causa está nela ou fora (interna), se vai durar ou é passageira (estável) e se vale para tudo ou só para aquilo (global). Explicar o que dá errado como interno, estável e global é um padrão ligado à desesperança e à depressão; o estilo só é calculado com quatro ou mais acontecimentos explicados.', a: [['1', 'externa, passageira, só aquilo'], ['4', 'no meio'], ['7', 'dela, duradoura, vale para tudo']], f: 'Peterson, Luborsky e Seligman (1983), CAVE, análise de conteúdo de explicações verbatim; Peterson e Seligman (1984).' },
+  fr: { t: 'Função reflexiva', o: 'É a capacidade de pensar o próprio comportamento e o dos outros em termos de estados mentais: o que se sente, deseja, teme ou pensa, e como isso explica o que se faz. A nota típica é a que mais aparece; a máxima é o ponto mais alto que a fala alcança na consulta.', a: [['−1', 'rejeita ou ataca a ideia de pensar estados mentais'], ['1', 'ausente: fala só de fatos e comportamentos'], ['3', 'questionável ou baixa: menções genéricas, clichês'], ['5', 'comum: liga estado mental e comportamento de forma simples'], ['7', 'marcada: reconhece complexidade e mudança dos estados mentais'], ['9', 'excepcional: reflexão rica, original e integrada']], f: 'Fonagy, Target, Steele e Steele (1998), Reflective Functioning Scale.' },
+  ic: { t: 'Complexidade integrativa', o: 'Mede se a pessoa vê uma coisa por mais de um ângulo (diferenciação) e se consegue juntar os ângulos num entendimento maior (integração). Sob estresse ela costuma cair; a faixa mostra de onde a onde a fala vai na consulta.', a: [['1', 'uma perspectiva só'], ['3', 'reconhece outra perspectiva'], ['5', 'relaciona as perspectivas entre si'], ['7', 'integra tudo num quadro mais amplo']], f: 'Suedfeld e Tetlock (1977); Baker-Brown et al. (1992), manual de codificação.' },
+  ra: { t: 'Atividade referencial', o: 'Mede quanto a fala traz uma experiência de forma viva: concreta, específica, clara e com imagem. É alta quando a pessoa conta uma cena e o ouvinte quase a vê; baixa quando fala em termos gerais. Em temas de dor, RA alta com pouca reflexão em volta costuma indicar experiência viva ainda não elaborada.', a: [['0–3', 'geral, abstrata, distante'], ['4–6', 'intermediária'], ['7–10', 'viva, específica, com imagem']], f: 'Bucci (1997), teoria do código múltiplo; escalas de Atividade Referencial (concretude, especificidade, clareza, imagem), 0 a 10.' },
+  tlc: { t: 'Pensamento, linguagem e comunicação (TLC)', o: 'Escala de 18 fenômenos de desorganização da fala (como tangencialidade, descarrilamento, perda de meta, pobreza de discurso). Cada fenômeno tem gravidade de 0 até o máximo do item. Notas 1 aparecem também na fala comum sob cansaço ou emoção.', a: [['0', 'ausente'], ['1', 'leve'], ['2', 'moderada'], ['3', 'grave'], ['4', 'extrema']], f: 'Andreasen (1979; 1986), Scale for the Assessment of Thought, Language and Communication.' },
+  atos: { t: 'Atos de fala', o: 'Falar é também fazer algo com o outro. Assertivos afirmam como as coisas são; diretivos pedem; comissivos comprometem quem fala com algo no futuro; expressivos mostram o que se sente; declarativos mudam a realidade ao serem ditos. Aqui a frequência é lida, não contada.', a: [['predominante', 'é o modo principal da fala'], ['frequente', 'aparece muitas vezes'], ['ocasional', 'aparece algumas vezes'], ['raro', 'quase não aparece']], f: 'Austin (1962); Searle (1976).' },
+  fluencia: { t: 'Fluência', o: 'Disfluências comuns (hesitações, repetições de frase, revisões) fazem parte de toda fala e aumentam com carga emocional ou de planejamento. Disfluências gagas (repetição de sílaba, prolongamento, bloqueio) são outra coisa. O que importa na consulta é onde elas se concentram.', a: [['rara', 'menos do que o esperado'], ['ocasional', 'perto do esperado'], ['frequente', 'acima do esperado']], f: 'Andrade (2004); Castro et al. (2014): em adultos falantes do português brasileiro, cerca de 12 disfluências comuns e 2 gagas a cada 200 sílabas.' },
+  consistencia: { t: 'Os dois tempos da história', o: 'Em cima, os fatos na ordem em que aconteceram; embaixo, o momento da consulta em que cada um foi contado. Linhas que se cruzam mostram a história indo e voltando no tempo. Uma história contada em ordem tem linhas paralelas.', a: [], f: 'Reichenbach (1947); Labov e Waletzky (1967), estrutura da narrativa.' },
+  spinoza: { t: 'Afetos (Spinoza)', o: 'Para Spinoza há três afetos primários: alegria (passagem a uma potência maior), tristeza (passagem a uma potência menor) e desejo. Os outros se compõem deles com a ideia de uma causa, com a dúvida e com o tempo: esperança e medo são alegria e tristeza com dúvida sobre algo futuro; desespero é tristeza sem dúvida; humildade é tristeza ao olhar a própria impotência. Cada afeto aumenta ou diminui a potência de agir.', a: [], f: 'Spinoza, Ética, parte III (1677).' },
+  rdoc: { t: 'RDoC', o: 'Research Domain Criteria, do NIMH. Em vez de diagnósticos, descreve sistemas de funcionamento que vão do normal ao alterado: valência negativa (ameaça, perda), valência positiva (busca e prazer), sistemas cognitivos, processos sociais, alerta e regulação, e sensório-motores. Aqui mostra quais sistemas a fala toca e com que intensidade.', a: [['1', 'leve: aparece na fala'], ['2', 'moderada: organiza parte da fala'], ['3', 'marcada: organiza a consulta']], f: 'Insel et al. (2010); NIMH, RDoC Matrix. A intensidade de 1 a 3 não é instrumento: gradua quanto a fala mostra.' },
+  hitop: { t: 'HiTOP', o: 'Hierarchical Taxonomy of Psychopathology. Organiza o sofrimento em espectros contínuos, do leve ao grave, em vez de categorias: internalizante (o sofrimento vai para dentro: tristeza, medo, culpa), transtorno do pensamento, desapego, externalizante desinibido, externalizante antagonista e somatoforme, mais o espectro do neurodesenvolvimento.', a: [['1', 'leve'], ['2', 'moderada'], ['3', 'marcada']], f: 'Kotov et al. (2017); Michelini et al. (2024), espectro do neurodesenvolvimento. A intensidade de 1 a 3 gradua quanto a fala mostra.' },
+  big_five: { t: 'Big Five', o: 'Os cinco grandes traços de personalidade: neuroticismo (tendência a sentir emoções negativas com força), extroversão, abertura à experiência, amabilidade e conscienciosidade (organização e cumprimento). Traço é jeito estável; uma consulta é amostra pequena, então a direção vale como hipótese.', a: [['baixa', 'abaixo do comum'], ['média', 'no comum'], ['alta', 'acima do comum']], f: 'McCrae e Costa (1987); Yarkoni (2010), marcadores na linguagem.' },
+  perma: { t: 'PERMA', o: 'Modelo de bem-estar com cinco pilares: emoção positiva, engajamento (estar absorvido no que faz), relações, sentido (pertencer e servir a algo maior) e realização. A nota é a que a pessoa daria a si mesma no PERMA-Profiler pelo que contou. Não mede doença: mede o que sustenta a vida.', a: [['0', 'nunca ou nada'], ['5', 'metade do tempo'], ['10', 'sempre ou completamente']], f: 'Seligman (2011); Butler e Kern (2016), PERMA-Profiler, 0 a 10; em adultos as médias costumam ficar perto de 7.' },
+  whodas: { t: 'WHODAS 2.0', o: 'Instrumento da OMS que mede o quanto a vida está difícil nos últimos 30 dias, em seis áreas: cognição, mobilidade, autocuidado, relações com as pessoas, atividades de vida (casa, trabalho, estudo) e participação na sociedade. Mede funcionamento, não sintoma.', a: [['1', 'nenhuma dificuldade'], ['2', 'leve'], ['3', 'moderada'], ['4', 'grave'], ['5', 'extrema ou não consegue']], f: 'Üstün et al. (2010), OMS, WHODAS 2.0.' },
+  rede: { t: 'Teoria de redes', o: 'Na teoria de redes, sintomas e situações não são efeito de uma causa escondida: eles se sustentam uns aos outros. O sono ruim aumenta a autocrítica, que piora o sono. Aqui os pontos são o que a fala mostrou e as setas dizem o que agrava, sustenta ou alivia o quê. Seta cheia: a pessoa disse essa ligação; tracejada: a ligação foi lida na fala.', a: [], f: 'Borsboom (2017); Borsboom e Cramer (2013).' },
+  cruzamentos: { t: 'Onde o mesmo ponto aparece', o: 'Os oito domínios olham a mesma fala por ângulos diferentes. Quando um tema aparece marcado em vários deles ao mesmo tempo (o afeto sobe, a fala tropeça, o assunto muda sem aviso), esse ponto pesa mais do que qualquer achado isolado.', a: [], f: 'Leitura integrada da ASL.' },
+  percurso: { t: 'O percurso da consulta', o: 'Cada linha é um tema; as barras são as vezes de fala do paciente nesse tema, na ordem da consulta, com a cor da valência. Os arcos ligam a saída de um tema à volta para ele. As marcas embaixo são o que a ASL apontou no momento em que aconteceu: troca de tema sem aviso, negação que ninguém pediu, frase abandonada, troca de palavra corrigida, metáfora, sonho, contradição e fenômeno da TLC.', a: [], f: 'As vezes de fala vêm da transcrição numerada; o desenho usa o campo percurso da ASL.' },
+};
+const ANC = {
+  vad: (v) => (v <= 2 ? 'muito baixa' : v <= 4 ? 'baixa' : v === 5 ? 'média' : v <= 7 ? 'alta' : 'muito alta'),
+  val: (v) => (v <= 2 ? 'muito desagradável' : v <= 4 ? 'desagradável' : v === 5 ? 'neutra' : v <= 7 ? 'agradável' : 'muito agradável'),
+  atv: (v) => (v <= 2 ? 'muito calma' : v <= 4 ? 'calma' : v === 5 ? 'moderada' : v <= 7 ? 'ativada' : 'muito ativada'),
+  dom: (v) => (v <= 3 ? 'pouco controle' : v <= 6 ? 'controle parcial' : 'muito controle'),
+  fr: (v) => (v < 0 ? 'negativa' : v <= 1 ? 'ausente' : v <= 3 ? 'questionável ou baixa' : v <= 5 ? 'comum' : v <= 7 ? 'marcada' : 'excepcional'),
+  ic: (v) => (v <= 1 ? 'uma perspectiva só' : v <= 3 ? 'reconhece outra perspectiva' : v <= 5 ? 'relaciona perspectivas' : 'integra num quadro amplo'),
+  ra: (v) => (v < 4 ? 'geral e distante' : v < 7 ? 'intermediária' : 'viva e específica'),
+  int: (v) => ['', 'leve', 'moderada', 'marcada'][v] || '—',
+  wh: (v) => ['', 'nenhuma dificuldade', 'leve', 'moderada', 'grave', 'extrema'][v] || '—',
+  perma: (v) => (v <= 3 ? 'baixo' : v <= 6 ? 'médio' : 'alto'),
+};
+function folha(chave) {
+  const e = EXPLICA[chave]; if (!e) return;
+  const f = $('folha');
+  f.replaceChildren(
+    h('div', { class: 'tit' }, h('span', 'rot', 'Como ler'), h('button', { class: 'bt', type: 'button', onclick: fechaFolha }, 'Fechar')),
+    h('h2', { id: 'folha-t' }, e.t), h('p', null, e.o),
+    e.a.length ? h('div', 'anc', e.a.flatMap(([a, b]) => [h('b', null, a), h('span', null, b)])) : null,
+    h('p', 'fonte', e.f));
+  $('camada-folha').hidden = false; f.querySelector('button').focus();
+}
+function fechaFolha() { $('camada-folha').hidden = true; }
+$('veu').onclick = fechaFolha;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') fechaFolha(); });
+const comoLer = (chave) => h('button', { class: 'bt q', type: 'button', onclick: () => folha(chave), 'aria-label': 'Como ler: ' + (EXPLICA[chave] || {}).t }, 'Como ler');
+
+/* ======================= estado e dados ======================= */
+const E = { slug: null, dados: null, i: 0, vista: 'visao', dom: 'semantica', ref: null, vez: null, erro: null };
+const A = () => (E.dados && E.dados.consultas[E.i] ? E.dados.consultas[E.i].asl : null);
+const params = () => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(); } };
+function guardaUrl() { try { const u = new URL(location.href); u.searchParams.set('p', E.slug); if (E.dados) u.searchParams.set('c', E.dados.consultas[E.i].consulta); history.replaceState(null, '', u); const ini = document.getElementById('ir-inicio'); if (ini) ini.href = E.slug && E.slug !== 'exemplo' ? '/wls?p=' + encodeURIComponent(E.slug) + (u.searchParams.get('c') ? '&c=' + encodeURIComponent(u.searchParams.get('c')) : '') : '/wls'; const d = document.getElementById('ir-edlp'); if (d) d.href = '/edlp' + u.search; } catch (e) { /* sem url */ } }
+async function carregar(slug) {
+  E.slug = slug; E.dados = null; E.erro = null; render();
+  try {
+    let j;
+    if (slug === 'exemplo') j = window.ASL_EXEMPLO || await (await fetch('/asl-exemplo.json')).json();
+    else { const r = await fetch('/api/asl?p=' + encodeURIComponent(slug), { headers: { accept: 'application/json' } }); j = await r.json(); if (!r.ok) throw new Error(j.error || ('erro ' + r.status)); }
+    j.consultas = L(j.consultas).sort((a, b) => String(a.consulta).localeCompare(String(b.consulta)));
+    E.dados = j;
+    const c = params().get('c'); const k = j.consultas.findIndex((x) => x.consulta === c);
+    const validas = j.consultas.map((x, i) => (x.asl ? i : -1)).filter((i) => i >= 0);
+    E.i = k >= 0 ? k : (validas.length ? validas[validas.length - 1] : 0);
+  } catch (e) { E.erro = e.message || String(e); }
+  E.vez = null; guardaUrl(); render();
+}
+async function pacientes() {
+  const sel = $('paciente'); sel.replaceChildren(h('option', { value: 'exemplo' }, 'Exemplo (fictício)'));
+  try { const r = await fetch('/api/pacientes'); if (r.ok) (await r.json()).forEach((p) => sel.append(h('option', { value: p.slug }, p.slug))); } catch (e) { /* só o exemplo */ }
+  const p = params().get('p'); sel.value = [...sel.options].some((o) => o.value === p) ? p : 'exemplo';
+  sel.onchange = () => carregar(sel.value);
+  carregar(sel.value);
+}
+
+/* ======================= derivados da ASL ======================= */
+const NOMES = { morfossintaxe: 'Morfossintaxe', semantica: 'Semântica', pragmatica: 'Pragmática', coerencia_coesao: 'Coerência e coesão', complexidade: 'Complexidade', fluencia: 'Fluência', consistencia: 'Consistência', predicao: 'Predição' };
+const OLHA = { morfossintaxe: 'a forma do pensamento', semantica: 'o mundo representado e o afeto', pragmatica: 'o que a fala faz com o outro', coerencia_coesao: 'o fio do pensamento', complexidade: 'a riqueza do conteúdo', fluencia: 'o planejamento da fala', consistencia: 'a história do começo ao fim', predicao: 'para onde a mente se move' };
+const DOMS = Object.keys(NOMES);
+const MARCAS = [['quebra', 'Troca de tema sem aviso'], ['negacao', 'Negação não pedida'], ['abandono', 'Frase abandonada'], ['troca', 'Troca corrigida'], ['metafora', 'Metáfora'], ['sonho', 'Sonho'], ['contradicao', 'Contradição'], ['tlc', 'Fenômeno da TLC']];
+const GLIFO = { quebra: '▲', negacao: '◆', abandono: '○', troca: '✕', metafora: '●', sonho: '■', contradicao: '▮', tlc: '◇' };
+function derivados(a) {
+  const temas = L(a.consulta && a.consulta.temas);
+  const per = L(a.percurso).filter((p) => num(p.de) && num(p.ate));
+  const T = num(a.consulta && a.consulta.vezes_de_fala) || Math.max(1, ...per.map((p) => p.ate));
+  const vad = Object.fromEntries(L(a.semantica && a.semantica.afeto_dimensional && a.semantica.afeto_dimensional.por_tema).map((t) => [t.tema, t]));
+  temas.forEach((t) => { if (!vad[t]) vad[t] = { tema: t, valencia: 5, ativacao: 5, dominancia: 5, base: 'sem nota para este tema' }; });
+  const marcas = [];
+  const add = (tipo, lista, f) => L(lista).forEach((x) => { const r = f(x); if (r && num(r.vez)) marcas.push(Object.assign({ tipo }, r)); });
+  add('quebra', a.coerencia_coesao && a.coerencia_coesao.quebras_sem_marca, (x) => ({ vez: x.vez, trecho: x.trecho, d: x.coincide_com }));
+  add('negacao', a.pragmatica && a.pragmatica.negacoes_nao_solicitadas, (x) => ({ vez: x.vez, trecho: x.trecho, d: x.contexto }));
+  add('abandono', a.fluencia && a.fluencia.abandonos_sem_reparo, (x) => ({ vez: x.vez, trecho: x.trecho, d: x.tema ? 'em ' + x.tema : '' }));
+  add('troca', a.fluencia && a.fluencia.trocas_autocorrigidas, (x) => (typeof x === 'string' ? null : { vez: x.vez, trecho: x.trecho, d: '' }));
+  add('metafora', a.semantica && a.semantica.metaforas, (x) => ({ vez: x.vez, trecho: x.trecho, d: x.origem + ' → ' + x.destino + (x.recorrente ? ' · volta na consulta' : '') }));
+  add('sonho', a.consistencia && a.consistencia.sonhos, (x) => (typeof x === 'string' ? null : { vez: x.vez, trecho: x.trecho, d: '' }));
+  L(a.consistencia && a.consistencia.contradicoes).forEach((c) => { if (num(c.vez_1)) marcas.push({ tipo: 'contradicao', vez: c.vez_1, trecho: c.afirmacao_1, d: c.referente + ' (1ª afirmação)' }); if (num(c.vez_2)) marcas.push({ tipo: 'contradicao', vez: c.vez_2, trecho: c.afirmacao_2, d: c.referente + ' (2ª afirmação)' }); });
+  add('tlc', a.coerencia_coesao && a.coerencia_coesao.tlc, (x) => ({ vez: x.vez, trecho: x.trecho, d: x.fenomeno + ', gravidade ' + x.gravidade }));
+  const temaDa = (v) => (per.find((p) => v >= p.de && v <= p.ate) || {}).tema || null;
+  marcas.forEach((m) => { m.tema = temaDa(m.vez); });
+  return { temas, per, T, vad, marcas, temaDa };
+}
+const raMedia = (a) => { const e = L(a.complexidade && a.complexidade.atividade_referencial && a.complexidade.atividade_referencial.episodios).filter((x) => num(x.ra) != null); return e.length ? e.reduce((s, x) => s + x.ra, 0) / e.length : null; };
+const caveRuins = (a) => { const r = L(a.semantica && a.semantica.estilo_explicativo && a.semantica.estilo_explicativo.explicacoes).filter((e) => e.tipo === 'ruim'); if (r.length < 4) return null; const m = (k) => r.reduce((s, e) => s + (e[k] || 0), 0) / r.length; return { n: r.length, i: m('internalidade'), e: m('estabilidade'), g: m('globalidade') }; };
+
+/* ======================= peças de desenho ======================= */
+const observados = new Set();
+const ro = new ResizeObserver((es) => es.forEach((e) => { const f = e.target.__desenho; const w = Math.round(e.contentRect.width); if (f && e.target.__w !== w) { e.target.__w = w; f(); } }));
+function figura(altura, desenho, rotulo) {
+  const svg = s('svg', { role: 'img', 'aria-label': rotulo || '' });
+  const fig = h('div', 'fig'); if (altura) fig.style.height = altura + 'px'; fig.append(svg);
+  fig.__desenho = () => desenho(svg, fig); ro.observe(fig); observados.add(fig);
+  return fig;
+}
+function escala(v, min, max, opts = {}) {
+  const t = h('div', 'trk'); const pc = (x) => ((x - min) / (max - min) * 100) + '%';
+  if (opts.faixa) { const u = h('u'); u.style.left = pc(opts.faixa[0]); u.style.width = ((opts.faixa[1] - opts.faixa[0]) / (max - min) * 100) + '%'; t.append(u); }
+  if (num(opts.max) != null) { const o = h('i', 'o'); o.style.left = pc(opts.max); t.append(o); }
+  if (num(v) != null) { const i = h('i'); i.style.left = pc(v); t.append(i); }
+  const anc = h('div', 'ancoras'); const marcas = opts.ancoras || [min, max]; anc.style.gridTemplateColumns = 'repeat(' + marcas.length + ',1fr)'; marcas.forEach((m) => anc.append(h('span', null, String(m).replace('-', '−'))));
+  return h('div', null, t, anc);
+}
+function medida(titulo, chave, valor, sig, esc, base, trechos) {
+  return h('div', 'medida', h('div', 'tit', h('h3', null, titulo), chave ? comoLer(chave) : null),
+    h('div', 'val', h('b', 'num', valor), h('span', null, sig)), esc, base ? h('p', 'obs', base) : null, quotes(trechos));
+}
+function contagens(lista) {
+  const v = L(lista).filter((c) => num(c.n) != null); if (!v.length) return null;
+  const mx = Math.max(...v.map((c) => c.n)) || 1;
+  return h('div', null, v.map((c) => { const b = h('div', 'barra'); b.style.width = Math.max(2, c.n / mx * 100) + '%';
+    return h('div', 'lin cont', h('span', null, c.o_que), h('div', null, b), h('b', 'num', String(c.n)), h('span', 'obs onde', c.onde || '')); }));
+}
+function camadas(d, extra) {
+  return h('div', 'camadas',
+    d.leitura ? h('div', 'camada', h('h3', null, 'O que a fala mostra'), h('p', 'leitura', d.leitura)) : null,
+    extra,
+    L(d.evidencias).length ? h('div', 'camada', h('h3', null, 'Por quê: o que ela disse'), quotes(d.evidencias)) : null,
+    d.referencia ? h('div', 'camada', h('h3', null, 'Comparado ao esperado'), h('p', 'obs', d.referencia)) : null);
+}
+const bloco = (cls, ...f) => h('section', 'bloco' + (cls ? ' ' + cls : ''), ...f);
+const cabeca = (rot, titulo, sub, ...dir) => h('div', 'cab', h('div', null, rot ? h('p', 'rot', rot) : null, h('h1', null, titulo), sub ? h('p', 'sub', sub) : null), dir.length ? h('div', null, ...dir) : null);
+const tituloBloco = (t, chave, ...mais) => h('div', 'tit', h('h2', null, t), h('div', { style: 'display:flex;gap:8px;align-items:center' }, ...mais, chave ? comoLer(chave) : null));
+
+/* ======================= percurso (horizontal no computador, vertical no celular) ======================= */
+function forma(tipo, x, y, r = 5) {
+  if (tipo === 'quebra') return s('path', { d: `M${x},${y - r}L${x + r},${y + r}L${x - r},${y + r}Z` });
+  if (tipo === 'negacao' || tipo === 'tlc') { const p = s('path', { d: `M${x},${y - r - 1}L${x + r + 1},${y}L${x},${y + r + 1}L${x - r - 1},${y}Z` }); if (tipo === 'tlc') p.setAttribute('fill', 'none'); return p; }
+  if (tipo === 'abandono') return s('circle', { cx: x, cy: y, r, fill: 'none', 'stroke-width': 2 });
+  if (tipo === 'troca') return s('path', { d: `M${x - r},${y - r}L${x + r},${y + r}M${x + r},${y - r}L${x - r},${y + r}`, 'stroke-width': 2, fill: 'none' });
+  if (tipo === 'sonho') return s('rect', { x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: 2 });
+  if (tipo === 'contradicao') return s('rect', { x: x - 2, y: y - r - 1, width: 4, height: 2 * r + 2 });
+  return s('circle', { cx: x, cy: y, r });
+}
+function pinta(n, cor) { n.setAttribute('stroke', cor); if (n.getAttribute('fill') !== 'none') n.setAttribute('fill', cor); return n; }
+function percurso(a, opts = {}) {
+  const D = derivados(a), RET = Object.fromEntries(L(a.coerencia_coesao && a.coerencia_coesao.retornos_de_tema).map((r) => [r.tema, r]));
+  const tiposPresentes = MARCAS.filter(([t]) => D.marcas.some((m) => m.tipo === t));
+  const estado = { vez: opts.vez || D.T, onVez: opts.onVez || null };
+  let fig;
+  const desenho = (svg, f) => {
+    const W = f.clientWidth, vert = !opts.mini && innerWidth < 640;
+    const nT = D.temas.length || 1, nM = opts.mini ? 0 : tiposPresentes.length;
+    let H, P, along, laneO, laneW, A0, A1;
+    if (!vert) {
+      const laneH = opts.mini ? 26 : 50, Lw = opts.mini ? Math.min(150, W * .32) : Math.min(200, W * .24), top = opts.mini ? 4 : 10;
+      H = top + nT * laneH + (nM ? 14 + nM * 17 : 0) + 30;
+      A0 = Lw; A1 = W - 8; laneW = laneH;
+      laneO = (i) => top + i * laneH;
+      P = (al, o) => [al, o];
+      f.style.height = H + 'px';
+      along = (v) => A0 + (v - 1) / D.T * (A1 - A0);
+    } else {
+      const gut = nM * 13 + 10, top = 64; laneW = (W - gut) / nT;
+      const passoV = Math.max(9, Math.min(14, 640 / D.T)); A0 = top; A1 = top + D.T * passoV; H = A1 + 30;
+      laneO = (i) => gut + i * laneW; P = (al, o) => [o, al];
+      f.style.height = H + 'px';
+      along = (v) => A0 + (v - 1) / D.T * (A1 - A0);
+    }
+    const passo = (A1 - A0) / D.T;
+    svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    f.querySelectorAll('.lado').forEach((n) => n.remove());
+    const gBar = s('g'), gArc = s('g'), gMar = s('g'), gTop = s('g');
+    D.temas.forEach((t, i) => {
+      const o0 = laneO(i), v = D.vad[t] || {};
+      const barO = vert ? o0 + 6 : o0 + laneW - 22, barW = vert ? Math.min(18, laneW - 26) : 14;
+      if (!vert) {
+        gTop.append(s('text', { x: A0 - 10, y: o0 + laneW - 11, 'text-anchor': 'end', class: 't' }, opts.mini && t.length > 18 ? t.slice(0, 17) + '…' : t));
+        gBar.append(s('line', { x1: A0, x2: A1, y1: o0 + laneW - 7.5, y2: o0 + laneW - 7.5, stroke: 'var(--line)' }));
+      } else {
+        const lbl = h('div', 'lado', t.replace(/^(o|a|os|as) /, '')); lbl.style.left = o0 + 'px'; lbl.style.width = laneW + 'px'; lbl.style.top = '4px'; f.append(lbl);
+        gBar.append(s('line', { x1: o0 + 6 + barW / 2, x2: o0 + 6 + barW / 2, y1: A0, y2: A1, stroke: 'var(--line)' }));
+      }
+      const segs = D.per.filter((p) => p.tema === t);
+      segs.forEach((p, k) => {
+        const a0 = along(p.de), a1 = along(p.ate + 1);
+        const [x, y] = P(a0 + 1, barO), [x2, y2] = P(a1 - 1, barO + barW);
+        const r = s('rect', { x: Math.min(x, x2), y: Math.min(y, y2), width: Math.max(2, Math.abs(x2 - x)), height: Math.max(2, Math.abs(y2 - y)), rx: 4, 'data-de': p.de });
+        r.style.fill = vcor(v.valencia || 5); r.style.transition = 'opacity .25s'; gBar.append(r);
+        if (!opts.mini) dica(r, t, ['vezes ' + p.de + ' a ' + p.ate, 'valência ' + v.valencia + ' (' + ANC.val(v.valencia) + ') · ativação ' + v.ativacao + ' · dominância ' + v.dominancia, v.base]);
+        const prox = segs[k + 1];
+        if (prox) {
+          const b1 = along(p.ate + 1) - 2, b2 = along(prox.de) + 2;
+          const base = vert ? barO + barW : barO, pico = vert ? Math.min(o0 + laneW - 4, barO + barW + 18 + Math.min(22, (b2 - b1) / 8)) : o0 + 2;
+          const pts = [P(b1, base), P(b1, pico), P(b2, pico), P(b2, base)];
+          const d = `M${pts[0]}C${pts[1]} ${pts[2]} ${pts[3]}`;
+          const arco = s('path', { d, fill: 'none', stroke: 'var(--ink2)', 'stroke-width': 1.5, 'data-de': prox.de }); arco.style.transition = 'opacity .25s'; gArc.append(arco);
+          if (!opts.mini) { const alvo = s('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 14 }); gArc.append(alvo); dica(alvo, 'Volta para ' + t, ['da vez ' + p.ate + ' à vez ' + prox.de, RET[t] ? RET[t].o_que_muda : '']); }
+        }
+      });
+    });
+    // marcas
+    tiposPresentes.forEach(([tipo, nome], j) => {
+      const o = vert ? 6 + j * 13 : laneO(nT) + 14 + j * 17;
+      if (!vert) { const ic = pinta(forma(tipo, A0 - 12, o + 8), 'var(--ink2)'); gTop.append(ic); if (W >= 640) gTop.append(s('text', { x: A0 - 24, y: o + 12.5, 'text-anchor': 'end' }, nome)); }
+      else { const [cx, cy] = P(A0 - 14, o); gTop.append(pinta(forma(tipo, cx + 0, cy, 4), 'var(--ink2)')); }
+      D.marcas.filter((m) => m.tipo === tipo).forEach((m) => {
+        const al = along(m.vez) + passo / 2, oo = vert ? o : o + 8;
+        const [x, y] = P(al, oo);
+        const fim = vert ? laneO(nT) : laneO(0);
+        const [lx1, ly1] = P(al, vert ? o + 6 : o + 1), [lx2, ly2] = P(al, vert ? fim : laneO(0));
+        const st = s('line', { x1: lx1, y1: ly1, x2: lx2, y2: ly2, stroke: 'var(--ink2)', 'stroke-dasharray': '2 3', opacity: .35, 'data-de': m.vez }); gMar.append(st);
+        const mk = pinta(forma(tipo, x, y, vert ? 4 : 5), 'var(--ink)'); mk.setAttribute('data-de', m.vez); mk.style.transition = 'opacity .25s'; gMar.append(mk);
+        const alvo = s('rect', { x: x - 10, y: y - 10, width: 20, height: 20, fill: 'transparent' }); gMar.append(alvo);
+        dica(alvo, nome + ' · vez ' + m.vez, ['“' + m.trecho + '”', m.d]);
+        alvo.addEventListener('click', () => mover(m.vez));
+      });
+    });
+    // eixo
+    if (!opts.mini) {
+      const marcasEixo = [1, Math.round(D.T / 4), Math.round(D.T / 2), Math.round(3 * D.T / 4), D.T];
+      marcasEixo.forEach((n, i) => { const [x, y] = P(along(n) + passo / 2, vert ? 0 : H - 10); const t = s('text', vert ? { x: 2, y: y + 4, class: 'n' } : { x, y, 'text-anchor': i === 0 ? 'start' : i === 4 ? 'end' : 'middle', class: 'n' }, String(n)); gTop.append(t); });
+    }
+    svg.append(gBar, gArc, gMar, gTop);
+    // cursor
+    if (!opts.mini) {
+      const cur = s('line', { stroke: 'var(--ac)', 'stroke-width': 2 }); svg.append(cur);
+      const ext = vert ? [laneO(0) - (nM * 13 + 6), W] : [laneO(0), laneO(nT) + nM * 17 + 14];
+      fig.__cursor = (v) => {
+        const al = along(v) + passo / 2; const [x1, y1] = P(al, ext[0]), [x2, y2] = P(al, ext[1]);
+        cur.setAttribute('x1', x1); cur.setAttribute('y1', y1); cur.setAttribute('x2', x2); cur.setAttribute('y2', y2);
+        svg.querySelectorAll('[data-de]').forEach((n) => { n.style.opacity = Number(n.getAttribute('data-de')) <= v ? '1' : '.22'; });
+      };
+      fig.__cursor(estado.vez);
+      const pega = (e) => { const r = svg.getBoundingClientRect(); const al = vert ? e.clientY - r.top : e.clientX - r.left; const v = Math.max(1, Math.min(D.T, Math.floor((al - A0) / passo) + 1)); mover(v); };
+      svg.onpointerdown = (e) => { if (e.target.tagName === 'rect' && e.target.getAttribute('fill') === 'transparent') return; svg.setPointerCapture(e.pointerId); pega(e); svg.onpointermove = pega; };
+      svg.onpointerup = () => { svg.onpointermove = null; };
+      svg.style.touchAction = vert ? 'pan-x' : 'pan-y';
+    }
+  };
+  function mover(v) { estado.vez = v; if (fig.__cursor) fig.__cursor(v); if (estado.onVez) estado.onVez(v); }
+  fig = figura(0, desenho, 'Percurso da consulta');
+  fig.mover = mover; fig.D = D;
+  return fig;
+}
+
+/* ======================= vistas ======================= */
+function vVisao(a) {
+  const S = a.sintese || {}, sem = a.semantica || {}, pr = a.pragmatica || {}, cx = a.complexidade || {};
+  const cons = (sem.afeto_dimensional || {}).consulta || {};
+  const fr = pr.funcao_reflexiva || {}, ic = cx.complexidade_integrativa || {}, ra = raMedia(a);
+  const pot = (a.predicao || {}).potencia_de_agir;
+  const stats = h('div', 'stats',
+    stat(fmt(num(cons.valencia)), '/9', 'valência', ANC.val(cons.valencia), 'vad', () => irPara('afeto')),
+    stat(fmt(num(cons.ativacao)), '/9', 'ativação', ANC.atv(cons.ativacao), 'vad', () => irPara('afeto')),
+    stat(fmt(num(fr.nota_tipica)), num(fr.nota_maxima) != null ? ' máx. ' + fr.nota_maxima : '', 'função reflexiva', ANC.fr(fr.nota_tipica), 'fr', () => irPara('dominio', 'pragmatica')),
+    stat(fmt(num(ic.nota_tipica)), '/7', 'complexidade integrativa', ANC.ic(ic.nota_tipica), 'ic', () => irPara('dominio', 'complexidade')),
+    stat(fmt(ra, 1), '/10', 'atividade referencial média', ra == null ? '' : ANC.ra(ra), 'ra', () => irPara('dominio', 'complexidade')),
+    stat(pot === 'aumenta' ? '↑' : pot === 'diminui' ? '↓' : '→', '', 'potência de agir', pot || '—', 'spinoza', () => irPara('dominio', 'predicao')));
+  const perc = percurso(a, { mini: true });
+  return h('div', null,
+    cabeca('Consulta ' + (E.i + 1) + ' de ' + E.dados.consultas.length + ' · ' + dataCurta(a.consulta && a.consulta.data), 'Visão da consulta', a.consulta && a.consulta.contexto),
+    bloco('sup', h('p', 'perfil', S.perfil || '—')),
+    stats,
+    bloco('', h('h2', null, 'O que mais chama atenção'), h('div', 'achados', L(S.achados).map((x) => h('div', 'achado', x)))),
+    anelCruzamentos(a),
+    bloco('', tituloBloco('O percurso, de relance', 'percurso', h('button', { class: 'bt', type: 'button', onclick: () => irPara('percurso') }, 'Abrir o percurso')), perc));
+}
+function stat(v, suf, rot, sig, chave, ir) {
+  const b = h('button', { class: 'stat', type: 'button', onclick: ir }, h('span', 'rot', rot), h('b', null, v, suf ? h('small', null, suf) : null), h('span', 'sig', sig));
+  return b;
+}
+function anelCruzamentos(a) {
+  const S = a.sintese || {}, cz = L(S.cruzamentos).filter((c) => L(c.dominios).length);
+  if (!cz.length) return S.relacoes_entre_dominios ? bloco('', h('h2', null, 'Como os domínios se ligam'), h('p', 'leitura', S.relacoes_entre_dominios)) : null;
+  let sel = 0, ant = null;
+  const texto = h('div');
+  const botoes = h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px' });
+  const fig = figura(360, (svg, f) => desenha(svg, f, false), 'Domínios em que cada ponto aparece');
+  function pontos(W, H, lista) { const cx = W / 2, cy = H / 2, R = Math.min(W / 2 - 92, H / 2 - 40); return lista.map((d) => { const k = DOMS.indexOf(d), ang = -Math.PI / 2 + k / DOMS.length * 2 * Math.PI; return [cx + R * Math.cos(ang), cy + R * Math.sin(ang)]; }); }
+  function desenha(svg, f, anima) {
+    const W = f.clientWidth, H = f.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+    const todos = pontos(W, H, DOMS), cx = W / 2, cy = H / 2;
+    const c = cz[sel], ativos = L(c.dominios).filter((d) => DOMS.includes(d)).sort((x, y) => DOMS.indexOf(x) - DOMS.indexOf(y));
+    const alvo = pontos(W, H, ativos);
+    todos.forEach(([x, y]) => svg.append(s('line', { x1: cx, y1: cy, x2: x, y2: y, stroke: 'var(--line)' })));
+    const poli = s('path', { fill: 'color-mix(in oklab,var(--ac) 16%,transparent)', stroke: 'var(--ac)', 'stroke-width': 2, 'stroke-linejoin': 'round' }); svg.append(poli);
+    const caminho = (pts) => 'M' + pts.map((p) => p.join(',')).join('L') + 'Z';
+    if (anima && ant && ant.length === alvo.length && !reduzido) {
+      const de = ant, t0 = performance.now();
+      const passo = (t) => { const k = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - k, 3); poli.setAttribute('d', caminho(alvo.map((p, i) => [de[i][0] + (p[0] - de[i][0]) * e, de[i][1] + (p[1] - de[i][1]) * e]))); if (k < 1) requestAnimationFrame(passo); };
+      requestAnimationFrame(passo);
+    } else poli.setAttribute('d', alvo.length > 1 ? caminho(alvo) : '');
+    ant = alvo;
+    DOMS.forEach((d, k) => {
+      const [x, y] = todos[k], on = ativos.includes(d);
+      const g = s('g', { style: 'cursor:pointer' });
+      g.append(s('circle', { cx: x, cy: y, r: on ? 9 : 6, fill: on ? 'var(--ac)' : 'var(--bg)', stroke: on ? 'var(--ac)' : 'var(--line2)', 'stroke-width': 2 }));
+      const dx = x - cx, dy = y - cy, anc = Math.abs(dx) < 8 ? 'middle' : dx > 0 ? 'start' : 'end';
+      g.append(s('text', { x: x + (anc === 'middle' ? 0 : dx > 0 ? 14 : -14), y: y + (anc === 'middle' ? (dy < 0 ? -16 : 24) : 5), 'text-anchor': anc, class: on ? 't' : '' }, NOMES[d]));
+      g.addEventListener('click', () => irPara('dominio', d)); svg.append(g);
+    });
+  }
+  function escolhe(i) {
+    sel = i; [...botoes.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    const c = cz[i]; texto.replaceChildren(h('h3', null, c.o_que), h('p', 'obs', L(c.dominios).map((d) => NOMES[d] || d).join(' · ')), h('p', 'leitura', c.leitura || ''));
+    if (fig.isConnected) desenha(fig.querySelector('svg'), fig, true);
+  }
+  cz.forEach((c, i) => botoes.append(h('button', { class: 'chip', type: 'button', 'aria-pressed': 'false', onclick: () => escolhe(i) }, c.o_que)));
+  escolhe(0);
+  return bloco('', tituloBloco('Onde o mesmo ponto aparece', 'cruzamentos'), botoes, h('div', 'g12', fig, h('div', null, texto, S.relacoes_entre_dominios ? h('p', 'obs', S.relacoes_entre_dominios) : null)));
+}
+
+function vPercurso(a) {
+  const D = derivados(a);
+  if (!D.per.length) return h('div', null, cabeca('Percurso', 'O percurso da consulta'), h('p', 'aviso', 'Esta ASL não tem o campo percurso (as vezes de fala por tema). Ele vem da transcrição numerada.'));
+  const RET = Object.fromEntries(L(a.coerencia_coesao && a.coerencia_coesao.retornos_de_tema).map((r) => [r.tema, r]));
+  const fatos = L(a.consistencia && a.consistencia.linha_do_tempo).filter((f) => num(f.vez));
+  const agora = h('div', 'agora', { 'aria-live': 'polite' });
+  const rng = h('input', { type: 'range', min: 1, max: D.T, value: E.vez || D.T, 'aria-label': 'Vez de fala' });
+  const rotV = h('span', 'num', '');
+  const play = h('button', { class: 'bt pri', type: 'button' }, 'Tocar');
+  let fig;
+  const atualiza = (v) => {
+    E.vez = v; rng.value = v; rotV.textContent = 'vez ' + v + ' de ' + D.T;
+    const seg = D.per.find((p) => v >= p.de && v <= p.ate), t = seg ? seg.tema : null, vv = t ? D.vad[t] : null;
+    const kSeg = seg ? D.per.filter((p) => p.tema === t).indexOf(seg) : -1;
+    const aqui = D.marcas.filter((m) => Math.abs(m.vez - v) <= 1);
+    const ft = fatos.filter((f) => Math.abs(f.vez - v) <= 1);
+    agora.replaceChildren(
+      h('h3', null, h('span', 'num', 'Vez ' + v), ' · ', t || 'fora dos temas'),
+      vv ? h('p', 'obs', 'Valência ' + vv.valencia + ' (' + ANC.val(vv.valencia) + '), ativação ' + vv.ativacao + ' (' + ANC.atv(vv.ativacao) + '), dominância ' + vv.dominancia + ' (' + ANC.dom(vv.dominancia) + ').') : null,
+      seg && kSeg > 0 && v - seg.de < 3 ? h('p', null, h('b', null, 'Volta para ' + t + '. '), RET[t] ? RET[t].o_que_muda : '') : null,
+      ...aqui.map((m) => h('div', 'q', h('span', 'tag', GLIFO[m.tipo] + ' ' + MARCAS.find((x) => x[0] === m.tipo)[1]), ' ', q(m.trecho), m.d ? h('div', 'obs', m.d) : null)),
+      ...ft.map((f) => h('div', 'q', h('span', 'tag', 'história'), ' conta: ', h('b', null, f.fato), f.marcador ? ' (' + f.marcador + ')' : '')),
+      !aqui.length && !ft.length ? h('p', 'obs', 'Nenhuma marca nesta vez. Arraste no desenho ou toque numa marca.') : null);
+  };
+  const auto = !E.vez && !reduzido;
+  fig = percurso(a, { vez: auto ? 1 : (E.vez || D.T), onVez: (v) => atualiza(v) });
+  rng.oninput = () => fig.mover(Number(rng.value));
+  let timer = null;
+  const parar = () => { clearInterval(timer); timer = null; play.textContent = 'Tocar'; };
+  play.onclick = () => {
+    if (timer) return parar();
+    let v = Number(rng.value) >= D.T ? 1 : Number(rng.value); play.textContent = 'Pausar';
+    timer = setInterval(() => { fig.mover(v); v++; if (v > D.T) parar(); }, reduzido ? 30 : 120);
+  };
+  atualiza(auto ? 1 : (E.vez || D.T));
+  const leg = h('div', 'legd', MARCAS.filter(([t]) => D.marcas.some((m) => m.tipo === t)).map(([t, n]) => h('span', null, GLIFO[t] + ' ' + n)),
+    h('span', null, h('i', { style: 'background:var(--neg)' }), 'desagradável'), h('span', null, h('i', { style: 'background:var(--mid)' }), 'neutra'), h('span', null, h('i', { style: 'background:var(--pos)' }), 'agradável'));
+  const tabela = h('details', null, h('summary', 'rot', 'Ver o percurso em tabela'), h('div', { style: 'overflow-x:auto' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:14px' },
+    h('thead', null, h('tr', null, ['Tema', 'Vezes', 'Valência'].map((c) => h('th', { style: 'text-align:left;padding:6px' }, c)))),
+    h('tbody', null, D.per.map((p) => h('tr', null, h('td', { style: 'padding:6px;border-top:1px solid var(--line)' }, p.tema), h('td', { class: 'num', style: 'padding:6px;border-top:1px solid var(--line)' }, p.de + '–' + p.ate), h('td', { class: 'num', style: 'padding:6px;border-top:1px solid var(--line)' }, String((D.vad[p.tema] || {}).valencia))))))));
+  if (auto) setTimeout(() => { if (fig.isConnected) { rng.value = 1; play.click(); } }, 400);
+  return h('div', null,
+    cabeca('Consulta ' + (E.i + 1) + ' · ' + dataCurta(a.consulta.data), 'O percurso da consulta', 'A consulta corre ' + (innerWidth < 640 ? 'de cima para baixo' : 'da esquerda para a direita') + ', vez de fala por vez de fala. Arraste no desenho para ver o que acontece em cada momento.', comoLer('percurso')),
+    bloco('perc', h('div', 'ctrl', play, rng, rotV), h('div', 'agora-lugar', agora), fig, leg, tabela),
+    retornosBloco(a));
+}
+function retornosBloco(a) {
+  const r = L(a.coerencia_coesao && a.coerencia_coesao.retornos_de_tema); if (!r.length) return null;
+  return bloco('', h('h2', null, 'O que muda quando um tema volta'), h('div', null, r.map((x) => h('div', 'lin ret', h('b', null, x.tema), h('span', 'num', '↺ ' + x.vezes + (x.vezes === 1 ? ' volta' : ' voltas')), h('span', 'oqm', x.o_que_muda)))));
+}
+
+function vAfeto(a) {
+  const sem = a.semantica || {}, ad = sem.afeto_dimensional || {}, D = derivados(a);
+  const temas = L(ad.por_tema); const cons = ad.consulta || {};
+  let escolhido = null;
+  const lado = h('div');
+  const mostraTema = (t) => {
+    escolhido = t; const v = t ? temas.find((x) => x.tema === t) : cons;
+    lado.replaceChildren(h('h3', null, t || 'A consulta inteira'),
+      h('div', null, ['valencia', 'ativacao', 'dominancia'].map((k) => h('div', 'lin', { style: 'grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)' }, h('div', null, h('span', 'rot', { valencia: 'valência', ativacao: 'ativação', dominancia: 'dominância' }[k]), h('div', 'val', h('b', { class: 'num', style: 'font-size:24px' }, String(v[k])), ' ', h('span', null, (k === 'valencia' ? ANC.val : k === 'ativacao' ? ANC.atv : ANC.dom)(v[k])))), escala(v[k], 1, 9, { ancoras: [1, 5, 9] })))),
+      h('p', null, v.base || ''), quotes(v.trechos));
+    fig.querySelectorAll('[data-t]').forEach((n) => { n.style.opacity = !t || n.getAttribute('data-t') === t ? '1' : '.25'; });
+  };
+  // caminho entre temas, na ordem do percurso
+  const trans = {}; for (let k = 1; k < D.per.length; k++) { const de = D.per[k - 1].tema, pa = D.per[k].tema; if (de !== pa) { const c = de + '→' + pa; trans[c] = (trans[c] || 0) + 1; } }
+  const fig = figura(420, (svg, f) => {
+    const W = f.clientWidth, H = f.clientHeight, m = { l: 40, r: 16, t: 30, b: 40 };
+    const X = (v) => m.l + (v - 1) / 8 * (W - m.l - m.r), Y = (v) => H - m.b - (v - 1) / 8 * (H - m.t - m.b);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+    [1, 3, 5, 7, 9].forEach((v) => { svg.append(s('line', { x1: X(v), x2: X(v), y1: Y(1), y2: Y(9), stroke: v === 5 ? 'var(--line2)' : 'var(--line)' }), s('line', { x1: X(1), x2: X(9), y1: Y(v), y2: Y(v), stroke: v === 5 ? 'var(--line2)' : 'var(--line)' }), s('text', { x: X(v), y: H - m.b + 18, 'text-anchor': 'middle', class: 'n' }, String(v)), s('text', { x: m.l - 10, y: Y(v) + 4, 'text-anchor': 'end', class: 'n' }, String(v))); });
+    svg.append(s('text', { x: W - m.r, y: H - 4, 'text-anchor': 'end' }, 'valência: desagradável → agradável'), s('text', { x: m.l - 30, y: 14 }, 'ativação ↑'));
+    [['desagradável e agitado', 1.2, 8.8, 'start'], ['agradável e agitado', 8.8, 8.8, 'end'], ['desagradável e calmo', 1.2, 1.4, 'start'], ['agradável e calmo', 8.8, 1.4, 'end']].forEach(([t, x, y, anc]) => svg.append(s('text', { x: X(x), y: Y(y), 'text-anchor': anc, style: 'fill:var(--ink3);font-weight:400' }, t)));
+    const pos = Object.fromEntries(temas.map((t) => [t.tema, [X(t.valencia), Y(t.ativacao)]]));
+    const defs = s('defs'); const mk = s('marker', { id: 'seta-af', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' }); mk.append(s('path', { d: 'M0,0L10,5L0,10Z', style: 'fill:var(--ac)' })); defs.append(mk); svg.append(defs);
+    const arestas = [];
+    Object.entries(trans).forEach(([c, n]) => {
+      const [de, pa] = c.split('→'); if (!pos[de] || !pos[pa]) return;
+      const [x1, y1] = pos[de], [x2, y2] = pos[pa], dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+      const sx = x1 + ux * 12, sy = y1 + uy * 12, ex = x2 - ux * 14, ey = y2 - uy * 14, mx = (sx + ex) / 2 - uy * 26, my = (sy + ey) / 2 + ux * 26;
+      const p = s('path', { d: `M${sx},${sy}Q${mx},${my} ${ex},${ey}`, fill: 'none', stroke: 'var(--ac)', 'stroke-width': 1 + n * 1.2, 'stroke-opacity': .55, 'marker-end': 'url(#seta-af)', 'data-t': de }); svg.append(p); arestas.push(p);
+      dica(p, de + ' → ' + pa, n + (n === 1 ? ' passagem' : ' passagens') + ' na consulta');
+    });
+    if (!reduzido && !f.__animou) { f.__animou = true; arestas.forEach((p, i) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = 'stroke-dashoffset .7s ease ' + (i * .18) + 's'; requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; })); }); }
+    const cxy = [X(cons.valencia || 5), Y(cons.ativacao || 5)];
+    const anel = s('circle', { cx: cxy[0], cy: cxy[1], r: 13, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '3 3', style: 'cursor:pointer' }); svg.append(anel);
+    anel.addEventListener('click', () => mostraTema(null)); dica(anel, 'A consulta inteira', 'valência ' + cons.valencia + ' · ativação ' + cons.ativacao + ' · dominância ' + cons.dominancia);
+    const caixas = [[cxy[0] - 14, cxy[1] - 14, cxy[0] + 14, cxy[1] + 14]];
+    temas.forEach((t) => { const [x, y] = pos[t.tema]; const r = 5 + t.dominancia; caixas.push([x - r, y - r, x + r, y + r]); });
+    temas.forEach((t) => {
+      const [x, y] = pos[t.tema], r = 5 + t.dominancia;
+      const c = s('circle', { cx: x, cy: y, r, stroke: 'var(--bg)', 'stroke-width': 2, 'data-t': t.tema, style: 'cursor:pointer' }); c.style.fill = vcor(t.valencia); svg.append(c);
+      c.addEventListener('click', () => mostraTema(escolhido === t.tema ? null : t.tema));
+      dica(c, t.tema, 'valência ' + t.valencia + ' · ativação ' + t.ativacao + ' · dominância ' + t.dominancia);
+      const w = t.tema.length * 7.4 + 6, op = [[x + r + 6, y - 8, 'start'], [x - r - 6, y - 8, 'end'], [x, y - r - 20, 'middle'], [x, y + r + 6, 'middle']];
+      for (const [ax, ay, anc] of op) { const x0 = anc === 'start' ? ax : anc === 'end' ? ax - w : ax - w / 2, b = [x0, ay, x0 + w, ay + 16]; if (b[0] < 2 || b[2] > W - 2 || b[1] < m.t || b[3] > H - m.b) continue; if (caixas.some((k) => !(b[2] < k[0] || b[0] > k[2] || b[3] < k[1] || b[1] > k[3]))) continue; caixas.push(b); svg.append(s('text', { x: ax, y: ay + 12, 'text-anchor': anc, class: 't', 'data-t': t.tema }, t.tema)); break; }
+    });
+    if (escolhido !== undefined) mostraTema(escolhido);
+  }, 'Valência e ativação por tema, com o caminho da consulta');
+  const temaChips = h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px' }, temas.map((t) => h('button', { class: 'chip', type: 'button', onclick: () => mostraTema(escolhido === t.tema ? null : t.tema) }, t.tema)));
+  mostraTema(null);
+  // afetos primários
+  const ap = L(sem.afetos_primarios), AF = ['alegria', 'tristeza', 'desejo'], CA = ['externa', 'o próprio paciente', 'nenhuma'], CAr = { externa: 'causa fora', 'o próprio paciente': 'causa nela mesma', nenhuma: 'sem causa' };
+  const mat = h('div', 'matriz'); mat.style.gridTemplateColumns = 'minmax(0,.8fr) repeat(3,minmax(0,1fr))';
+  mat.append(h('span'), ...CA.map((c) => h('span', 'rot', CAr[c])));
+  AF.forEach((af) => { mat.append(h('b', { style: 'font:500 15px Mulish,sans-serif;align-self:center' }, af)); CA.forEach((c) => { const it = ap.filter((x) => x.afeto === af && x.causa === c); const cel = h('div', 'c', it.length ? '●'.repeat(Math.min(it.length, 8)) + ' ' + it.length : ''); cel.style.background = it.length ? 'color-mix(in oklab,var(--ac) ' + Math.min(40, 8 + it.length * 8) + '%,transparent)' : 'var(--sup)'; if (it.length) dica(cel, af + ', ' + CAr[c], it.map((x) => '“' + x.trecho + '”')); mat.append(cel); }); });
+  const afd = L((a.predicao || {}).afetos_derivados);
+  return h('div', null,
+    cabeca('Semântica · afeto', 'O afeto na fala', 'Cada tema da consulta posto no plano do afeto. O tamanho do ponto é a dominância (quanto controle a fala mostra); as setas são as passagens de um tema a outro, na ordem da consulta.', comoLer('vad')),
+    bloco('', h('div', 'g12', h('div', null, fig, temaChips), lado)),
+    h('div', 'g2', bloco('', tituloBloco('Afetos primários', 'spinoza'), h('p', 'obs', 'Alegria, tristeza e desejo, com a causa que a fala dá. Toque numa célula para ver o que ela disse.'), mat),
+      bloco('', tituloBloco('Afetos derivados', 'spinoza'), afd.length ? h('div', null, afd.map((x) => h('div', 'lin', h('div', { style: 'display:flex;justify-content:space-between;gap:8px' }, h('b', { style: 'font:500 17px Mulish,sans-serif' }, x.afeto), h('span', 'tag', x.potencia === 'aumenta' ? '↑ aumenta a potência' : x.potencia === 'diminui' ? '↓ diminui a potência' : '')), h('span', 'obs', x.base)))) : h('p', 'vazio', 'Sem afetos derivados nesta consulta.'))));
+}
+
+/* ----- domínios ----- */
+function vDominio(a) {
+  const d = DOMS.includes(E.dom) ? E.dom : 'semantica', D = a[d] || {};
+  const tira = h('div', 'doms', DOMS.map((k) => h('button', { class: 'domb', type: 'button', 'aria-current': String(k === d), onclick: () => irPara('dominio', k) }, h('b', null, NOMES[k]), h('span', null, OLHA[k]))));
+  setTimeout(() => { const c = tira.querySelector('[aria-current=true]'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest', inline: 'center' }); }, 0);
+  const k = DOMS.indexOf(d), ant = DOMS[(k + DOMS.length - 1) % DOMS.length], pro = DOMS[(k + 1) % DOMS.length];
+  const corpo = (DOM_VISUAL[d] || (() => null))(a, D);
+  return h('div', null, tira,
+    cabeca('Domínio ' + (k + 1) + ' de 8 · ' + OLHA[d], NOMES[d]),
+    bloco('', camadas(d === 'predicao' ? { leitura: (D.direcao && D.direcao.leitura) || (typeof D.direcao === 'string' ? D.direcao : '') } : D, null)),
+    corpo,
+    h('div', 'navdom', h('button', { class: 'bt', type: 'button', onclick: () => irPara('dominio', ant) }, '← ' + NOMES[ant]), h('button', { class: 'bt', type: 'button', onclick: () => irPara('dominio', pro) }, NOMES[pro] + ' →')));
+}
+const DOM_VISUAL = {
+  morfossintaxe: (a, D) => { const c = contagens(D.contagens); return c ? bloco('', h('h2', null, 'O que foi contado'), h('p', 'obs', 'Quantas vezes aparece e onde se concentra.'), c) : null; },
+  semantica: (a, D) => {
+    const ee = D.estilo_explicativo || {}, ex = L(ee.explicacoes), cr = caveRuins(a);
+    const cave = ex.length ? bloco('', tituloBloco('Como ela explica o que acontece', 'cave'),
+      h('div', 'lin rot', { style: 'grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))' }, h('span', null, 'Acontecimento'), h('span', null, 'É dela?'), h('span', null, 'Vai durar?'), h('span', null, 'Vale para tudo?')),
+      ex.map((e) => { const l = h('div', 'lin', h('div', null, h('span', null, e.acontecimento + ' '), h('span', 'tag', e.tipo)), escala(e.internalidade, 1, 7, { ancoras: [1, 7] }), escala(e.estabilidade, 1, 7, { ancoras: [1, 7] }), escala(e.globalidade, 1, 7, { ancoras: [1, 7] })); l.style.gridTemplateColumns = 'minmax(0,1.3fr) repeat(3,minmax(0,1fr))'; return dica(l, e.acontecimento, ['“' + e.trecho + '”', 'dela ' + e.internalidade + ' · dura ' + e.estabilidade + ' · para tudo ' + e.globalidade]); }),
+      cr ? h('p', 'obs', 'Média dos ' + cr.n + ' acontecimentos ruins: dela ' + fmt(cr.i, 1) + ', dura ' + fmt(cr.e, 1) + ', para tudo ' + fmt(cr.g, 1) + ' (de 1 a 7). ' + (cr.i >= 5 && cr.e >= 5 && cr.g >= 5 ? 'É o padrão interno, estável e global.' : '')) : h('p', 'obs', 'Menos de quatro acontecimentos ruins explicados: o estilo não é calculado.'),
+      ee.sintese ? h('p', 'leitura', ee.sintese) : null) : null;
+    const mt = L(D.metaforas);
+    const met = mt.length ? bloco('', h('h2', null, 'Metáforas: de onde vem a imagem e para onde ela vai'), h('p', 'obs', 'A origem é o campo de onde a imagem é tirada; o destino é o que ela descreve.'), mt.map((m) => h('div', 'ponte', h('div', 'o', m.origem), h('span', { 'aria-hidden': 'true' }, '→'), h('div', 'd', m.destino), h('div', 's', q(m.trecho), m.recorrente ? ' · volta na consulta' : '', num(m.vez) ? ' · vez ' + m.vez : '')))) : null;
+    const c = contagens(D.contagens);
+    return h('div', null, h('div', 'aviso', 'Valência, ativação e dominância por tema estão na vista Afeto. ', h('button', { class: 'bt', type: 'button', onclick: () => irPara('afeto') }, 'Abrir Afeto')), cave, met, c ? bloco('', h('h2', null, 'O que foi contado'), c) : null);
+  },
+  pragmatica: (a, D) => {
+    const at = L(D.atos_de_fala), F = ['predominante', 'frequente', 'ocasional', 'raro'];
+    const lad = h('div', 'ladder', F.map((f) => h('div', null, h('b', null, f), at.filter((x) => x.frequencia === f).map((x) => dica(h('div', 'ato', x.tipo), x.tipo, L(x.trechos).map((t) => '“' + t + '”'))))));
+    const fr = D.funcao_reflexiva;
+    const us = L(D.usos_proprios), ng = L(D.negacoes_nao_solicitadas);
+    return h('div', null,
+      bloco('', tituloBloco('O que a fala faz', 'atos'), lad),
+      fr ? bloco('', medida('Função reflexiva', 'fr', fmt(fr.nota_tipica) + (num(fr.nota_maxima) != null ? ' · máx. ' + fr.nota_maxima : ''), ANC.fr(fr.nota_tipica), escala(fr.nota_tipica, -1, 9, { max: fr.nota_maxima, ancoras: [-1, 1, 3, 5, 7, 9] }), fr.base, fr.trechos)) : null,
+      h('div', 'g2',
+        us.length ? bloco('', h('h2', null, 'Palavras com sentido próprio'), h('p', 'obs', 'O que a palavra quer dizer no uso dela, e não no dicionário.'), h('dl', 'dic', us.flatMap((u) => [h('dt', null, '“' + u.palavra + '”'), h('dd', null, u.sentido_no_uso_do_paciente)]))) : null,
+        ng.length ? bloco('', h('h2', null, 'Negações que ninguém pediu'), h('p', 'obs', 'Quando a pessoa nega algo que não foi perguntado, o conteúdo negado costuma estar perto (Freud, 1925).'), ng.map((n) => h('div', 'lin', q(n.trecho), h('span', 'obs', (num(n.vez) ? 'vez ' + n.vez + ' · ' : '') + n.contexto)))) : null),
+      contagens(D.contagens) ? bloco('', h('h2', null, 'O que foi contado'), contagens(D.contagens)) : null);
+  },
+  coerencia_coesao: (a, D) => {
+    const tl = L(D.tlc), qb = L(D.quebras_sem_marca);
+    return h('div', null,
+      bloco('', h('div', 'tit', h('h2', null, 'O percurso dos temas'), h('button', { class: 'bt', type: 'button', onclick: () => irPara('percurso') }, 'Abrir o percurso')), percurso(a, { mini: true })),
+      retornosBloco(a),
+      h('div', 'g2',
+        qb.length ? bloco('', h('h2', null, 'Trocas de tema sem aviso'), qb.map((x) => h('div', 'lin', q(x.trecho), h('span', 'obs', (num(x.vez) ? 'vez ' + x.vez + ' · ' : '') + x.coincide_com)))) : null,
+        bloco('', tituloBloco('Fenômenos da TLC', 'tlc'), tl.length ? tl.map((t) => { const mx = num(t.maximo) || 4; return dica(h('div', 'lin', h('div', { style: 'display:flex;justify-content:space-between;gap:8px' }, h('b', null, t.fenomeno), h('span', 'pips', Array.from({ length: mx }, (_, k) => h('i', k < t.gravidade ? 'on' : '')))), h('span', 'obs', 'gravidade ' + t.gravidade + ' de ' + mx + ' (' + ['ausente', 'leve', 'moderada', 'grave', 'extrema'][t.gravidade] + ')')), t.fenomeno, '“' + t.trecho + '”'); }) : h('p', 'vazio', 'Nenhum fenômeno da TLC.'))));
+  },
+  complexidade: (a, D) => {
+    const ic = D.complexidade_integrativa, ar = D.atividade_referencial || {}, ep = L(ar.episodios), ra = raMedia(a);
+    const esc = ['concretude', 'especificidade', 'clareza', 'imagem'];
+    return h('div', null,
+      ic ? bloco('', medida('Complexidade integrativa', 'ic', fmt(ic.nota_tipica), ANC.ic(ic.nota_tipica) + (num(ic.minima) != null ? ' · vai de ' + ic.minima + ' a ' + ic.maxima : ''), escala(ic.nota_tipica, 1, 7, { faixa: num(ic.minima) != null ? [ic.minima, ic.maxima] : null, ancoras: [1, 2, 3, 4, 5, 6, 7] }), ic.base, ic.trechos)) : null,
+      ep.length ? bloco('', tituloBloco('Atividade referencial por episódio', 'ra'), h('p', 'obs', 'Média ' + fmt(ra, 1) + ' (' + ANC.ra(ra) + '). Cada episódio com as quatro escalas, de 0 a 10.'),
+        h('div', 'g2', ep.slice().sort((x, y) => y.ra - x.ra).map((e) => h('div', 'lin', h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:baseline' }, h('b', { style: 'font:500 16px Mulish,sans-serif' }, e.episodio), h('span', null, h('b', 'num', { style: 'font-size:24px' }, fmt(e.ra, 1)), ' ', h('span', 'obs', ANC.ra(e.ra)))),
+          h('div', null, esc.map((k) => { const b = h('div', 'barra'); b.style.width = (e[k] || 0) * 10 + '%'; b.style.height = '8px'; const l = h('div', { style: 'display:grid;grid-template-columns:8em minmax(0,1fr) 2em;gap:8px;align-items:center;padding:2px 0' }, h('span', 'obs', k), h('div', null, b), h('span', 'num obs', String(e[k]))); return l; }))))),
+        ar.base ? h('p', 'leitura', ar.base) : null) : null);
+  },
+  fluencia: (a, D) => {
+    const fq = D.frequencia_disfluencias || {}, NIV = ['rara', 'ocasional', 'frequente'];
+    const nivel = (t, v) => h('div', 'medida', h('span', 'rot', t), h('div', 'seg', { style: 'grid-template-columns:repeat(3,1fr)' }, NIV.map((n, i) => h('i', i <= NIV.indexOf(v) ? 'on' : ''))), h('div', 'ancoras', { style: 'grid-template-columns:repeat(3,1fr)' }, NIV.map((n) => h('span', null, n))));
+    const ab = L(D.abandonos_sem_reparo), tr = L(D.trocas_autocorrigidas), er = L(D.possiveis_erros_transcricao);
+    return h('div', null,
+      bloco('', tituloBloco('Quanto a fala tropeça', 'fluencia'), h('div', 'g2', nivel('disfluências comuns: ' + (fq.comuns || '—'), fq.comuns), nivel('disfluências gagas: ' + (fq.gagas || '—'), fq.gagas)), contagens(D.contagens)),
+      h('div', 'g2',
+        ab.length || tr.length ? bloco('', h('h2', null, 'Frases que ficaram pela metade'), ab.map((x) => h('div', 'lin', q(x.trecho + '…'), h('span', 'obs', (num(x.vez) ? 'vez ' + x.vez + ' · ' : '') + (x.tema || '')))), tr.map((x) => h('div', 'lin', q(typeof x === 'string' ? x : x.trecho), h('span', 'obs', 'troca de palavra corrigida')))) : null,
+        er.length ? bloco('sup', h('h2', null, 'Prováveis erros da transcrição'), h('p', 'obs', 'Não entram na leitura da fala.'), er.map((x) => h('div', 'lin', q(x.trecho), h('span', 'obs', x.motivo)))) : null));
+  },
+  consistencia: (a, D) => {
+    const lt = L(D.linha_do_tempo).slice().sort((x, y) => x.ordem - y.ordem), Dd = derivados(a);
+    const temVez = lt.some((f) => num(f.vez));
+    const dois = lt.length && temVez ? figura(280, (svg, f) => {
+      const W = f.clientWidth, H = 280, m = 16, yA = 64, yB = H - 64;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+      const xA = (o) => m + (lt.length === 1 ? (W - 2 * m) / 2 : (o - 1) / (lt.length - 1) * (W - 2 * m)), xB = (v) => m + (v - 1) / (Dd.T - 1 || 1) * (W - 2 * m);
+      svg.append(s('line', { x1: m, x2: W - m, y1: yA, y2: yA, stroke: 'var(--ink)', 'stroke-width': 1.5 }), s('line', { x1: m, x2: W - m, y1: yB, y2: yB, stroke: 'var(--ink)', 'stroke-width': 1.5 }),
+        s('text', { x: m, y: 16, class: 't' }, 'como aconteceu'), s('text', { x: m, y: H - 6, class: 't' }, 'como foi contado (vez de fala)'));
+      lt.forEach((x, i) => {
+        const a1 = xA(i + 1), b1 = num(x.vez) ? xB(x.vez) : null;
+        if (b1 != null) { const p = s('path', { d: `M${a1},${yA}C${a1},${(yA + yB) / 2} ${b1},${(yA + yB) / 2} ${b1},${yB}`, fill: 'none', stroke: 'var(--ac)', 'stroke-width': 1.6, 'stroke-opacity': .7 }); svg.append(p); svg.append(s('circle', { cx: b1, cy: yB, r: 4, fill: 'var(--ink)' })); }
+        svg.append(s('circle', { cx: a1, cy: yA, r: 5, fill: 'var(--ink)' }));
+        const lb = s('text', { x: a1, y: i % 2 ? yA + 22 : yA - 12, 'text-anchor': i === 0 ? 'start' : i === lt.length - 1 ? 'end' : 'middle', class: 't' }, W < 560 ? String(x.ordem) : x.fato); svg.append(lb);
+        const alvo = s('circle', { cx: a1, cy: yA, r: 14, fill: 'transparent' }); svg.append(alvo); dica(alvo, x.ordem + '. ' + x.fato, [x.marcador || '', num(x.vez) ? 'contado na vez ' + x.vez : '']);
+      });
+      [1, Dd.T].forEach((v) => svg.append(s('text', { x: xB(v), y: yB + 18, 'text-anchor': v === 1 ? 'start' : 'end', class: 'n' }, String(v))));
+    }, 'A história na ordem em que aconteceu e na ordem em que foi contada') : null;
+    const ct = L(D.contradicoes), an = L(D.antecipacoes), ns = L(D.narrativas_sem_resolucao), so = L(D.sonhos);
+    const REL = { sustenta: '✓ o relato sustenta', desmente: '✕ o relato desmente', 'em parte': '½ em parte', 'sem relato': '— sem relato' };
+    return h('div', null,
+      lt.length ? bloco('', tituloBloco('A história em dois tempos', 'consistencia'), dois, h('ol', { style: 'margin:12px 0 0;padding-left:20px;columns:2 240px' }, lt.map((x) => h('li', null, x.fato, x.marcador ? h('span', 'obs', ' · ' + x.marcador) : null)))) : null,
+      h('div', 'g2',
+        ct.length ? bloco('', h('h2', null, 'Contradição'), ct.map((c) => h('div', null, h('p', 'rot', c.referente), h('div', 'g2', h('div', 'bloco sup', q(c.afirmacao_1), h('p', 'obs', num(c.vez_1) ? 'vez ' + c.vez_1 : '')), h('div', 'bloco sup', q(c.afirmacao_2), h('p', 'obs', num(c.vez_2) ? 'vez ' + c.vez_2 : '')))))) : null,
+        an.length ? bloco('', h('h2', null, 'O que ela antecipa e o que o relato mostra'), an.map((x) => h('div', 'lin', { style: 'grid-template-columns:minmax(0,1fr) auto' }, q(x.trecho), h('span', 'tag', REL[x.relato] || x.relato)))) : null,
+        ns.length || so.length ? bloco('', h('h2', null, 'O que ficou sem desfecho'), ns.map((x) => h('p', null, '• ' + x)), so.length ? h('h3', { style: 'margin-top:10px' }, 'Sonhos') : null, so.map((x) => h('div', 'lin', q(typeof x === 'string' ? x : x.trecho)))) : null));
+  },
+  predicao: (a, D) => {
+    const dir = typeof D.direcao === 'object' && D.direcao ? D.direcao : {}, pot = D.potencia_de_agir;
+    const col = (t, it) => h('div', null, h('h3', null, t), L(it).length ? h('ul', null, L(it).map((x) => h('li', null, x))) : h('p', 'vazio', '—'));
+    const hip = L(D.hipoteses), afd = L(D.afetos_derivados);
+    return h('div', null,
+      bloco('', h('div', 'potencia', h('div', 'seta', pot === 'aumenta' ? '↑' : pot === 'diminui' ? '↓' : '→'), h('div', null, h('span', 'rot', 'Potência de agir nesta consulta'), h('h2', null, pot || '—'))), h('div', 'colunas3', { style: 'margin-top:16px' }, col('O que favorece a mudança', dir.favorece), col('O que dificulta', dir.dificulta), col('O que acompanhar', dir.acompanhar))),
+      h('div', 'g2',
+        afd.length ? bloco('', tituloBloco('Afetos derivados', 'spinoza'), afd.map((x) => h('div', 'lin', h('b', null, (x.potencia === 'aumenta' ? '↑ ' : x.potencia === 'diminui' ? '↓ ' : '') + x.afeto), h('span', 'obs', x.base)))) : null,
+        hip.length ? bloco('', h('h2', null, 'Hipóteses sobre o que ainda não foi dito'), h('p', 'obs', 'Só quando mais de um marcador aponta para o mesmo conteúdo, e sempre como hipótese.'), hip.map((x) => h('div', 'lin', h('span', null, x.hipotese), h('div', { style: 'display:flex;flex-wrap:wrap;gap:6px' }, L(x.marcadores).map((m) => h('span', 'tag', m)))))) : null));
+  },
+};
+
+/* ----- referenciais ----- */
+const REFS = [
+  ['rdoc', 'RDoC', 'Que sistemas de funcionamento a fala toca'],
+  ['hitop', 'HiTOP', 'Para que espectros o sofrimento se inclina'],
+  ['big_five', 'Big Five', 'Traços que a fala deixa ver'],
+  ['perma', 'PERMA', 'O que sustenta o bem-estar'],
+  ['whodas', 'WHODAS 2.0', 'Quanto a vida está difícil, por área'],
+  ['rede', 'Rede', 'O que sustenta, agrava ou alivia o quê']];
+const RDOC6 = ['sistemas de valência negativa', 'sistemas de valência positiva', 'sistemas cognitivos', 'processos sociais', 'sistemas de alerta e regulação', 'sistemas sensório-motores'];
+const HITOP = ['internalizante', 'transtorno do pensamento', 'desapego', 'externalizante desinibido', 'externalizante antagonista', 'somatoforme', 'neurodesenvolvimento'];
+const BIG5 = ['neuroticismo', 'extroversão', 'abertura', 'amabilidade', 'conscienciosidade'];
+const PERMA5 = ['emoção positiva', 'engajamento', 'relações', 'sentido', 'realização'];
+const WHO6 = ['cognição', 'mobilidade', 'autocuidado', 'relações com as pessoas', 'atividades de vida', 'participação na sociedade'];
+const igual = (x, y) => String(x || '').toLowerCase().trim() === String(y || '').toLowerCase().trim();
+function visualRef(chave, R, grande) {
+  const lin = (nome, dir, extra) => { const l = h('div', 'lin', h('span', extra ? null : 'obs', nome), dir); l.style.gridTemplateColumns = (grande ? 'minmax(0,1.2fr)' : 'minmax(0,1fr)') + ' minmax(0,1fr)'; l.style.padding = grande ? '10px 0' : '5px 0'; return l; };
+  const pips = (n) => h('span', 'pips', [1, 2, 3].map((k) => h('i', k <= n ? 'on' : '')));
+  if (chave === 'rdoc') return h('div', null, RDOC6.map((d) => { const it = L(R).filter((x) => igual(x.dominio, d)); return lin(d, it.length ? h('span', null, pips(Math.max(...it.map((x) => x.intensidade))), ' ', h('span', 'obs', it.map((x) => x.construto).join(', '))) : h('span', 'vazio', 'não tocado')); }));
+  if (chave === 'hitop') return h('div', null, HITOP.map((d) => { const it = L(R).find((x) => igual(x.espectro, d)); return lin(d, it ? h('span', null, pips(it.intensidade), ' ', h('span', 'obs', ANC.int(it.intensidade))) : h('span', 'vazio', 'não tocado')); }));
+  if (chave === 'big_five') return h('div', null, BIG5.map((d) => { const it = L(R).find((x) => igual(x.traco, d)); const k = it ? ['baixa', 'média', 'alta'].indexOf(it.direcao) : -1; return lin(d, it ? h('div', null, h('div', 'seg', { style: 'grid-template-columns:repeat(3,1fr)' }, [0, 1, 2].map((i) => h('i', i === k ? 'on' : ''))), grande ? h('div', 'ancoras', { style: 'grid-template-columns:repeat(3,1fr)' }, h('span', null, 'baixa'), h('span', null, 'média'), h('span', null, 'alta')) : null) : h('span', 'vazio', 'sem base na fala')); }));
+  if (chave === 'perma') return h('div', null, PERMA5.map((d) => { const it = L(R).find((x) => igual(x.pilar, d)); if (!it) return lin(d, h('span', 'vazio', 'sem base')); const b = h('div', 'barra'); b.style.width = it.nota * 10 + '%'; const ref = h('div', { style: 'position:relative' }, b, h('span', { style: 'position:absolute;top:-3px;bottom:-3px;left:70%;border-left:1.5px dashed var(--ink3)', title: 'média comum em adultos, perto de 7' })); return lin(d, h('div', { style: 'display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:8px;align-items:center' }, ref, h('b', 'num', String(it.nota)))); }), grande ? h('p', 'obs', 'A linha tracejada marca 7, perto da média de adultos no PERMA-Profiler.') : null);
+  if (chave === 'whodas') return h('div', null, WHO6.map((d) => { const it = L(R).find((x) => igual(x.dominio, d)); return lin(d, it ? h('div', null, h('div', 'seg', [1, 2, 3, 4, 5].map((k) => h('i', k <= it.dificuldade ? 'on' : ''))), grande ? h('span', 'obs', it.dificuldade + ' · ' + ANC.wh(it.dificuldade)) : null) : h('span', 'vazio', 'sem base')); }));
+  if (chave === 'rede') return rede(R, grande);
+  return null;
+}
+function rede(R, grande) {
+  const nos = L(R && R.nos), ar = L(R && R.arestas); if (!nos.length) return h('p', 'vazio', 'Sem rede nesta consulta.');
+  const info = h('div');
+  let sel = null;
+  const fig = figura(grande ? 440 : 230, (svg, f) => {
+    const W = f.clientWidth, H = f.clientHeight, cx = W / 2, cy = H / 2, rx = Math.max(40, Math.min(W / 2 - (grande ? 110 : 70), grande ? 190 : 120)), ry = H / 2 - (grande ? 44 : 30);
+    const pos = Object.fromEntries(nos.map((n, i) => { const t = -Math.PI / 2 + i / nos.length * 2 * Math.PI; return [n.id, [cx + rx * Math.cos(t), cy + ry * Math.sin(t), t]]; }));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+    const defs = s('defs'); ['neg', 'pos', 'ink2'].forEach((c) => { const mk = s('marker', { id: 'r-' + c + (grande ? 'g' : ''), viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: grande ? 11 : 8, markerHeight: grande ? 11 : 8, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' }); mk.append(s('path', { d: 'M0,0L10,5L0,10Z', style: 'fill:var(--' + c + ')' })); defs.append(mk); }); svg.append(defs);
+    const ESP = { fraca: 1.5, moderada: 3, forte: 5 }, COR = { agrava: 'neg', alivia: 'pos', sustenta: 'ink2' }, rN = grande ? 22 : 14;
+    ar.forEach((e) => {
+      if (!pos[e.de] || !pos[e.para]) return;
+      const [x1, y1] = pos[e.de], [x2, y2] = pos[e.para], dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+      const sx = x1 + ux * (rN + 3), sy = y1 + uy * (rN + 3), ex = x2 - ux * (rN + 3), ey = y2 - uy * (rN + 3), mx = (sx + ex) / 2 - uy * 20, my = (sy + ey) / 2 + ux * 20;
+      const dd = `M${sx},${sy}Q${mx},${my} ${ex},${ey}`, on = !sel || e.de === sel || e.para === sel;
+      const p = s('path', { d: dd, fill: 'none', 'stroke-width': grande ? ESP[e.forca] || 2 : (ESP[e.forca] || 2) * .7, 'marker-end': 'url(#r-' + COR[e.efeito] + (grande ? 'g' : '') + ')', 'stroke-dasharray': e.origem === 'lida' ? '6 5' : null, opacity: on ? 1 : .15 }); p.style.stroke = 'var(--' + COR[e.efeito] + ')'; svg.append(p);
+      if (grande && !reduzido && on && e.efeito !== 'sustenta') { const fl = s('path', { d: dd, fill: 'none', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-dasharray': '1 22', class: 'fluxo' }); fl.style.stroke = 'var(--bg)'; fl.style.animation = 'flui 1.6s linear infinite'; svg.append(fl); }
+      if (grande) { const alvo = s('path', { d: dd, fill: 'none', stroke: 'transparent', 'stroke-width': 14 }); svg.append(alvo); const nm = (id) => (nos.find((n) => n.id === id) || {}).descricao; dica(alvo, nm(e.de) + ' ' + e.efeito + ' ' + nm(e.para), ['força ' + e.forca, e.origem, e.trecho ? '“' + e.trecho + '”' : '']); }
+    });
+    nos.forEach((n) => {
+      const [x, y, t] = pos[n.id], on = !sel || sel === n.id || ar.some((e) => (e.de === sel && e.para === n.id) || (e.para === sel && e.de === n.id));
+      const g = s('g', { style: 'cursor:pointer', opacity: on ? 1 : .3 });
+      g.append(s('circle', { cx: x, cy: y, r: rN, fill: sel === n.id ? 'var(--ac2)' : 'var(--sup)', stroke: sel === n.id ? 'var(--ac)' : 'var(--line2)', 'stroke-width': 1.5 }));
+      const c = Math.cos(t), mid = Math.abs(c) < .3;
+      g.append(s('text', { x: x + (mid ? 0 : c > 0 ? rN + 8 : -rN - 8), y: y + (mid ? (Math.sin(t) < 0 ? -rN - 8 : rN + 16) : 5), 'text-anchor': mid ? 'middle' : c > 0 ? 'start' : 'end', class: 't' }, n.descricao));
+      if (grande) g.addEventListener('click', () => { sel = sel === n.id ? null : n.id; f.__desenho(); mostra(); });
+      svg.append(g);
+    });
+  }, 'Rede de relações');
+  const mostra = () => {
+    if (!grande) return;
+    if (!sel) { info.replaceChildren(R.o_que_significa ? h('p', 'leitura', R.o_que_significa) : null, h('p', 'obs', 'Toque num ponto para ver o que chega e o que sai dele.')); return; }
+    const nm = (id) => (nos.find((n) => n.id === id) || {}).descricao;
+    const rel = ar.filter((e) => e.de === sel || e.para === sel);
+    info.replaceChildren(h('h3', null, nm(sel)), rel.map((e) => h('div', 'lin', h('span', null, h('b', null, nm(e.de)), ' ' + e.efeito + ' ', h('b', null, nm(e.para))), h('span', 'obs', 'força ' + e.forca + ' · ' + e.origem), e.trecho ? q(e.trecho) : null)));
+  };
+  mostra();
+  return grande ? h('div', 'g12', fig, h('div', null, info, h('div', 'legd', h('span', null, h('i', { style: 'background:var(--neg)' }), 'agrava'), h('span', null, h('i', { style: 'background:var(--pos)' }), 'alivia'), h('span', null, h('i', { style: 'background:var(--ink2)' }), 'sustenta'), h('span', null, '— dita · - - lida')))) : fig;
+}
+function vReferenciais(a) {
+  const RF = ((a.sintese || {}).referenciais) || {};
+  if (E.ref && REFS.some((r) => r[0] === E.ref)) return vRef(a, E.ref, RF[E.ref]);
+  return h('div', null,
+    cabeca('Síntese · referenciais', 'O que a fala diz em cada referencial', 'Cada referencial olha a pessoa por um ângulo. Abra um para ver o que ele é, o resultado desta consulta, o que significa para ela e por quê.'),
+    h('div', 'refs', REFS.map(([k, nome, sub]) => {
+      const R = RF[k], resumo = k === 'rede' ? (R && R.o_que_significa) : (L(R)[0] || {}).o_que_significa;
+      return h('button', { class: 'refc', type: 'button', onclick: () => irPara('referenciais', k) }, h('div', null, h('h3', null, nome), h('span', 'obs', sub)), visualRef(k, R, false), resumo ? h('p', { class: 'obs', style: 'margin:0' }, resumo) : null);
+    })));
+}
+function vRef(a, k, R) {
+  const [, nome, sub] = REFS.find((r) => r[0] === k), e = EXPLICA[k];
+  const nomeItem = (x) => x.dominio || x.espectro || x.traco || x.pilar || '';
+  const valorItem = (x) => (k === 'rdoc' || k === 'hitop' ? x.intensidade + ' · ' + ANC.int(x.intensidade) : k === 'big_five' ? x.direcao : k === 'perma' ? x.nota + ' de 10 · ' + ANC.perma(x.nota) : k === 'whodas' ? x.dificuldade + ' · ' + ANC.wh(x.dificuldade) : '');
+  const itens = k === 'rede' ? [] : L(R);
+  return h('div', null,
+    h('div', { style: 'margin-bottom:12px' }, h('button', { class: 'bt', type: 'button', onclick: () => irPara('referenciais') }, '← Todos os referenciais')),
+    cabeca('Referencial', nome, sub),
+    h('div', 'g12', bloco('', h('h2', null, 'Nesta consulta'), visualRef(k, R, true)),
+      bloco('sup', h('h3', null, 'O que é'), h('p', null, e.o), e.a.length ? h('div', 'anc', { style: 'display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px' }, e.a.flatMap(([x, y]) => [h('b', 'num', x), h('span', 'obs', y)])) : null, h('p', { class: 'obs', style: 'margin-top:10px' }, e.f))),
+    itens.length ? bloco('', h('h2', null, 'Item por item'), itens.map((x) => h('div', 'item',
+      h('div', 'cabi', h('b', null, nomeItem(x) + (x.construto ? ' · ' + x.construto : '')), h('span', 'tag', valorItem(x))),
+      x.o_que_significa ? h('div', null, h('span', 'k', 'O que significa'), x.o_que_significa) : null,
+      x.base ? h('div', 'obs', h('span', 'k', 'Por quê'), x.base) : null,
+      quotes(x.trechos)))) : null);
+}
+
+/* ----- ao longo das consultas ----- */
+function vAoLongo() {
+  const cs = E.dados.consultas.map((c, i) => ({ c, i })).filter((x) => x.c.asl);
+  if (cs.length < 2) return h('div', null, cabeca('Ao longo das consultas', 'A fala ao longo das consultas'), h('p', 'aviso', 'Só há uma consulta com a ASL nova. Com duas ou mais, aqui aparece como cada medida muda, na escala de cada uma.'));
+  const rot = cs.map((x) => dataCurta(x.c.asl.consulta && x.c.asl.consulta.data || x.c.consulta));
+  const g = (f) => cs.map((x) => { try { return num(f(x.c.asl)); } catch (e) { return null; } });
+  const ad = (a) => (a.semantica.afeto_dimensional || {}).consulta || {};
+  const series = [
+    ['Valência', 'vad', g((a) => ad(a).valencia), 1, 9, ANC.val],
+    ['Ativação', 'vad', g((a) => ad(a).ativacao), 1, 9, ANC.atv],
+    ['Dominância', 'vad', g((a) => ad(a).dominancia), 1, 9, ANC.dom],
+    ['Função reflexiva (típica)', 'fr', g((a) => a.pragmatica.funcao_reflexiva.nota_tipica), -1, 9, ANC.fr],
+    ['Complexidade integrativa', 'ic', g((a) => a.complexidade.complexidade_integrativa.nota_tipica), 1, 7, ANC.ic],
+    ['Atividade referencial média', 'ra', g((a) => raMedia(a)), 0, 10, ANC.ra],
+    ['Causa ruim: é dela?', 'cave', g((a) => (caveRuins(a) || {}).i), 1, 7, null],
+    ['Causa ruim: vai durar?', 'cave', g((a) => (caveRuins(a) || {}).e), 1, 7, null],
+    ['Causa ruim: vale para tudo?', 'cave', g((a) => (caveRuins(a) || {}).g), 1, 7, null],
+    ...PERMA5.map((p) => ['PERMA · ' + p, 'perma', g((a) => (L(a.sintese.referenciais.perma).find((x) => igual(x.pilar, p)) || {}).nota), 0, 10, ANC.perma]),
+    ...WHO6.map((p) => ['WHODAS · ' + p, 'whodas', g((a) => (L(a.sintese.referenciais.whodas).find((x) => igual(x.dominio, p)) || {}).dificuldade), 1, 5, ANC.wh])];
+  const iAtual = cs.findIndex((x) => x.i === E.i);
+  const mult = ([t, ch, vals, mn, mx, anc]) => {
+    if (vals.filter((v) => v != null).length < 2) return null;
+    const ok = vals.map((v, i) => [i, v]).filter((x) => x[1] != null), pri = ok[0][1], ult = ok[ok.length - 1][1];
+    const fig = figura(120, (svg, f) => {
+      const W = f.clientWidth, H = 120, m = { l: 28, r: 12, t: 10, b: 22 };
+      const X = (i) => m.l + (cs.length === 1 ? 0 : i / (cs.length - 1) * (W - m.l - m.r)), Y = (v) => H - m.b - (v - mn) / (mx - mn) * (H - m.t - m.b);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+      [mn, (mn + mx) / 2, mx].forEach((v) => { svg.append(s('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }), s('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'n' }, fmt(v))); });
+      svg.append(s('polyline', { points: ok.map(([i, v]) => X(i) + ',' + Y(v)).join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      ok.forEach(([i, v]) => { const c = s('circle', { cx: X(i), cy: Y(v), r: i === iAtual ? 6 : 4, fill: i === iAtual ? 'var(--ac)' : 'var(--bg)', stroke: i === iAtual ? 'var(--ac)' : 'var(--ink)', 'stroke-width': 2, style: 'cursor:pointer' }); svg.append(c); dica(c, rot[i], fmt(v, Number.isInteger(v) ? 0 : 1) + (anc ? ' · ' + anc(Math.round(v)) : '')); c.addEventListener('click', () => { E.i = cs[i].i; E.vez = null; guardaUrl(); render(); }); });
+      rot.forEach((r, i) => { if (W < 300 && i % 2 && i !== rot.length - 1) return; svg.append(s('text', { x: X(i), y: H - 4, 'text-anchor': i === 0 ? 'start' : i === rot.length - 1 ? 'end' : 'middle', class: 'n' }, r)); });
+    }, t);
+    return h('div', 'mult', h('div', 'tit', h('span', { class: 'rot', style: 'color:var(--ink)' }, t), h('button', { class: 'bt q', type: 'button', onclick: () => folha(ch), 'aria-label': 'Como ler' }, '')), h('p', { class: 'obs', style: 'margin:0' }, fmt(pri, Number.isInteger(pri) ? 0 : 1) + ' → ' + fmt(ult, Number.isInteger(ult) ? 0 : 1) + (ult > pri ? ' ↑' : ult < pri ? ' ↓' : ' =')), fig);
+  };
+  // temas ao longo
+  const todos = []; cs.forEach((x) => L(x.c.asl.consulta.temas).forEach((t) => { if (!todos.includes(t)) todos.push(t); }));
+  const mat = h('div', 'matriz'); mat.style.gridTemplateColumns = 'minmax(0,1.3fr) repeat(' + cs.length + ',minmax(0,1fr))';
+  mat.append(h('span'), ...rot.map((r, i) => h('span', { class: 'rot num', style: i === iAtual ? 'color:var(--ac)' : '' }, r)));
+  todos.forEach((t) => { mat.append(h('span', { style: 'align-self:center;font-size:15px' }, t)); cs.forEach((x) => { const D = derivados(x.c.asl), vezes = D.per.filter((p) => p.tema === t).reduce((s2, p) => s2 + p.ate - p.de + 1, 0), pc = D.T ? vezes / D.T : 0, v = D.vad[t];
+    const cel = h('div', 'c', vezes ? Math.round(pc * 100) + '%' : ''); cel.style.background = vezes ? 'color-mix(in oklab,' + vcor(v.valencia) + ' ' + Math.round(Math.min(100, 30 + pc * 130)) + '%,var(--bg))' : 'var(--sup)'; cel.style.color = 'var(--ink)';
+    if (vezes) dica(cel, t + ' · ' + dataCurta(x.c.asl.consulta.data), [Math.round(pc * 100) + '% das vezes de fala', 'valência ' + v.valencia + ' (' + ANC.val(v.valencia) + ')']); mat.append(cel); }); });
+  return h('div', null,
+    cabeca('Ao longo das consultas', 'Como a fala muda de uma consulta para outra', 'Cada quadro usa a escala inteira da medida, para a mudança aparecer no tamanho real. O ponto em ametista é a consulta escolhida; toque num ponto para abrir outra.'),
+    bloco('', h('h2', null, 'Quanto cada tema ocupa'), h('p', 'obs', 'Parte das vezes de fala em cada tema, com a cor da valência do tema naquela consulta.'), h('div', { style: 'overflow-x:auto' }, mat)),
+    h('div', 'mults', series.map(mult).filter(Boolean)),
+    bloco('', h('h2', null, 'O que mais chamou atenção em cada consulta'), cs.map((x, i) => h('div', 'lin', { style: 'grid-template-columns:6em minmax(0,1fr)' }, h('b', 'num', rot[i]), h('ul', { style: 'margin:0;padding-left:18px' }, L(x.c.asl.sintese.achados).map((t) => h('li', null, t)))))));
+}
+
+/* ======================= navegação ======================= */
+const VISTAS = { visao: vVisao, percurso: vPercurso, afeto: vAfeto, dominio: vDominio, referenciais: vReferenciais, 'ao-longo': vAoLongo };
+function lerHash() {
+  const hs = (location.hash || '').slice(1);
+  if (hs.startsWith('dominio-')) { E.vista = 'dominio'; E.dom = hs.slice(8).replace(/-/g, '_'); }
+  else if (hs.startsWith('referencial-')) { E.vista = 'referenciais'; E.ref = hs.slice(12).replace(/-/g, '_'); }
+  else if (VISTAS[hs]) { E.vista = hs; if (hs === 'referenciais') E.ref = null; }
+}
+function irPara(v, sub) {
+  E.vista = v; if (v === 'dominio' && sub) E.dom = sub; if (v === 'referenciais') E.ref = sub || null;
+  const hs = v === 'dominio' ? 'dominio-' + E.dom.replace(/_/g, '-') : v === 'referenciais' && E.ref ? 'referencial-' + E.ref.replace(/_/g, '-') : v;
+  try { if (location.hash.slice(1) !== hs) history.pushState(null, '', '#' + hs); } catch (e) { /* sem histórico */ }
+  render(); scrollTo(0, 0); $('vista').focus({ preventScroll: true });
+}
+addEventListener('popstate', () => { lerHash(); render(); });
+addEventListener('hashchange', () => { lerHash(); render(); });
+$('trilho').querySelectorAll('.vb').forEach((b) => b.addEventListener('click', () => irPara(b.dataset.v)));
+function render() {
+  observados.forEach((f) => ro.unobserve(f)); observados.clear(); tip.hidden = true;
+  $('trilho').querySelectorAll('.vb').forEach((b) => b.setAttribute('aria-current', String(b.dataset.v === E.vista)));
+  const cons = $('consultas'); cons.replaceChildren();
+  if (E.dados) E.dados.consultas.forEach((c, i) => cons.append(h('button', { class: 'cons', type: 'button', 'aria-current': String(i === E.i), title: c.erro || '', onclick: () => { E.i = i; E.vez = null; guardaUrl(); render(); } }, 'Consulta ' + (i + 1), h('b', null, dataCurta((c.asl && c.asl.consulta && c.asl.consulta.data) || c.data || c.consulta)))));
+  const m = $('vista');
+  if (E.erro) { m.replaceChildren(h('p', 'aviso', E.erro)); return; }
+  if (!E.dados) { m.replaceChildren(h('p', 'obs', 'Carregando…')); return; }
+  if (!E.dados.consultas.length) { m.replaceChildren(cabeca(E.slug, 'Sem ASL nova', 'Este paciente ainda não tem a ASL no formato novo (patients/' + E.slug + '/<consulta>/asl/*.json).')); return; }
+  const c = E.dados.consultas[E.i];
+  const avisoEx = E.dados.exemplo ? h('p', 'aviso', 'Paciente, falas e números de exemplo, fictícios, no formato novo da ASL.') : null;
+  if (!c.asl && E.vista !== 'ao-longo') { m.replaceChildren(avisoEx || '', h('p', 'aviso', 'Esta consulta tem um arquivo de ASL que não pôde ser lido: ' + (c.erro || 'formato desconhecido') + '.')); return; }
+  try { m.replaceChildren(...[avisoEx, VISTAS[E.vista](c.asl)].filter(Boolean)); }
+  catch (e) { console.error(e); m.replaceChildren(h('p', 'aviso', 'Não foi possível desenhar esta vista: ' + (e.message || e))); }
+}
+const st = document.createElement('style'); st.textContent = '@keyframes flui{to{stroke-dashoffset:-46}}'; document.head.append(st);
+lerHash(); pacientes();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EDLP · Semiolex</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.8 2.4 20.4 19.2' fill='none' stroke='%236e3ead' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='12' rx='5.2' ry='8.6'/%3E%3Cpath d='M6.8 12h10.4'/%3E%3Cpath d='M4.3 15.6c-.9-2.3-.9-4.9 0-7.2'/%3E%3Cpath d='M3.1 9.4 4.3 8.2l1.3 1'/%3E%3Cpath d='M19.7 8.4c.9 2.3.9 4.9 0 7.2'/%3E%3Cpath d='M20.9 14.6l-1.2 1.2-1.3-1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/settler-extra.css?v=00533fae">
+<script src="/settler-wls.js?v=925079e7" defer></script>
+<style>
+/* VOICE trabalho do médico, calmo e denso: ver a consulta como um conjunto fixo de indicadores e entender de onde vem cada número
+   IDEA quatro conjuntos, três origens: o que o código mede, o que a ASL pontuou e o que o EDLP pontua, lado a lado na mesma régua
+   PICTURE em cada vista um desenho próprio: o fluxo das origens, réguas com a faixa habitual, a consulta tocável vez por vez, a tabela dos temas, as séries
+   COLOUR Filete: branco e zinco, ametista só para o que está escolhido; valência terracota ↔ azul com cinza no meio (validada para daltonismo)
+   TYPE as fontes do Semiolex (Commissioner nos títulos, Nunito Sans no texto, Lexend nos rótulos, Familjen Grotesk nos números)
+   LAYOUT trilho de vistas à esquerda no computador e barra embaixo no celular; uma vista por tela, nada corrido */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121214);--sup:light-dark(#fafafa,#1a1a1d);--sup2:light-dark(#f4f4f5,#232327);
+--ink:light-dark(#18181b,#f4f4f5);--ink2:light-dark(#52525b,#a1a1aa);--ink3:light-dark(#71717a,#8b8b94);
+--line:light-dark(#e4e4e7,#2b2b30);--line2:light-dark(#d4d4d8,#3f3f46);
+--ac:light-dark(#6e3ead,#a98be0);--ac2:light-dark(#f2eef9,#2a2236);--ac3:light-dark(#c7b8e5,#56437a);
+--neg:light-dark(#b24f37,#e0775e);--pos:light-dark(#2f6fd6,#5b93ee);--mid:light-dark(#d4d4d8,#52525b);
+--f-tit:var(--font-serif,"Commissioner"),ui-sans-serif,system-ui,sans-serif;--f-txt:var(--font-body,"Nunito Sans"),ui-sans-serif,system-ui,sans-serif;
+--f-rot:"Lexend",ui-sans-serif,system-ui,sans-serif;--f-num:var(--font-mono,"Familjen Grotesk"),ui-sans-serif,system-ui,sans-serif;
+--trilho:212px;--barra:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--f-txt);overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:300 clamp(30px,3.6vw,44px)/1.06 var(--f-tit);letter-spacing:-.04em}
+h2{font:300 clamp(24px,2.6vw,32px)/1.1 var(--f-tit);letter-spacing:-.035em}
+h3{font:500 17px/1.3 Mulish,var(--f-txt)}
+p{margin:0 0 10px;max-width:72ch}
+.rot{font:500 13px/1.3 var(--f-rot);color:var(--ink2)}
+.obs{font-size:14px;color:var(--ink2)}
+.num{font-family:var(--f-num);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fio{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;background:linear-gradient(90deg,transparent,var(--ac),var(--ac),transparent)}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));min-height:58px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:200 20px/1 var(--font-display,"Lexend"),sans-serif;letter-spacing:-.065em}
+.marca svg{width:22px;height:22px;color:var(--ac)}
+.pagina{font:500 13px var(--f-rot);color:var(--ac);background:var(--ac2);border-radius:6px;padding:4px 8px}
+.inicio{font:500 13px var(--f-rot);color:var(--ink2);text-decoration:none;padding:4px 2px;border-bottom:1px solid transparent}.inicio:hover{color:var(--ink);border-bottom-color:var(--line2)}.inicio:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sel{font:500 14px var(--f-rot);color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:0 30px 0 12px;height:40px;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat;max-width:220px}
+.consultas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 300px;padding:2px}
+.consultas::-webkit-scrollbar{display:none}
+.cons{flex:none;display:flex;align-items:baseline;gap:6px;border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:0 14px;height:40px;cursor:pointer;font:500 13px var(--f-rot);color:var(--ink2)}
+.cons b{font:500 13px var(--f-num);color:var(--ink)}
+.cons[aria-current=true]{border-color:var(--ac);background:var(--ac2);color:var(--ac)}
+.cons[aria-current=true] b{color:var(--ac)}
+/* corpo */
+.app{display:grid;grid-template-columns:var(--trilho) minmax(0,1fr);min-height:calc(100vh - 58px)}
+.trilho{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.vb{display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:0 12px;height:44px;cursor:pointer;color:var(--ink2);font:300 15px "League Spartan",var(--f-rot);text-align:left}
+.vb .ic{width:18px;height:18px;flex:none;display:grid;place-items:center}
+.vb .ic svg{width:18px;height:18px}
+.vb:hover{background:var(--sup2);color:var(--ink)}
+.vb[aria-current=true]{background:var(--ac2);color:var(--ac);font-weight:500}
+.vb:focus-visible,.cons:focus-visible,.bt:focus-visible,.chip:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.trilho .rodape{margin-top:auto;padding:8px 12px}
+.trilho .rodape a{color:var(--ink2);font:500 13px var(--f-rot);text-decoration:none;display:block;padding:6px 0}
+main{padding:clamp(20px,3vw,40px) clamp(16px,3.4vw,48px) 64px;max-width:1240px;width:100%;outline:none}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.cab .rot{margin-bottom:6px}
+.sub{color:var(--ink2);max-width:68ch;margin-top:8px}
+.bloco{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:clamp(16px,2.2vw,26px);margin-bottom:16px}
+.bloco.sup{background:var(--sup)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g12{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.tit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.bt{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--bg);border-radius:10px;padding:0 12px;min-height:36px;cursor:pointer;font:400 13px "Schibsted Grotesk",var(--f-rot);color:var(--ink)}
+.bt:hover{background:var(--sup2)}
+.bt.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bt.q{border-radius:999px;min-height:30px;padding:0 10px;color:var(--ink2)}
+.bt.q::before{content:"?";font:600 12px var(--f-rot);width:16px;height:16px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
+.leitura{font-size:18px;line-height:1.6;max-width:68ch}
+.perfil{font:300 clamp(20px,2vw,24px)/1.45 var(--f-tit);letter-spacing:-.02em;max-width:60ch;margin:0}
+.quotes{display:flex;flex-wrap:wrap;gap:6px}
+q.t{font-size:14px;background:var(--sup);border:1px solid var(--line);border-radius:8px;padding:4px 10px;quotes:"“" "”"}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--f-rot);border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
+.tag{display:inline-block;font:500 12.5px/1 var(--f-rot);border:1px solid var(--line2);border-radius:6px;padding:4px 6px;color:var(--ink2);white-space:nowrap}
+.camadas{display:grid;gap:14px}
+.camada h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.camada h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--ac)}
+/* estatísticas */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--bg);padding:14px 16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;border:0;text-align:left}
+.stat:hover{background:var(--sup)}
+.stat b{font:400 30px/1 var(--f-num);letter-spacing:-.04em}
+.stat b small{font-size:15px;color:var(--ink2);margin-left:2px}
+.stat .rot{color:var(--ink2)}
+.stat .sig{font-size:14px;color:var(--ink)}
+.achados{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.achado{border-top:2px solid var(--ink);padding-top:10px;font-size:15px}
+/* escalas */
+.trk{position:relative;height:26px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:var(--line2);border-radius:2px}
+.trk i{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bg)}
+.trk i.o{background:var(--bg);border:2px solid var(--ink)}
+.trk u{position:absolute;top:8px;height:10px;border-radius:5px;background:color-mix(in oklab,var(--ac) 26%,transparent)}
+.ancoras{display:grid;font:400 12.5px/1.25 var(--f-num);color:var(--ink3);margin-top:2px}
+.ancoras span{text-align:center}.ancoras span:first-child{text-align:left}.ancoras span:last-child{text-align:right}
+.medida{display:grid;gap:4px}
+.medida .val{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.medida .val b{font:400 28px/1 var(--f-num);letter-spacing:-.04em}
+/* linhas */
+.lin{display:grid;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lin:first-child{border-top:0}
+.barra{height:10px;border-radius:0 5px 5px 0;background:var(--ink)}
+.pips{display:inline-flex;gap:4px}.pips i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink2)}.pips i.on{background:var(--ink);border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.seg i{height:12px;border-radius:3px;background:var(--sup2)}.seg i.on{background:var(--ink)}
+/* figura */
+.fig{position:relative;width:100%}
+.fig>svg{display:block;width:100%;height:100%;overflow:visible}
+svg text{font:500 13px var(--f-rot);fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text.t{fill:var(--ink)}svg text.n{font-family:var(--f-num)}
+.lado{position:absolute;font:500 13px/1.2 var(--f-rot);color:var(--ink);text-align:center;padding:0 2px;pointer-events:none}
+/* agora (percurso) */
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+input[type=range]{flex:1 1 220px;accent-color:var(--ac);height:36px}
+.agora-lugar{position:sticky;top:66px;z-index:3;margin-bottom:12px}
+.perc{display:flex;flex-direction:column}
+@media (max-width:639px){.perc .agora-lugar{top:auto;bottom:calc(var(--barra) + 8px);order:3;margin:12px 0 0}.perc .fig{order:2}.perc .agora{max-height:30vh;overflow:auto;padding:10px 12px;font-size:14px}.perc .agora h3{font-size:15px}.perc .legd{order:4}.perc details{order:5}.agora{min-height:0}}
+.agora{min-height:96px;box-shadow:0 6px 20px rgb(0 0 0/.06);border:1px solid var(--ac3);background:var(--ac2);border-radius:14px;padding:14px 16px}
+.agora .q{margin-top:6px}
+.agora h3 .num{color:var(--ac)}
+/* domínios */
+.doms{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.domb{flex:none;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:150px}
+.domb b{display:block;font:500 15px Mulish,var(--f-txt)}
+.domb span{font-size:13px;color:var(--ink2)}
+.domb[aria-current=true]{border-color:var(--ac);background:var(--ac2)}
+.domb[aria-current=true] b{color:var(--ac)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ladder>div{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:96px;background:var(--sup)}
+.ladder>div>b{display:block;font:500 13px var(--f-rot);color:var(--ink2);margin-bottom:8px}
+.ladder .ato{font:500 15px Mulish,var(--f-txt);padding:2px 0;cursor:help}
+.ponte{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ponte:first-child{border-top:0}
+.ponte .o,.ponte .d{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;text-align:center;font:500 14px var(--f-rot)}
+.ponte .d{border-color:var(--ac3);background:var(--ac2);color:var(--ac)}
+.ponte .s{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+.dic dt{font:500 17px Mulish,var(--f-txt)}.dic dd{margin:2px 0 12px;color:var(--ink2)}
+.colunas3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.colunas3>div{border-top:2px solid var(--ink);padding-top:8px}
+.colunas3 ul{margin:6px 0 0;padding-left:18px}
+.potencia{display:flex;align-items:center;gap:12px}
+.potencia .seta{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--sup2);font:400 28px var(--f-num)}
+.navdom{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+/* referenciais */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.refc{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px}
+.refc:hover{border-color:var(--line2);background:var(--sup)}
+.refc h3{font-size:19px}
+.item{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item .cabi{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.item .cabi b{font:500 17px Mulish,var(--f-txt)}
+.item .k{font:500 12.5px var(--f-rot);color:var(--ac);margin-right:6px}
+.vazio{color:var(--ink3);font-style:italic}
+/* folha de explicação e dica */
+.veu{position:fixed;inset:0;background:rgb(0 0 0/.28);z-index:40}
+.folha{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);border-left:1px solid var(--line2);box-shadow:0 16px 48px rgb(0 0 0/.18);padding:24px;overflow:auto}
+.folha h2{margin:8px 0 12px}
+.folha .anc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:15px}
+.folha .anc b{font-family:var(--f-num);font-weight:500}
+.folha .fonte{font-size:14px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.tip{position:fixed;z-index:50;pointer-events:none;max-width:320px;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:0 10px 30px rgb(0 0 0/.14)}
+.tip b{display:block;font:500 13px var(--f-rot);color:var(--ink2);margin-bottom:4px}
+.aviso{border:1px dashed var(--line2);border-radius:12px;padding:12px 14px;color:var(--ink2);font-size:14px;margin-bottom:16px}
+.matriz{display:grid;gap:4px}
+.matriz .c{border-radius:6px;min-height:36px;display:flex;align-items:center;padding:0 8px;font:500 13px var(--f-num)}
+.legd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink2);margin-top:8px}
+.legd i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.cont{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto minmax(0,1.1fr)}
+.ret{grid-template-columns:minmax(0,1fr) auto minmax(0,2fr)}
+.mults{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mult{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.mult .fig{height:120px}
+@media (max-width:1100px){.g12{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  :root{--trilho:0px}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .trilho{position:fixed;top:auto;bottom:0;left:0;right:0;height:calc(var(--barra) + env(safe-area-inset-bottom));z-index:25;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);
+    background:color-mix(in oklab,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:4px 4px env(safe-area-inset-bottom)}
+  .trilho .rodape{display:none}
+  .vb{flex-direction:column;gap:2px;height:auto;padding:6px 4px;font-size:12px;flex:1;justify-content:center}
+  .vb .ic svg{width:20px;height:20px}
+  main{padding-bottom:calc(var(--barra) + 40px)}
+  .g2,.g3,.colunas3{grid-template-columns:minmax(0,1fr)}
+  .topo{gap:8px}.consultas{flex-basis:100%;order:3}
+}
+@media (max-width:600px){.ret{grid-template-columns:minmax(0,1fr) auto}.ret .oqm{grid-column:1/-1;margin-top:-6px}.cont{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.cont .onde{grid-column:1/-1;margin-top:-6px}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.leitura{font-size:17px}.sel{max-width:150px}.marca span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- EDLP: origem de cada número (validada: claro e escuro passam nas seis checagens) ---- */
+:root{--o-calc:light-dark(#00897b,#1fae98);--o-asl:light-dark(#b07d00,#b8870f);--o-pont:light-dark(#d6457f,#e86a9b)}
+.orig{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 var(--f-rot);color:var(--ink2);white-space:nowrap}
+.orig i{font-style:normal;font-size:11px;line-height:1}
+.orig.calc i{color:var(--o-calc)}.orig.asl i{color:var(--o-asl)}.orig.pont i{color:var(--o-pont)}
+.idt{font:500 12.5px/1 var(--f-num);color:var(--ink2);border:1px solid var(--line2);border-radius:6px;padding:4px 6px;letter-spacing:0}
+.inds{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.ind{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ind .cabi{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ind .cabi h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ind .linha2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ind .grande{font:400 32px/1 var(--f-num);letter-spacing:-.04em}
+.ind .grande small{font-size:15px;color:var(--ink2);margin-left:4px}
+.ind.largo{grid-column:1/-1}
+.sit{display:inline-flex;align-items:center;gap:4px;font:500 12.5px/1 var(--f-rot);border-radius:999px;padding:5px 9px;background:var(--sup2);color:var(--ink2)}
+.sit.fora{background:var(--ac2);color:var(--ac)}
+.conjs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.conj{border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:18px 20px;display:flex;flex-direction:column;gap:12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.conj:hover{border-color:var(--line2);background:var(--sup)}
+.conj:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.conj h2{font-size:24px}
+.conj .olha{color:var(--ink2);font-size:14.5px;margin:2px 0 0}
+.conj .resumo{font-size:15px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.mini{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.mini:first-child{border-top:0}
+.mini .nm{font-size:14px;color:var(--ink)}
+.mini .vl{font:500 15px var(--f-num);text-align:right;min-width:4.2em}
+.mtrk{position:relative;height:16px}
+.mtrk::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px;background:var(--line2)}
+.mtrk u{position:absolute;top:3px;height:10px;border-radius:5px;background:color-mix(in oklab,var(--ink) 12%,transparent)}
+.mtrk i{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;font-style:normal;font-size:12px;line-height:12px;text-align:center}
+.mtrk i.calc{color:var(--o-calc)}.mtrk i.asl{color:var(--o-asl)}.mtrk i.pont{color:var(--o-pont)}
+.mtrk i.pt{border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.hbar .b{height:10px;border-radius:0 5px 5px 0;background:var(--ink);transform-origin:left center}
+.hbar .b.neg{background:var(--neg)}.hbar .b.pos{background:var(--pos)}.hbar .b.leve{background:color-mix(in oklab,var(--ink) 35%,var(--bg))}
+.hbar b{font:500 14px var(--f-num);min-width:3.2em;text-align:right}
+.pilha{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px;background:var(--bg)}
+.pilha span{display:block;height:100%;transform-origin:left center}
+.cresce{animation:cresce .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cresce{from{transform:scaleX(0)}}
+.surge{animation:surge .5s ease both}
+@keyframes surge{from{opacity:0;transform:translateY(6px)}}
+.ccrt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ccrt3>div>b{display:block;font:500 13px var(--f-rot);color:var(--ink2);margin-bottom:6px}
+.ep{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.ep:first-child{border-top:0}
+.ep .s{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.ep .s.positivo{background:var(--pos)}.ep .s.negativo{background:var(--neg)}.ep .s.nulo{background:var(--mid)}
+.refl{display:grid;gap:10px}
+.rel{display:inline-block;font:500 12.5px/1 var(--f-rot);border-radius:6px;padding:5px 8px;border:1px solid var(--line2)}
+.rel.sustenta{background:var(--sup2);color:var(--ink)}
+.rel.matiza{border-style:dashed;color:var(--ink2)}
+.rel.contradiz{background:var(--ac2);border-color:var(--ac3);color:var(--ac)}
+.lnk{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.lnk:hover{text-decoration-color:var(--ac);color:var(--ac)}
+.lista{margin:0;padding-left:18px}.lista li{margin:4px 0}
+.fluxo-txt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fluxo-txt>div{border-top:3px solid var(--ink);padding-top:8px}
+.fluxo-txt>div.calc{border-color:var(--o-calc)}.fluxo-txt>div.asl{border-color:var(--o-asl)}.fluxo-txt>div.pont{border-color:var(--o-pont)}
+.tabela{width:100%;border-collapse:collapse;font-size:14.5px}
+.tabela th{font:500 13px var(--f-rot);color:var(--ink2);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2)}
+.tabela td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tabela td.c{font:500 13px var(--f-num);border-radius:6px;text-align:center;border:2px solid var(--bg)}
+.hach{background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in oklab,var(--ink) 14%,transparent) 5px 6px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.tabs .domb{min-width:170px}
+.fluxlink{fill:none;stroke-width:1.6;stroke-dasharray:6 8;animation:flui 2.4s linear infinite;opacity:.75}
+.fluxlink.apaga{opacity:.12}
+.fluxlink.acende{opacity:1;stroke-width:2.6}
+@media (max-width:900px){.conjs{grid-template-columns:minmax(0,1fr)}.fluxo-txt{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.inds{grid-template-columns:minmax(0,1fr)}.ccrt3{grid-template-columns:minmax(0,1fr)}.ind{padding:14px}.mini{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) auto}}
+.mtrk i.ref{width:2px;height:14px;margin-left:-1px;top:1px;background:var(--ink2);border-radius:1px}
+</style>
+</head>
+<body>
+<div class="fio" aria-hidden="true"></div>
+<header class="topo">
+  <a class="marca" href="/" title="Painel"><svg viewBox="1.8 2.4 20.4 19.2" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5.2" ry="8.6"/><path d="M6.8 12h10.4"/><path d="M4.3 15.6c-.9-2.3-.9-4.9 0-7.2"/><path d="M3.1 9.4 4.3 8.2l1.3 1"/><path d="M19.7 8.4c.9 2.3.9 4.9 0 7.2"/><path d="M20.9 14.6l-1.2 1.2-1.3-1"/></svg><span>Semiolex</span></a>
+  <span class="pagina">EDLP</span>
+  <a class="inicio" id="ir-inicio" href="/wls" title="Início do paciente: leitura do caso, consultas e páginas">Início</a>
+  <select class="sel" id="paciente" aria-label="Paciente"></select>
+  <div class="consultas" id="consultas" role="group" aria-label="Consulta"></div>
+  <button class="bt-icones" type="button" data-icone="config" aria-label="Trocar os ícones (Nucleo UI ou Solar)" title="Trocar os ícones (Nucleo UI ou Solar)"></button>
+</header>
+<div class="app">
+  <nav class="trilho" id="trilho" aria-label="Vistas">
+    <button class="vb" data-v="visao"><span class="ic" data-icone="visao"></span>Visão</button>
+    <button class="vb" data-v="origem"><span class="ic" data-icone="fluxos"></span>De onde vem</button>
+    <button class="vb" data-v="conjunto"><span class="ic" data-icone="dimensional"></span>Conjuntos</button>
+    <button class="vb" data-v="linha"><span class="ic" data-icone="caminhos"></span>Linha</button>
+    <button class="vb" data-v="temas"><span class="ic" data-icone="clusters"></span>Temas</button>
+    <button class="vb" data-v="ao-longo"><span class="ic" data-icone="evolucao"></span>Ao longo</button>
+    <div class="rodape"><a href="/asl" id="ir-asl">ASL desta consulta</a><a href="/">Painel ASL · VDLP · GEM</a><a href="/grafo">Grafo em movimento</a></div>
+  </nav>
+  <main id="vista" tabindex="-1"><p class="obs">Carregando…</p></main>
+</div>
+<div class="tip" id="tip" hidden></div>
+<div id="camada-folha" hidden><div class="veu" id="veu"></div><aside class="folha" role="dialog" aria-modal="true" aria-labelledby="folha-t" id="folha"></aside></div>
+<script>
+{
+/* ======================= utilidades (as mesmas da /asl) ======================= */
+const _rc = Element.prototype.replaceChildren; Element.prototype.replaceChildren = function (...k) { return _rc.apply(this, k.flat().filter((x) => x != null && x !== false && x !== '')); };
+const $ = (id) => document.getElementById(id);
+const atribui = (n, at) => { for (const [k, v] of Object.entries(at)) { if (v == null || v === false) continue; if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v); } };
+const ehAttr = (f) => f && typeof f === 'object' && !(f instanceof Node) && !Array.isArray(f);
+const h = (tag, at, ...filhos) => {
+  const n = document.createElement(tag);
+  if (typeof at === 'string') n.className = at; else if (ehAttr(at)) atribui(n, at); else if (at != null) filhos.unshift(at);
+  for (const f of filhos.flat()) { if (f == null || f === false || f === '') continue; if (ehAttr(f)) atribui(n, f); else n.append(f instanceof Node ? f : document.createTextNode(String(f))); }
+  return n;
+};
+const NS = 'http://www.w3.org/2000/svg';
+const s = (tag, at, txt) => { const n = document.createElementNS(NS, tag); for (const k in at || {}) if (at[k] != null) n.setAttribute(k, at[k]); if (txt != null) n.textContent = txt; return n; };
+const L = (v) => (Array.isArray(v) ? v.filter((x) => x != null && x !== '') : []);
+const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+const fmt = (v, d = 0) => (v == null ? '—' : new Intl.NumberFormat('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v));
+const pct = (v) => (v == null ? '—' : fmt(v * 100) + '%');
+const dataCurta = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? m[3] + '/' + m[2] : (d || '—'); };
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const q = (t) => h('q', 't', t);
+const qv = (x) => (x && x.trecho ? h('q', { class: 't', title: x.vez != null ? 'vez ' + x.vez : '' }, x.trecho) : null);
+const quotes = (ts) => { const v = L(ts).map((x) => (typeof x === 'string' ? q(x) : qv(x))).filter(Boolean); return v.length ? h('div', 'quotes', v) : null; };
+const vcor = (v) => { const t = (v - 5) / 4, p = Math.round(Math.min(1, Math.abs(t)) * 100); return 'color-mix(in oklab,var(' + (t < 0 ? '--neg' : '--pos') + ') ' + p + '%,var(--mid))'; };
+const tip = $('tip');
+function dica(node, titulo, linhas) {
+  const mostra = (e) => { tip.replaceChildren(h('b', null, titulo), ...L([].concat(linhas)).map((l) => h('div', null, l))); tip.hidden = false;
+    const w = tip.offsetWidth, hh = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 16; if (x + w > innerWidth - 8) x = Math.max(8, e.clientX - w - 14); if (y + hh > innerHeight - 8) y = Math.max(8, e.clientY - hh - 16); tip.style.left = x + 'px'; tip.style.top = y + 'px'; };
+  node.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mostra(e); });
+  node.addEventListener('pointerleave', () => { tip.hidden = true; });
+  node.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { mostra(e); clearTimeout(dica.t); dica.t = setTimeout(() => { tip.hidden = true; }, 3200); } });
+  return node;
+}
+
+/* ======================= as três origens e os quatro conjuntos ======================= */
+const ORIG = {
+  calc: { nome: 'Calculado', g: '■', o: 'O código conta e mede na transcrição, sempre do mesmo jeito. Não depende da leitura do modelo.' },
+  asl: { nome: 'Da ASL', g: '◆', o: 'Nota que a ASL desta consulta já deu, copiada sem mudança. O EDLP não pontua de novo o que a ASL pontuou.' },
+  pont: { nome: 'Pontuado no EDLP', g: '●', o: 'Escala que exige ler a consulta e que a ASL não tem. O modelo dá a nota com o trecho e a vez de fala; a conta (soma, proporção, escore) é do código.' },
+};
+const origem = (k) => h('span', 'orig ' + k, h('i', { 'aria-hidden': 'true' }, ORIG[k].g), ORIG[k].nome);
+const CONJ = [
+  { k: 'afetivo', nome: 'Afetivo', olha: 'o que a pessoa sente, com que força e de que jeito o afeto aparece na fala', ids: ['AF1', 'AF2', 'AF3', 'AF4', 'AF5'] },
+  { k: 'cognitivo', nome: 'Cognitivo', olha: 'como a pessoa explica o que acontece, quão rígido é o pensamento e para que tempo ele aponta', ids: ['CG1', 'CG2', 'CG3', 'CG4', 'CG5', 'CG6'] },
+  { k: 'linguistico', nome: 'Linguístico', olha: 'a forma da fala: quanto, com que variedade, com que ligação entre as ideias', ids: ['LG1', 'LG2', 'LG3', 'LG4', 'LG5', 'LG6', 'LG7'] },
+  { k: 'referencial_relacional_metalinguistico', nome: 'Referencial, relacional e metalinguístico', curto: 'Referencial e relacional', olha: 'de quem e de que a pessoa fala, como as relações se repetem e o que ela percebe da própria mente e da própria fala', ids: ['RR1', 'RR2', 'RR3', 'RR4', 'RR5', 'RR6', 'RR7', 'RR8', 'RR9'] },
+];
+const CONJ_DE = Object.fromEntries(CONJ.flatMap((c) => c.ids.map((i) => [i, c.k])));
+
+/* ======================= o que cada indicador é (texto fixo, do documento do EDLP) ======================= */
+const IND = {
+  AF1: { t: 'Valência, ativação e dominância', o: ['asl'], e: 'Três notas que a ASL deu à consulta e a cada tema: quão agradável é o tom (valência), quão agitado (ativação) e quanto a pessoa se sente no controle (dominância).', c: 'Pontuado pelo modelo na ASL, lendo a consulta inteira, com as âncoras do SAM.', x: '1 a 9; 5 é o meio.', r: 'Bradley e Lang (1994), SAM; modelo circumplexo de Russell (1980).' },
+  AF2: { t: 'Valência e ativação das palavras', o: ['calc'], e: 'A média de valência e de ativação das palavras que a pessoa usou, segundo como brasileiros julgaram essas palavras. Não depende da leitura do modelo, por isso serve para conferir AF1.', c: 'Cada palavra do paciente que está nas normas recebe a nota publicada; tira-se a média e informa-se a cobertura (a parte das palavras que está nas normas).', x: '1 a 9; cobertura de 0 a 100%.', r: 'ANEW-Br: 1.046 palavras, 755 universitários (Kristensen et al., 2011); 908 palavras (Oliveira, Janczura e Castilho, 2013). Não lê negação: "não estou triste" conta "triste".' },
+  AF3: { t: 'Palavras de emoção', o: ['calc'], e: 'Quantas palavras de emoção positiva e negativa a pessoa usa a cada mil palavras.', c: 'Contagem pelas categorias de emoção positiva e negativa do LIWC 2015 em português.', x: 'Por mil palavras.', r: 'Dicionário de Carvalho et al. (pedido aos autores). Meta-análise: pessoas com depressão usam mais palavras negativas (d = 0,72) e menos positivas (d = −0,38) (Tølbøll, 2019).' },
+  AF4: { t: 'Ansiedade e hostilidade', o: ['pont', 'calc'], e: 'O conteúdo de ansiedade (de morte, de mutilação, de separação, de culpa, de vergonha, difusa) e de hostilidade (para fora, para dentro, ambivalente) no que a pessoa conta.', c: 'O modelo marca cada referência com o peso do manual (maior quando envolve a própria pessoa). O código calcula o escore de cada escala: √(100 × soma dos pesos ÷ palavras + 0,5).', x: 'A partir de 0,71, que é o escore sem nenhuma referência.', r: 'Gottschalk e Gleser (1969). As normas são de amostras de cinco minutos; numa consulta inteira, a comparação vale com a própria pessoa.' },
+  AF5: { t: 'Emoção e abstração (ciclos terapêuticos)', o: ['calc'], e: 'Quanto da fala está em cada padrão: Relaxamento (pouca emoção e pouca abstração), Experiência (emoção sem abstração), Reflexão (abstração sem emoção) e Conexão (as duas juntas).', c: 'Dicionários de tom emocional e de abstração aplicados em blocos de palavras; cada bloco é classificado pelo que fica acima ou abaixo da média da própria consulta.', x: 'Parte da fala, de 0 a 100%, e número de blocos de Conexão.', r: 'Mergenthaler (1996); versão brasileira (Cassel et al., 2015). A Conexão aparece nos momentos significativos e em maior proporção no caso bem-sucedido (Yoshida e Mergenthaler, 2011).' },
+  CG1: { t: 'Estilo explicativo', o: ['asl'], e: 'Como a pessoa explica o que dá errado: se a causa está nela, se vai durar e se vale para tudo.', c: 'A ASL pontua cada explicação (CAVE) de 1 a 7 nas três dimensões. Aqui entra a média das explicações de acontecimentos ruins, quando há pelo menos quatro.', x: '1 a 7 em cada dimensão.', r: 'CAVE (Peterson, Luborsky e Seligman, 1983). Explicar o ruim como interno, estável e global é o fator de vulnerabilidade descrito para depressão (Peterson e Seligman, 1984).' },
+  CG2: { t: 'Complexidade integrativa', o: ['asl'], e: 'Quantas perspectivas a pessoa reconhece sobre uma questão e se as junta numa visão só.', c: 'Pontuado na ASL: a nota mais comum e a mais alta da consulta.', x: '1 (uma perspectiva) a 7 (integra num quadro amplo).', r: 'Suedfeld e Tetlock (1977); manual de Baker-Brown et al. (1992).' },
+  CG3: { t: 'Palavras absolutistas', o: ['calc'], e: 'Palavras de tudo ou nada: sempre, nunca, tudo, nada, totalmente, completamente.', c: 'Contagem pela lista de absolutistas, por mil palavras, na consulta e em cada tema.', x: 'Por mil palavras.', r: 'Al-Mosaiwi e Johnstone (2018): fóruns de ansiedade, depressão e ideação suicida tiveram mais absolutistas que os de controle; a lista em português precisa ser traduzida e testada.' },
+  CG4: { t: 'Distorções cognitivas', o: ['calc'], e: 'Expressões típicas de distorções cognitivas: catastrofização, tudo ou nada, personalização, leitura mental, rotulação e outras.', c: 'Contagem de expressões (n-gramas) por tipo, por mil palavras.', x: 'Por mil palavras.', r: 'Bathina et al. (2021): 241 expressões em 12 tipos; aplicadas a 552 transcrições de terapia em 2024 (Cognitive Therapy and Research). A lista em português precisa ser construída.' },
+  CG5: { t: 'Tempo e distância temporal', o: ['calc'], e: 'Em que tempo a pessoa fala (passado, presente, futuro) e quanto a fala se afasta do agora.', c: 'Tempo dos verbos pela morfologia. A distância temporal é a parte dos verbos fora do presente.', x: 'Proporções de 0 a 1.', r: 'Nook et al. (2017; 2022): em 6.229 clientes de terapia por texto, menos distância acompanhou mais sintomas.' },
+  CG6: { t: 'Causa e compreensão', o: ['calc'], e: 'Palavras de causa ("porque", "por isso") e de compreensão ("perceber", "entender").', c: 'Categorias do LIWC 2015 em português, por mil palavras.', x: 'Por mil palavras.', r: 'Pennebaker (1997): na escrita expressiva, quem aumentou causa e compreensão ao longo dos textos melhorou mais.' },
+  LG1: { t: 'Volume', o: ['calc'], e: 'Quanto a pessoa fala.', c: 'Palavras do paciente, vezes de fala e média de palavras por vez.', x: 'Contagens.', r: 'Descritivo. Serve para ler os outros: muitos indicadores mudam com a quantidade de fala.' },
+  LG2: { t: 'Diversidade lexical', o: ['calc'], e: 'Quantas palavras diferentes a pessoa usa, sem o efeito do tamanho da fala.', c: 'MATTR: a proporção de palavras diferentes em janelas de 50 palavras que andam uma palavra por vez; a média de todas as janelas.', x: '0 a 1.', r: 'Covington e McFall (2010). A razão simples entre palavras diferentes e total cai quanto maior a fala; a MATTR não depende do tamanho.' },
+  LG3: { t: 'Conectividade do grafo da fala', o: ['calc'], e: 'A fala vira um grafo: cada palavra é um ponto e cada passagem de uma palavra para a seguinte é uma seta. Fala que volta às mesmas palavras forma ciclos e fica mais conectada; fala desligada fica parecida com palavras embaralhadas.', c: 'Em janelas de 100 palavras: número de setas, maior componente conectado (LCC), maior componente fortemente conectado (LSC) e o LSC comparado ao de 1.000 versões com as mesmas palavras embaralhadas (LSCz). Média das janelas.', x: 'LSCz em desvios-padrão: 0 é igual ao embaralhado; abaixo de 0, menos conexão que o acaso.', r: 'Mota et al. (2012; 2017). Os estudos usaram relatos curtos; numa consulta, a comparação vale com a própria pessoa.' },
+  LG4: { t: 'Coerência semântica', o: ['calc'], e: 'Quanto o sentido de uma fala continua na seguinte.', c: 'Cada fala vira um vetor de significado (embedding) e mede-se a semelhança (cosseno) entre falas seguidas: média, mínima e variância.', x: 'Cosseno de −1 a 1.', r: 'Bedi et al. (2015); Corcoran et al. (2018); em português, Argolo et al. (2024). O valor depende do modelo de embedding: escolhe-se um e ele não muda mais.' },
+  LG5: { t: 'Complexidade sintática', o: ['calc'], e: 'O tamanho e o encaixe das frases.', c: 'Métricas do NILC-Metrix: palavras por oração, orações por sentença, palavras antes do verbo principal, subordinação.', x: 'Contagens e proporções.', r: 'Leal et al. (2024). A divisão em sentenças depende da pontuação do transcritor; as métricas por oração sofrem menos com isso.' },
+  LG6: { t: 'Fenômenos da TLC', o: ['asl'], e: 'Fenômenos de pensamento, linguagem e comunicação (descarrilamento, tangencialidade, perseveração e outros).', c: 'Pontuado na ASL: os fenômenos presentes e a gravidade de cada um.', x: '0 ao máximo do item (3 ou 4).', r: 'Andreasen (1979; 1986). Nota 1 aparece também na fala comum, com cansaço ou emoção.' },
+  LG7: { t: 'Disfluências', o: ['asl', 'calc'], e: 'Hesitações, repetições, falsos começos.', c: 'A frequência vem da ASL; falsos começos e repetições por cem palavras são contados quando o transcritor os mantém.', x: 'Rara, ocasional, frequente; por cem palavras.', r: 'Castro et al. (2014). Muitos transcritores automáticos limpam as disfluências: é preciso conferir o que a transcrição mantém antes de contar.' },
+  RR1: { t: 'Atividade referencial', o: ['asl'], e: 'Quanto a pessoa conta um episódio de forma concreta, específica, clara e com imagem, como quem está lá.', c: 'Pontuado na ASL, episódio por episódio; a média das quatro escalas.', x: '0 a 10.', r: 'Bucci (1997). A versão por computador acompanhou os detalhes da memória episódica com efeitos grandes (Maskit et al., 2021).' },
+  RR2: { t: 'Concretude das palavras', o: ['calc'], e: 'Quão concretas são as palavras que a pessoa usa.', c: 'Média das normas brasileiras de concretude das palavras do paciente que estão nas normas, com a cobertura.', x: '1 a 7.', r: 'Janczura et al. (2007), 909 palavras. Mede uma das quatro escalas da atividade referencial só pelas palavras; serve para conferir RR1.' },
+  RR3: { t: 'Pessoa gramatical', o: ['calc', 'pont'], e: 'De quem a pessoa fala: de si (eu), de um nós, de um você, de outros.', c: 'Por mil palavras, contando o sujeito oculto pela forma do verbo ("fui", "tô cansada"). O modelo separa o "você" genérico do "você" dirigido ao médico.', x: 'Ocorrências por mil palavras.', r: '"Eu" e depressão: r = 0,13 em 21 estudos (Edwards e Holtzman, 2017), efeito que se explica mais pela emocionalidade negativa geral (Tackman et al., 2019). "Nós" acompanhou melhor funcionamento (Karan et al., 2019). O "você" genérico aparece quando a pessoa tira sentido de uma experiência ruim (Orvell et al., 2017).' },
+  RR4: { t: 'Distância social', o: ['calc'], e: 'Quanto a fala sai do "eu" para os outros. Junto com a distância temporal (CG5), forma a distância linguística.', c: '(nós + você + ele, ela, eles) ÷ (esses mesmos + eu).', x: '0 a 1.', r: 'Nook et al. (2017; 2022).' },
+  RR5: { t: 'Tema relacional central (CCRT)', o: ['pont', 'calc'], e: 'O desenho que se repete nas relações: o que a pessoa quer do outro (desejo), como o outro responde e como ela responde a isso.', c: 'O modelo acha os episódios relacionais e dá a cada componente a categoria-padrão agrupada e o sinal. O código calcula a penetrância: a parte dos episódios em que cada categoria aparece.', x: 'Proporção de episódios, de 0 a 1.', r: 'Luborsky e Crits-Christoph (1998). Concordância entre juízes de kappa 0,70 entre juízes experientes. Uma consulta tem poucos episódios: o tema se firma somando consultas.' },
+  RR6: { t: 'Pessoas na fala', o: ['calc', 'asl'], e: 'Quem aparece na fala e quantas vezes.', c: 'Menções contadas pelo código; o tom de cada relação vem dos temas da ASL.', x: 'Contagens.', r: 'Descritivo. É a lista de pessoas que o grafo de estado mental vai usar.' },
+  RR7: { t: 'Função reflexiva', o: ['asl'], e: 'A capacidade de pensar os próprios estados mentais e os dos outros e de ligá-los ao que acontece.', c: 'Pontuado na ASL: nota típica e máxima.', x: '−1 a 9.', r: 'Fonagy et al. (1998). A versão por computador correlacionou 0,57 com juízes em transtorno borderline (Fertuck et al., 2012) e, em 540 sessões, a nota do início previu o funcionamento no fim (Boldrini et al., 2018).' },
+  RR8: { t: 'Metacognição (MAS-A)', o: ['pont', 'calc'], e: 'Quatro capacidades: pensar a própria mente (autorreflexividade), a mente do outro, perceber que o outro não gira em torno de si (descentração) e usar isso para lidar com os problemas (domínio).', c: 'O modelo pontua cada subescala pelos níveis do manual, com o trecho; o código soma o total.', x: 'Autorreflexividade 0–9, mente do outro 0–7, descentração 0–3, domínio 0–9; total 0–28.', r: 'Semerari et al. (2003); Lysaker et al. (2005). Adultos neurotípicos: total médio 15,75 (DP 4,48); pessoas com psicose: 11,28 (DP 3,84). Mudança confiável no total: a partir de 7 pontos.' },
+  RR9: { t: 'Fala sobre a própria fala', o: ['pont'], e: 'Autocorreções e comentários sobre o que se diz ("não sei se tô explicando", "quer dizer").', c: 'O modelo lista cada uma com a vez de fala.', x: 'Contagem.', r: 'Descritivo, sem validação própria. Fica como contexto da função reflexiva e da metacognição.' },
+};
+const EXTRA = {
+  origens: { t: 'De onde vem cada número', e: 'Cada indicador tem uma de três origens, e a origem decide quem faz o quê. Assim cada número pode ser conferido pela própria origem, e duas origens que medem coisas próximas podem ser comparadas.', a: Object.entries(ORIG).map(([k, o]) => [o.g + ' ' + o.nome, o.o]), r: 'Documento EDLP, seção "De onde vem cada número".' },
+  serie: { t: 'Dentro ou fora da variação habitual', e: 'A partir da terceira consulta, cada indicador tem linha de base: a média e o desvio das consultas anteriores da própria pessoa. O valor de agora fica dentro quando está a até 2 desvios da média.', a: [['dentro', 'na faixa das consultas anteriores'], ['acima / abaixo', 'fora dessa faixa']], r: 'Com duas consultas anteriores o desvio ainda é instável. Mudança confiável só onde o erro de medida é conhecido (MAS-A): Jacobson e Truax (1991).' },
+  linha: { t: 'A consulta vez por vez', e: 'Cada coluna é uma vez de fala do paciente. A faixa de cima mostra o tema de cada vez, com a cor da valência do tema na ASL. Embaixo, onde apareceu cada coisa que o EDLP marcou.', a: [['Ansiedade, hostilidade', 'referências de Gottschalk-Gleser; o tamanho é o peso'], ['Episódios', 'episódios relacionais do CCRT; a cor é o sinal da resposta do outro'], ['Conexão', 'blocos em que emoção e abstração aparecem juntas'], ['"Você"', '"você" genérico'], ['Sobre a fala', 'autocorreções e comentários'], ['Metacognição', 'trechos que sustentam a MAS-A'], ['TLC', 'fenômenos da TLC (da ASL)']], r: 'Vez de fala: o número da fala do paciente na transcrição numerada.' },
+  temas: { t: 'Os indicadores por tema', e: 'O código calcula alguns indicadores dentro de cada tema da ASL. Uma queda num tema só diz algo sobre aquele tema.', a: [['tracejado', 'tema com menos de 300 palavras: valor instável']], r: 'Documento EDLP, seção "Comparar consultas".' },
+};
+
+/* folha lateral */
+function folhaAbre(filhos) { const f = $('folha'); f.replaceChildren(h('div', 'tit', h('span', 'rot', 'Como ler'), h('button', { class: 'bt', type: 'button', onclick: fechaFolha }, 'Fechar')), ...filhos); $('camada-folha').hidden = false; f.querySelector('button').focus(); }
+function folha(chave) {
+  const i = IND[chave];
+  if (i) return folhaAbre([h('p', 'rot', chave + ' · ' + (CONJ.find((c) => c.k === CONJ_DE[chave]) || {}).nome), h('h2', { id: 'folha-t' }, i.t), h('div', { style: 'display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px' }, i.o.map(origem)),
+    h('p', null, i.e), h('div', 'anc', h('b', null, 'Como se calcula'), h('span', null, i.c), h('b', null, 'Escala'), h('span', null, i.x)), h('p', 'fonte', i.r)]);
+  const e = EXTRA[chave]; if (!e) return;
+  folhaAbre([h('h2', { id: 'folha-t' }, e.t), h('p', null, e.e), e.a ? h('div', 'anc', e.a.flatMap(([a, b]) => [h('b', null, a), h('span', null, b)])) : null, h('p', 'fonte', e.r)]);
+}
+function fechaFolha() { $('camada-folha').hidden = true; }
+$('veu').onclick = fechaFolha;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') fechaFolha(); });
+const comoLer = (chave) => h('button', { class: 'bt q', type: 'button', onclick: () => folha(chave), 'aria-label': 'Como ler: ' + ((IND[chave] || EXTRA[chave]) || {}).t }, 'Como ler');
+const indLink = (id) => { const b = h('button', { class: 'lnk', type: 'button', onclick: () => folha(id) }, id); dica(b, id + ' · ' + IND[id].t, IND[id].o.map((o) => ORIG[o].nome).join(' e ')); return b; };
+
+/* ======================= estado e dados ======================= */
+const E = { slug: null, dados: null, i: 0, vista: 'visao', conj: 'afetivo', vez: 1, tocando: false, erro: null };
+const params = () => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(); } };
+function guardaUrl() { try { const u = new URL(location.href); u.searchParams.set('p', E.slug); if (E.dados && E.dados.consultas[E.i]) u.searchParams.set('c', E.dados.consultas[E.i].consulta); history.replaceState(null, '', u); const ini = document.getElementById('ir-inicio'); if (ini) ini.href = E.slug && E.slug !== 'exemplo' ? '/wls?p=' + encodeURIComponent(E.slug) + (u.searchParams.get('c') ? '&c=' + encodeURIComponent(u.searchParams.get('c')) : '') : '/wls'; const a = new URL('/asl', location.origin); a.search = u.search; $('ir-asl').href = a.pathname + a.search; } catch (e) { /* sem url */ } }
+async function carregar(slug) {
+  E.slug = slug; E.dados = null; E.erro = null; parar(); render();
+  try {
+    let j;
+    if (slug === 'exemplo') j = await (await fetch('/edlp-exemplo.json')).json();
+    else { const r = await fetch('/api/edlp?p=' + encodeURIComponent(slug), { headers: { accept: 'application/json' } }); j = await r.json(); if (!r.ok) throw new Error(j.error || ('erro ' + r.status)); }
+    j.consultas = L(j.consultas).sort((a, b) => String(a.consulta).localeCompare(String(b.consulta)));
+    E.dados = j;
+    const c = params().get('c'); const k = j.consultas.findIndex((x) => x.consulta === c);
+    const validas = j.consultas.map((x, i) => (x.edlp ? i : -1)).filter((i) => i >= 0);
+    E.i = k >= 0 ? k : (validas.length ? validas[validas.length - 1] : 0);
+  } catch (e) { E.erro = e.message || String(e); }
+  E.vez = 1; guardaUrl(); render();
+}
+async function pacientes() {
+  const sel = $('paciente'); sel.replaceChildren(h('option', { value: 'exemplo' }, 'Exemplo (fictício)'));
+  try { const r = await fetch('/api/pacientes'); if (r.ok) (await r.json()).forEach((p) => sel.append(h('option', { value: p.slug }, p.slug))); } catch (e) { /* só o exemplo */ }
+  const p = params().get('p'); sel.value = [...sel.options].some((o) => o.value === p) ? p : 'exemplo';
+  sel.onchange = () => carregar(sel.value);
+  carregar(sel.value);
+}
+
+/* ======================= leitura do arquivo final ======================= */
+const I = (e) => (e.calculado && e.calculado.indicadores) || {};
+const D = (e) => e.da_asl || {};
+const P = (e) => e.pontuado || {};
+const get = (o, caminho) => caminho.split('.').reduce((a, k) => (a == null ? null : a[k]), o);
+const sit = (e, campo) => (e.serie && e.serie.por_indicador && e.serie.por_indicador[campo]) || null;
+const caveRuins = (cg1) => { const r = L(cg1 && cg1.explicacoes).filter((x) => x.tipo === 'ruim'); if (r.length < 4) return null; const m = (k) => r.reduce((a, x) => a + (x[k] || 0), 0) / r.length; return { n: r.length, i: m('internalidade'), e: m('estabilidade'), g: m('globalidade') }; };
+const raMedia = (rr1) => { const v = L(rr1 && rr1.episodios).filter((x) => num(x.ra) != null); return v.length ? v.reduce((a, x) => a + x.ra, 0) / v.length : null; };
+const afAsl = (e) => (D(e).AF1 && D(e).AF1.consulta) || {};
+const vezTotal = (e) => num(e.consulta && e.consulta.vezes_de_fala) || Math.max(1, ...L(D(e).percurso).map((p) => p.ate || 0));
+const temaDa = (e, v) => (L(D(e).percurso).find((p) => v >= p.de && v <= p.ate) || {}).tema || null;
+const valTema = (e, t) => (L(D(e).AF1 && D(e).AF1.por_tema).find((x) => x.tema === t) || {}).valencia;
+const NOME_SUB = { morte: 'morte', mutilacao: 'mutilação', separacao: 'separação', culpa: 'culpa', vergonha: 'vergonha', difusa: 'difusa', para_fora_aberta: 'para fora, aberta', para_fora_encoberta: 'para fora, encoberta', para_dentro: 'para dentro', ambivalente: 'ambivalente' };
+const NOME_DIST = { catastrofizacao: 'catastrofização', tudo_ou_nada: 'tudo ou nada', personalizacao: 'personalização', leitura_mental: 'leitura mental', rotulacao: 'rotulação', supergeneralizacao: 'supergeneralização', filtro_mental: 'filtro mental', desqualificar_o_positivo: 'desqualificar o positivo', raciocinio_emocional: 'raciocínio emocional', deveria: '"deveria"', previsao_do_futuro: 'previsão do futuro', magnificacao: 'magnificação' };
+
+/* ======================= peças de desenho ======================= */
+const observados = new Set();
+const ro = new ResizeObserver((es) => es.forEach((e) => { const f = e.target.__desenho; const w = Math.round(e.contentRect.width); if (f && e.target.__w !== w) { e.target.__w = w; f(); } }));
+function figura(altura, desenho, rotulo) {
+  const svg = s('svg', { role: 'img', 'aria-label': rotulo || '' });
+  const fig = h('div', 'fig'); if (altura) fig.style.height = altura + 'px'; fig.append(svg);
+  fig.__desenho = () => desenho(svg, fig); ro.observe(fig); observados.add(fig);
+  return fig;
+}
+const bloco = (cls, ...f) => h('section', 'bloco' + (cls ? ' ' + cls : ''), ...f);
+const cabeca = (rot, titulo, sub, ...dir) => h('div', 'cab', h('div', null, rot ? h('p', 'rot', rot) : null, h('h1', null, titulo), sub ? h('p', 'sub', sub) : null), dir.length ? h('div', null, ...dir) : null);
+const tituloBloco = (t, chave, ...mais) => h('div', 'tit', h('h2', null, t), h('div', { style: 'display:flex;gap:8px;align-items:center' }, ...mais, chave ? comoLer(chave) : null));
+const cresce = (n, i = 0) => { if (!reduzido) { n.classList.add('cresce'); n.style.animationDelay = (i * 60) + 'ms'; } return n; };
+function escala(v, min, max, opts = {}) {
+  const t = h('div', 'trk'); const pc = (x) => (Math.max(0, Math.min(1, (x - min) / (max - min))) * 100) + '%';
+  if (opts.faixa) { const u = h('u'); const a = Math.max(min, opts.faixa[0]), b = Math.min(max, opts.faixa[1]); u.style.left = pc(a); u.style.width = ((b - a) / (max - min) * 100) + '%'; t.append(u); }
+  if (num(opts.max) != null) { const o = h('i', 'o'); o.style.left = pc(opts.max); t.append(o); }
+  if (num(v) != null) { const i = h('i'); i.style.left = pc(v); t.append(i); }
+  const anc = h('div', 'ancoras'); const marcas = opts.ancoras || [min, max]; anc.style.gridTemplateColumns = 'repeat(' + marcas.length + ',1fr)'; marcas.forEach((m) => anc.append(h('span', null, typeof m === 'number' ? fmt(m, Number.isInteger(m) ? 0 : 1).replace('-', '−') : m)));
+  return h('div', null, t, anc);
+}
+/* régua pequena com vários marcadores (um por origem) e a faixa habitual */
+function regua(min, max, marcas, faixa) {
+  const t = h('div', 'mtrk'); const pc = (x) => (Math.max(0, Math.min(1, (x - min) / (max - min))) * 100) + '%';
+  if (faixa) { const u = h('u'); const a = Math.max(min, faixa[0]), b = Math.min(max, faixa[1]); u.style.left = pc(a); u.style.width = Math.max(1, (b - a) / (max - min) * 100) + '%'; t.append(u); }
+  marcas.filter((m) => num(m.v) != null).forEach((m) => { const i = h('i', m.ref ? 'ref' : m.o || 'pt', m.o && !m.ref ? ORIG[m.o].g : ''); i.style.left = pc(m.v); if (m.t) dica(i, m.t, m.d || ''); t.append(i); });
+  return t;
+}
+const faixaDe = (st) => (st && num(st.dp) != null ? [st.media - 2 * st.dp, st.media + 2 * st.dp] : null);
+function selo(st, curto, rotulo) {
+  if (!st) return null;
+  const fora = st.situacao && st.situacao !== 'dentro';
+  const txt = st.situacao === 'acima' ? '↑ acima do habitual' : st.situacao === 'abaixo' ? '↓ abaixo do habitual' : '= dentro do habitual';
+  const n = h('span', 'sit' + (fora ? ' fora' : ''), curto ? txt.split(' ')[0] : rotulo ? txt.replace(' do habitual', '').replace(/^(.) /, '$1 ' + rotulo + ' ') + ' do habitual' : txt);
+  dica(n, 'Linha de base', ['média ' + fmt(st.media, 2) + ' · desvio ' + fmt(st.dp, 2), 'agora ' + fmt(st.atual, 2)]);
+  return n;
+}
+function hbar(rot, v, max, cls, valTxt, i) { const b = cresce(h('div', 'b' + (cls ? ' ' + cls : '')), i || 0); b.style.width = Math.max(1.5, (v || 0) / (max || 1) * 100) + '%'; return h('div', 'hbar', h('span', null, rot), h('div', null, b), h('b', null, valTxt != null ? valTxt : fmt(v, 1))); }
+function pilha(partes, rotulo) {
+  const tot = partes.reduce((a, p) => a + (p.v || 0), 0) || 1; const n = h('div', { class: 'pilha', role: 'img', 'aria-label': rotulo });
+  partes.forEach((p, i) => { const sp = cresce(h('span'), i); sp.style.width = ((p.v || 0) / tot * 100) + '%'; sp.style.background = p.cor; dica(sp, p.t, pct((p.v || 0) / tot)); n.append(sp); });
+  return h('div', null, n, h('div', 'legd', partes.map((p) => h('span', null, h('i', { style: 'background:' + p.cor }), p.t + ' ' + pct((p.v || 0) / tot)))));
+}
+const TONS = ['var(--ink)', 'color-mix(in oklab,var(--ink) 62%,var(--bg))', 'color-mix(in oklab,var(--ink) 38%,var(--bg))', 'color-mix(in oklab,var(--ink) 18%,var(--bg))'];
+
+/* ======================= cartão de cada indicador ======================= */
+function cartao(id, corpo, opts = {}) {
+  const i = IND[id];
+  return h('article', 'ind' + (opts.largo ? ' largo' : ''), { id: 'ind-' + id },
+    h('div', 'cabi', h('div', null, h('h3', null, h('span', 'idt', id), i.t), h('div', { style: 'display:flex;gap:10px;margin-top:6px;flex-wrap:wrap' }, i.o.map(origem))), comoLer(id)),
+    corpo);
+}
+const vazio = (t) => h('p', 'obs vazio', t || 'Sem valor nesta consulta.');
+const CORPO = {
+  AF1: (e) => { const a = afAsl(e); if (num(a.valencia) == null) return vazio();
+    const plano = figura(220, (svg, f) => {
+      const W = f.clientWidth, H = 220, m = { l: 34, r: 14, t: 12, b: 30 }; const X = (v) => m.l + (v - 1) / 8 * (W - m.l - m.r), Y = (v) => H - m.b - (v - 1) / 8 * (H - m.t - m.b);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+      svg.append(s('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'var(--sup)', rx: 8 }), s('line', { x1: X(5), x2: X(5), y1: m.t, y2: H - m.b, stroke: 'var(--line2)' }), s('line', { x1: m.l, x2: W - m.r, y1: Y(5), y2: Y(5), stroke: 'var(--line2)' }));
+      svg.append(s('text', { x: m.l, y: H - 8 }, 'desagradável'), s('text', { x: W - m.r, y: H - 8, 'text-anchor': 'end' }, 'agradável'), s('text', { x: m.l - 6, y: m.t + 10, 'text-anchor': 'end', class: 'n' }, '9'), s('text', { x: m.l - 6, y: H - m.b, 'text-anchor': 'end', class: 'n' }, '1'), s('text', { x: m.l + 6, y: m.t + 16 }, 'agitado'));
+      L(D(e).AF1.por_tema).forEach((t) => { const c = s('circle', { cx: X(t.valencia), cy: Y(t.ativacao), r: 6, fill: vcor(t.valencia), stroke: 'var(--bg)', 'stroke-width': 2 }); svg.append(c); if (W > 460) svg.append(s('text', { x: X(t.valencia) + 10, y: Y(t.ativacao) + 4, style: 'pointer-events:none' }, t.tema)); dica(c, t.tema, ['valência ' + t.valencia + ' · ativação ' + t.ativacao, t.base || '']); });
+      const w = I(e).AF2 || {};
+      if (num(w.valencia) != null) { svg.append(s('line', { x1: X(a.valencia), y1: Y(a.ativacao), x2: X(w.valencia), y2: Y(w.ativacao), stroke: 'var(--ink3)', 'stroke-dasharray': '3 4' }));
+        const r = s('rect', { x: X(w.valencia) - 7, y: Y(w.ativacao) - 7, width: 14, height: 14, fill: 'var(--o-calc)', stroke: 'var(--bg)', 'stroke-width': 2 }); svg.append(r); dica(r, 'AF2 · as palavras', 'valência ' + fmt(w.valencia, 1) + ' · ativação ' + fmt(w.ativacao, 1)); }
+      const d = s('path', { d: `M${X(a.valencia)} ${Y(a.ativacao) - 9}l9 9-9 9-9-9z`, fill: 'var(--o-asl)', stroke: 'var(--bg)', 'stroke-width': 2 }); svg.append(d); dica(d, 'AF1 · a leitura da ASL', 'valência ' + a.valencia + ' · ativação ' + a.ativacao + ' · dominância ' + a.dominancia);
+    }, 'Plano de valência e ativação: a consulta pela ASL, pelas palavras e cada tema');
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(a.valencia), h('small', null, 'valência')), h('span', 'grande', fmt(a.ativacao), h('small', null, 'ativação')), h('span', 'grande', fmt(a.dominancia), h('small', null, 'dominância'))), plano,
+      h('div', 'legd', h('span', null, h('i', { style: 'background:var(--o-asl);transform:rotate(45deg)' }), 'a consulta pela ASL'), h('span', null, h('i', { style: 'background:var(--o-calc)' }), 'a consulta pelas palavras (AF2)'), h('span', null, h('i', { style: 'background:var(--mid);border-radius:50%' }), 'cada tema, na cor da valência')), a.base ? h('p', 'obs', a.base) : null); },
+  AF2: (e) => { const w = I(e).AF2; if (!w) return vazio(); const a = afAsl(e); const st = sit(e, 'AF2.valencia');
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(w.valencia, 1), h('small', null, 'valência')), h('span', 'grande', fmt(w.ativacao, 1), h('small', null, 'ativação')), selo(st)),
+      h('p', 'rot', 'Valência: as palavras e a leitura da ASL na mesma régua'), regua(1, 9, [{ v: w.valencia, o: 'calc', t: 'AF2', d: fmt(w.valencia, 1) }, { v: a.valencia, o: 'asl', t: 'AF1', d: String(a.valencia) }], faixaDe(st)), h('div', 'ancoras', { style: 'grid-template-columns:1fr 1fr 1fr' }, h('span', null, '1 desagradável'), h('span', null, '5'), h('span', null, '9 agradável')),
+      h('p', 'obs', 'Cobertura: ' + pct(w.cobertura) + ' das palavras estão nas normas.' + (num(a.valencia) == null ? '' : (a.valencia - 5) * (w.valencia - 5) > 0 || (Math.abs(a.valencia - 5) < 1 && Math.abs(w.valencia - 5) < 1) ? ' As duas medidas apontam para o mesmo lado da régua.' : ' As duas medidas apontam para lados diferentes: vale ler o que a ASL diz do tom.'))); },
+  AF3: (e) => { const w = I(e).AF3; if (!w) return vazio(); const mx = Math.max(w.negativas_por_mil, w.positivas_por_mil) * 1.15;
+    return h('div', null, hbar('negativas', w.negativas_por_mil, mx, 'neg', null, 0), hbar('positivas', w.positivas_por_mil, mx, 'pos', null, 1),
+      h('div', 'linha2', selo(sit(e, 'AF3.negativas_por_mil'), false, 'negativas'), h('span', 'obs', 'por mil palavras · ' + (w.positivas_por_mil ? fmt(w.negativas_por_mil / w.positivas_por_mil, 1) + ' negativas para cada positiva' : '')))); },
+  AF4: (e) => { const g = P(e).gottschalk_gleser || {}; const sc = g.escores || {}; const refs = L(g.referencias); if (!refs.length) return vazio('Nenhuma referência marcada.');
+    const conta = (f) => refs.filter(f).length; const mx = Math.max(1.6, ...[sc.ansiedade, sc.hostilidade_para_fora, sc.hostilidade_para_dentro, sc.hostilidade_ambivalente].map((x) => x || 0));
+    const linhas = [['Ansiedade', sc.ansiedade, conta((r) => r.escala === 'ansiedade')], ['Hostilidade para fora', sc.hostilidade_para_fora, conta((r) => /para_fora/.test(r.subescala))], ['Hostilidade para dentro', sc.hostilidade_para_dentro, conta((r) => r.subescala === 'para_dentro')], ['Hostilidade ambivalente', sc.hostilidade_ambivalente, conta((r) => r.subescala === 'ambivalente')]];
+    const subs = Object.entries(sc.ansiedade_por_subescala || {}).map(([k, v]) => [k, v, conta((r) => r.subescala === k)]).filter((x) => x[2] > 0);
+    return h('div', null, linhas.map(([t, v, n], i) => hbar(t, (v || 0.71) - 0.71, mx - 0.71, n ? '' : 'leve', fmt(v, 2) + (n ? '' : ''), i)),
+      h('p', 'obs', 'Escore acima do piso de 0,71 (nenhuma referência). ' + refs.length + ' referências em ' + fmt(sc.palavras) + ' palavras.'),
+      subs.length ? h('p', 'rot', 'Ansiedade por subescala: ' + subs.map(([k, v, n]) => NOME_SUB[k] + ' (' + n + ')').join(', ')) : null,
+      h('details', null, h('summary', 'rot', 'As referências, com o trecho'), refs.map((r) => h('div', 'ep', h('span', 'num', 'vez ' + r.vez), h('span', null, h('b', null, (r.escala === 'ansiedade' ? 'ansiedade de ' : 'hostilidade ') + NOME_SUB[r.subescala] + ' · peso ' + r.peso), ' ', q(r.trecho)))))); },
+  AF5: (e) => { const w = I(e).AF5; if (!w) return vazio();
+    return h('div', null, pilha([{ t: 'Conexão', v: w.conexao, cor: 'var(--ac)' }, { t: 'Experiência', v: w.experiencia, cor: TONS[0] }, { t: 'Reflexão', v: w.reflexao, cor: TONS[1] }, { t: 'Relaxamento', v: w.relaxamento, cor: TONS[3] }], 'Parte da fala em cada padrão'),
+      h('div', 'linha2', h('span', 'grande', fmt(w.blocos), h('small', null, 'blocos de Conexão')), selo(sit(e, 'AF5.conexao'))),
+      L(w.vezes_com_conexao).length ? h('p', 'obs', 'Nas vezes ' + w.vezes_com_conexao.join(', ') + ': ' + w.vezes_com_conexao.map((v) => temaDa(e, v)).filter(Boolean).join(', ') + '.') : h('p', 'obs', 'Nenhum bloco em que emoção e abstração aparecem juntas.')); },
+  CG1: (e) => { const c = caveRuins(D(e).CG1); if (!c) return vazio('Menos de quatro explicações de acontecimentos ruins: sem média.');
+    const lin = (t, v, a, b) => h('div', null, h('div', 'tit', h('span', null, t), h('b', 'num', fmt(v, 1))), escala(v, 1, 7, { ancoras: [a, b] }));
+    return h('div', null, lin('A causa está na pessoa?', c.i, 'fora', 'na pessoa'), lin('Vai durar?', c.e, 'passa', 'dura'), lin('Vale para tudo?', c.g, 'só isso', 'tudo'),
+      h('p', 'obs', c.n + ' explicações de acontecimentos ruins.'), D(e).CG1.sintese ? h('p', 'obs', D(e).CG1.sintese) : null); },
+  CG2: (e) => { const c = D(e).CG2; if (!c) return vazio();
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(c.nota_tipica), h('small', null, 'típica')), h('span', 'grande', fmt(c.maxima), h('small', null, 'máxima'))),
+      escala(c.nota_tipica, 1, 7, { faixa: [c.minima || c.nota_tipica, c.maxima || c.nota_tipica], max: c.maxima, ancoras: ['1 uma', '4', '7 integra'] }), c.base ? h('p', 'obs', c.base) : null, quotes(c.trechos)); },
+  CG3: (e) => { const w = I(e).CG3; if (!w) return vazio(); const st = sit(e, 'CG3.por_mil');
+    const pt = L(e.calculado.por_tema).filter((t) => t.indicadores && t.indicadores.CG3); const mx = Math.max(w.por_mil, ...pt.map((t) => t.indicadores.CG3.por_mil)) * 1.1;
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(w.por_mil, 1), h('small', null, 'por mil')), selo(st)), pt.map((t, i) => hbar(t.tema, t.indicadores.CG3.por_mil, mx, L(e.calculado.instavel_temas).includes(t.tema) ? 'leve' : '', null, i))); },
+  CG4: (e) => { const w = I(e).CG4; if (!w) return vazio(); const tipos = Object.entries(w.por_tipo || {}).sort((a, b) => b[1] - a[1]); const mx = Math.max(...tipos.map((x) => x[1]), 1) * 1.1;
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(w.por_mil, 1), h('small', null, 'por mil')), selo(sit(e, 'CG4.por_mil'))), tipos.map(([k, v], i) => hbar(NOME_DIST[k] || k.replace(/_/g, ' '), v, mx, '', null, i))); },
+  CG5: (e) => { const w = I(e).CG5; if (!w) return vazio();
+    return h('div', null, pilha([{ t: 'passado', v: w.passado, cor: TONS[1] }, { t: 'presente', v: w.presente, cor: TONS[3] }, { t: 'futuro', v: w.futuro, cor: 'var(--ink)' }], 'Tempo dos verbos'),
+      h('div', 'linha2', h('span', 'grande', fmt(w.distancia_temporal, 2), h('small', null, 'distância temporal')), selo(sit(e, 'CG5.futuro'))), h('p', 'obs', 'O selo compara a parte de futuro com as consultas anteriores.')); },
+  CG6: (e) => { const w = I(e).CG6; if (!w) return vazio(); const mx = Math.max(w.causa_por_mil, w.compreensao_por_mil) * 1.15;
+    return h('div', null, hbar('causa', w.causa_por_mil, mx, '', null, 0), hbar('compreensão', w.compreensao_por_mil, mx, '', null, 1), h('div', 'linha2', selo(sit(e, 'CG6.compreensao_por_mil')), h('span', 'obs', 'por mil palavras'))); },
+  LG1: (e) => { const c = e.consulta || {};
+    return h('div', 'linha2', h('span', 'grande', fmt(c.palavras), h('small', null, 'palavras')), h('span', 'grande', fmt(c.vezes_de_fala), h('small', null, 'vezes')), h('span', 'grande', fmt(c.palavras_por_vez, 1), h('small', null, 'por vez'))); },
+  LG2: (e) => { const w = I(e).LG2; if (!w) return vazio(); const st = sit(e, 'LG2.mattr');
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(w.mattr, 2)), selo(st)), escala(w.mattr, 0.4, 0.9, { faixa: faixaDe(st), ancoras: [0.4, 0.65, 0.9] }), h('p', 'obs', 'Janela de 50 palavras. A faixa clara é a variação habitual da pessoa.')); },
+  LG3: (e) => { const w = I(e).LG3; if (!w) return vazio(); const st = sit(e, 'LG3.lsc_z');
+    const fig = figura(110, (svg, f) => {
+      const W = f.clientWidth, H = 110, m = { l: 10, r: 10, t: 10, b: 24 }; const X = (z) => m.l + (z + 3) / 6 * (W - m.l - m.r); const base = H - m.b, alt = H - m.t - m.b;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+      const pts = []; for (let z = -3; z <= 3.001; z += 0.1) pts.push(X(z) + ',' + (base - Math.exp(-z * z / 2) * alt));
+      svg.append(s('polygon', { points: X(-3) + ',' + base + ' ' + pts.join(' ') + ' ' + X(3) + ',' + base, fill: 'var(--sup2)' }), s('line', { x1: m.l, x2: W - m.r, y1: base, y2: base, stroke: 'var(--line2)' }));
+      [-2, 0, 2].forEach((z) => svg.append(s('text', { x: X(z), y: H - 6, 'text-anchor': 'middle', class: 'n' }, String(z).replace('-', '−'))));
+      svg.append(s('text', { x: X(0), y: m.t + 22, 'text-anchor': 'middle' }, 'palavras embaralhadas'));
+      const x = X(Math.max(-3, Math.min(3, w.lsc_z))); const l = s('line', { x1: x, x2: x, y1: m.t, y2: base, stroke: 'var(--ink)', 'stroke-width': 2.5 }); svg.append(l, s('circle', { cx: x, cy: m.t + 2, r: 5, fill: 'var(--ink)' })); dica(l, 'LSCz desta consulta', fmt(w.lsc_z, 1));
+    }, 'O LSC desta consulta comparado ao de palavras embaralhadas');
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(w.lsc_z, 1), h('small', null, 'LSCz')), selo(st)), fig,
+      h('p', 'obs', 'Média de ' + w.janelas + ' janelas: ' + fmt(w.arestas, 1) + ' setas, maior componente conectado ' + fmt(w.lcc, 1) + ', maior fortemente conectado ' + fmt(w.lsc, 1) + '.')); },
+  LG4: (e) => { const w = I(e).LG4; if (!w) return vazio(); const st = sit(e, 'LG4.media');
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(w.media, 2), h('small', null, 'média')), h('span', 'grande', fmt(w.minima, 2), h('small', null, 'mínima')), selo(st)),
+      escala(w.media, 0, 1, { faixa: [w.minima, w.media], ancoras: [0, 0.5, 1] }), h('p', 'obs', 'Variância ' + fmt(w.variancia, 3) + '. A faixa vai da mínima à média.')); },
+  LG5: (e) => { const w = I(e).LG5; if (!w) return vazio();
+    return h('div', 'stats', [['palavras por oração', w.palavras_por_oracao, 1], ['orações por sentença', w.oracoes_por_sentenca, 1], ['palavras antes do verbo', w.palavras_antes_do_verbo, 1], ['subordinação', w.subordinacao, 2]].map(([t, v, d]) => h('div', 'stat', h('b', null, fmt(v, d)), h('span', 'rot', t)))); },
+  LG6: (e) => { const t = L(D(e).LG6); if (!t.length) return vazio('Nenhum fenômeno da TLC na ASL.');
+    return h('div', null, t.map((x) => h('div', 'ep', h('span', 'num', 'vez ' + x.vez), h('span', null, h('b', null, x.fenomeno), ' · gravidade ' + x.gravidade + (x.maximo ? ' de ' + x.maximo : ''), ' ', q(x.trecho))))); },
+  LG7: (e) => { const a = D(e).LG7 || {}; const w = I(e).LG7 || {};
+    return h('div', null, h('div', 'linha2', h('span', 'tag', 'comuns: ' + (a.comuns || '—')), h('span', 'tag', 'gagas: ' + (a.gagas || '—'))),
+      num(w.falsos_comecos_por_cem) != null ? h('p', 'obs', fmt(w.falsos_comecos_por_cem, 1) + ' falsos começos e ' + fmt(w.repeticoes_por_cem, 1) + ' repetições a cada cem palavras.') : h('p', 'obs', 'A transcrição não manteve as disfluências: só a frequência da ASL.')); },
+  RR1: (e) => { const r = D(e).RR1; const ep = L(r && r.episodios); if (!ep.length) return vazio(); const m = raMedia(r);
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(m, 1), h('small', null, 'média'))), ep.map((x, i) => hbar(x.episodio, x.ra, 10, '', fmt(x.ra, 1), i)), r.base ? h('p', 'obs', r.base) : null); },
+  RR2: (e) => { const w = I(e).RR2; if (!w) return vazio(); const st = sit(e, 'RR2.concretude');
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(w.concretude, 1)), selo(st)), escala(w.concretude, 1, 7, { faixa: faixaDe(st), ancoras: ['1 abstrata', '4', '7 concreta'] }), h('p', 'obs', 'Cobertura: ' + pct(w.cobertura) + ' das palavras.')); },
+  RR3: (e) => { const w = I(e).RR3; if (!w) return vazio(); const vg = L(P(e).voce_generico);
+    return h('div', null, pilha([{ t: 'eu', v: w.eu_por_mil, cor: 'var(--ink)' }, { t: 'nós', v: w.nos_por_mil, cor: 'var(--ac)' }, { t: 'você', v: w.voce_por_mil, cor: TONS[2] }, { t: '3ª pessoa', v: w.terceira_por_mil, cor: TONS[3] }], 'Pessoa gramatical'),
+      h('div', 'linha2', h('span', 'grande', fmt(w.eu_por_mil, 1), h('small', null, '"eu" por mil')), selo(sit(e, 'RR3.eu_por_mil'))),
+      h('p', 'obs', vg.length + ' "você" genérico' + (vg.length === 1 ? '' : 's') + ' (pontuado): ' + (vg.length ? '' : 'nenhum.')), quotes(vg)); },
+  RR4: (e) => { const w = I(e).RR4; if (!w) return vazio(); const st = sit(e, 'RR4.distancia_social');
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(w.distancia_social, 2), h('small', null, 'social')), h('span', 'grande', fmt(w.distancia_linguistica, 2), h('small', null, 'linguística')), selo(st)), escala(w.distancia_social, 0, 1, { faixa: faixaDe(st), ancoras: ['0 só eu', '0,5', '1 os outros'] })); },
+  RR5: (e) => { const c = P(e).ccrt || {}; const eps = L(c.episodios); if (!eps.length) return vazio('Nenhum episódio relacional.');
+    const pen = c.penetrancia || {}; const col = (k, t) => h('div', null, h('b', null, t), L(pen[k]).map((x, i) => { const b = cresce(h('div', 'b ' + (x.sinal === 'positivo' ? 'pos' : 'neg')), i); b.style.width = Math.max(4, x.proporcao * 100) + '%'; return h('div', { style: 'margin-bottom:8px' }, h('div', { style: 'font-size:14px' }, x.categoria), h('div', 'hbar', { style: 'grid-template-columns:minmax(0,1fr) auto;padding:2px 0' }, h('div', null, b), h('b', null, pct(x.proporcao)))); }));
+    const comp = (x) => (x ? h('span', null, h('span', 's ' + (x.sinal || 'nulo')), x.categoria || '—', x.trecho ? [' ', q(x.trecho)] : null) : '—');
+    return h('div', null, h('div', 'ccrt3', col('desejo', 'O que a pessoa quer'), col('resposta_do_outro', 'Como o outro responde'), col('resposta_de_si', 'Como a pessoa responde')),
+      h('div', 'legd', h('span', null, h('i', { style: 'background:var(--neg)' }), 'negativo'), h('span', null, h('i', { style: 'background:var(--pos)' }), 'positivo'), h('span', null, eps.length + ' episódios · a barra é a parte dos episódios com a categoria')),
+      c.observacao ? h('p', 'obs', c.observacao) : null,
+      h('details', null, h('summary', 'rot', 'Os episódios, um por um'), eps.map((x) => h('div', 'ep', h('span', 'num', x.de + '–' + x.ate), h('div', null, h('b', null, 'com ' + x.com_quem), h('div', null, 'quer: ', comp(x.desejo)), h('div', null, 'o outro: ', comp(x.resposta_do_outro)), h('div', null, 'a pessoa: ', comp(x.resposta_de_si))))))); },
+  RR6: (e) => { const p = L(I(e).RR6 && I(e).RR6.pessoas); if (!p.length) return vazio(); const mx = Math.max(...p.map((x) => x.mencoes)) * 1.1;
+    return h('div', null, p.map((x, i) => hbar(x.quem, x.mencoes, mx, '', fmt(x.mencoes), i))); },
+  RR7: (e) => { const r = D(e).RR7; if (!r) return vazio();
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(r.nota_tipica), h('small', null, 'típica')), h('span', 'grande', fmt(r.nota_maxima), h('small', null, 'máxima'))), escala(r.nota_tipica, -1, 9, { faixa: [r.nota_tipica, r.nota_maxima], max: r.nota_maxima, ancoras: ['−1', '1', '3', '5', '7', '9'] }), r.base ? h('p', 'obs', r.base) : null, quotes(r.trechos)); },
+  RR8: (e) => { const m = P(e).mas_a; if (!m) return vazio(); const st = sit(e, 'RR8.total'); const mc = st && st.mudanca_confiavel;
+    const sub = [['autorreflexividade', 'Autorreflexividade', 9], ['mente_do_outro', 'Mente do outro', 7], ['descentracao', 'Descentração', 3], ['dominio', 'Domínio', 9]];
+    return h('div', null, h('div', 'linha2', h('span', 'grande', fmt(m.total), h('small', null, 'de 28')), selo(st)),
+      h('p', 'rot', 'Total, com as médias publicadas como contexto'), regua(0, 28, [{ v: 11.28, ref: true, t: 'Pessoas com psicose', d: 'média 11,28 (DP 3,84)' }, { v: 15.75, ref: true, t: 'Adultos neurotípicos', d: 'média 15,75 (DP 4,48)' }, { v: m.total, o: 'pont', t: 'Esta consulta', d: String(m.total) }]), h('div', 'ancoras', { style: 'grid-template-columns:1fr 1fr 1fr' }, h('span', null, '0'), h('span', null, '14'), h('span', null, '28')),
+      h('p', 'obs', '● esta consulta · traços: médias publicadas (psicose 11,28; neurotípicos 15,75).'),
+      mc ? h('p', 'obs', 'Desde ' + dataCurta(mc.desde) + ': mudança de ' + fmt(mc.rc, 2) + ' no índice de mudança confiável; ' + (mc.confiavel ? 'é mudança confiável (acima de 1,96).' : 'ainda não é mudança confiável (precisa passar de 1,96, uns 7 pontos).')) : null,
+      h('div', 'g2', sub.map(([k, t, mx], i) => { const x = m[k] || {}; return h('div', { style: 'padding:8px 0;border-top:1px solid var(--line)' }, h('div', 'tit', { style: 'margin-bottom:4px' }, h('span', null, t), h('b', 'num', fmt(x.nota) + ' de ' + mx)), cresce(escala(x.nota, 0, mx, { ancoras: [0, mx] }), i), x.base ? h('p', 'obs', x.base) : null, quotes(x.trechos)); }))); },
+  RR9: (e) => { const f = L(P(e).fala_sobre_a_fala).slice().sort((a, b) => a.vez - b.vez); if (!f.length) return vazio('Nenhuma.');
+    return h('div', null, f.map((x) => h('div', 'ep', h('span', 'num', 'vez ' + x.vez), h('span', null, h('b', null, x.tipo === 'autocorrecao' ? 'autocorreção' : 'comentário'), ' ', q(x.trecho))))); },
+};
+const LARGOS = new Set(['AF1', 'AF4', 'RR5', 'RR8']);
+
+/* ======================= vistas ======================= */
+const MINI = {
+  afetivo: (e) => { const a = afAsl(e), w = I(e).AF2 || {}, f = I(e).AF3 || {}, g = ((P(e).gottschalk_gleser || {}).escores) || {};
+    return [['Valência: ASL e palavras', regua(1, 9, [{ v: a.valencia, o: 'asl', t: 'AF1', d: String(a.valencia) }, { v: w.valencia, o: 'calc', t: 'AF2', d: fmt(w.valencia, 1) }], faixaDe(sit(e, 'AF2.valencia'))), fmt(a.valencia) + ' · ' + fmt(w.valencia, 1)],
+      ['Emoção negativa por mil', regua(0, 40, [{ v: f.negativas_por_mil, o: 'calc' }], faixaDe(sit(e, 'AF3.negativas_por_mil'))), fmt(f.negativas_por_mil, 1)],
+      ['Ansiedade (Gottschalk-Gleser)', regua(0.7, 2, [{ v: g.ansiedade, o: 'pont' }]), fmt(g.ansiedade, 2)]]; },
+  cognitivo: (e) => { const c = caveRuins(D(e).CG1) || {}, a = I(e).CG3 || {}, t = I(e).CG5 || {};
+    return [['A causa do ruim está na pessoa', regua(1, 7, [{ v: c.i, o: 'asl' }]), fmt(c.i, 1)], ['Absolutistas por mil', regua(0, 25, [{ v: a.por_mil, o: 'calc' }], faixaDe(sit(e, 'CG3.por_mil'))), fmt(a.por_mil, 1)], ['Verbos no futuro', regua(0, 0.5, [{ v: t.futuro, o: 'calc' }], faixaDe(sit(e, 'CG5.futuro'))), pct(t.futuro)]]; },
+  linguistico: (e) => { const g = I(e).LG3 || {}, c = I(e).LG4 || {}, m = I(e).LG2 || {};
+    return [['Grafo da fala (LSCz)', regua(-3, 3, [{ v: g.lsc_z, o: 'calc' }], faixaDe(sit(e, 'LG3.lsc_z'))), fmt(g.lsc_z, 1)], ['Coerência entre falas', regua(0, 1, [{ v: c.media, o: 'calc' }], faixaDe(sit(e, 'LG4.media'))), fmt(c.media, 2)], ['Diversidade (MATTR)', regua(0.4, 0.9, [{ v: m.mattr, o: 'calc' }], faixaDe(sit(e, 'LG2.mattr'))), fmt(m.mattr, 2)]]; },
+  referencial_relacional_metalinguistico: (e) => { const m = P(e).mas_a || {}, r = I(e).RR3 || {}, d = I(e).RR4 || {};
+    return [['Metacognição (MAS-A)', regua(0, 28, [{ v: m.total, o: 'pont' }], faixaDe(sit(e, 'RR8.total'))), fmt(m.total) + '/28'], ['"Eu" por mil', regua(0, 100, [{ v: r.eu_por_mil, o: 'calc' }], faixaDe(sit(e, 'RR3.eu_por_mil'))), fmt(r.eu_por_mil, 1)], ['Distância social', regua(0, 1, [{ v: d.distancia_social, o: 'calc' }], faixaDe(sit(e, 'RR4.distancia_social'))), fmt(d.distancia_social, 2)]]; },
+};
+const CAMPO = { 'AF2.valencia': 'valência das palavras', 'AF3.negativas_por_mil': 'emoção negativa', 'AF3.positivas_por_mil': 'emoção positiva', 'AF5.conexao': 'Conexão', 'CG3.por_mil': 'absolutistas', 'CG4.por_mil': 'distorções', 'CG5.futuro': 'futuro',
+  'CG6.compreensao_por_mil': 'compreensão', 'LG2.mattr': 'diversidade', 'LG3.lsc_z': 'grafo da fala', 'LG4.media': 'coerência', 'RR2.concretude': 'concretude', 'RR3.eu_por_mil': '"eu"', 'RR3.nos_por_mil': '"nós"', 'RR4.distancia_social': 'distância social', 'RR8.total': 'metacognição' };
+function vVisao(e) {
+  const p = P(e); const cj = p.conjuntos || {};
+  const fora = Object.entries((e.serie && e.serie.por_indicador) || {}).filter(([, v]) => v.situacao && v.situacao !== 'dentro');
+  return h('div', null,
+    cabeca('EDLP · ' + dataCurta(e.consulta && e.consulta.data) + ' · ' + fmt(e.consulta && e.consulta.palavras) + ' palavras do paciente', 'A consulta em quatro conjuntos', 'Cada conjunto junta indicadores que vêm de três origens: o que o código mede na transcrição, o que a ASL já pontuou e o que o EDLP pontua lendo a consulta. As réguas mostram as origens lado a lado' + (e.serie ? '; a faixa clara é a variação habitual da pessoa nas consultas anteriores.' : '. A partir da terceira consulta, a faixa clara mostra a variação habitual da pessoa.'), comoLer('origens')),
+    h('div', { class: 'legd', style: 'margin:-6px 0 16px' }, Object.keys(ORIG).map(origem), e.serie ? h('span', null, h('i', { style: 'background:color-mix(in oklab,var(--ink) 12%,transparent);width:22px' }), 'variação habitual') : null),
+    h('div', 'conjs', CONJ.map((c, i) => { const b = h('button', { class: 'conj' + (reduzido ? '' : ' surge'), type: 'button', style: 'animation-delay:' + i * 70 + 'ms', onclick: () => irPara('conjunto', c.k) },
+      h('div', null, h('h2', null, c.nome), h('p', 'olha', 'Olha ' + c.olha + '.')), cj[c.k] && cj[c.k].leitura ? h('p', 'resumo', cj[c.k].leitura) : null,
+      h('div', null, MINI[c.k](e).map(([t, r, v]) => h('div', 'mini', h('span', 'nm', t), r, h('span', 'vl', v)))), h('span', 'rot', { style: 'color:var(--ac)' }, 'Abrir ' + (c.curto || c.nome).toLowerCase() + ' →')); return b; })),
+    p.mudanca || fora.length ? bloco('sup', tituloBloco('O que mudou', 'serie'), p.mudanca ? h('p', 'leitura', p.mudanca) : null, fora.length ? h('div', 'quotes', fora.map(([k, v]) => { const id = k.split('.')[0]; const n = h('button', { class: 'chip', type: 'button', onclick: () => irPara('conjunto', CONJ_DE[id], id) }, h('span', 'idt', id), (v.situacao === 'acima' ? '↑ ' : '↓ ') + (CAMPO[k] || k.split('.')[1].replace(/_/g, ' '))); return n; })) : null) : null,
+    L(p.referenciais).length ? bloco('', h('h2', null, 'Os referenciais da ASL à luz dos indicadores'), h('p', 'obs', 'O EDLP não dá novas notas aos referenciais: diz se os indicadores sustentam, matizam ou contradizem a posição que a síntese da ASL deu.'),
+      h('div', 'refl', L(p.referenciais).map((r) => h('div', 'ep', { style: 'grid-template-columns:7.5em minmax(0,1fr)' }, h('span', null, h('span', 'rel ' + r.relacao, r.relacao)), h('div', null, h('b', null, r.referencial + ' · ' + r.posicao_na_asl), h('p', { style: 'margin:4px 0' }, r.leitura), h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap' }, L(r.indicadores).map(indLink))))))) : null,
+    L(p.limites).length ? h('div', 'aviso', h('b', null, 'Limites do material: '), L(p.limites).join(' ')) : null);
+}
+
+/* De onde vem: as três origens, os indicadores e os conjuntos */
+function vOrigem(e) {
+  const fig = figura(null, (svg, f) => {
+    const W = f.clientWidth; const estreito = W < 640;
+    if (estreito) { f.style.height = '0px'; svg.replaceChildren(); return; }
+    const ids = CONJ.flatMap((c) => c.ids); const passo = 22, gap = 18; let y = 24; const yI = {}, yC = {};
+    CONJ.forEach((c) => { const y0 = y; c.ids.forEach((id) => { yI[id] = y; y += passo; }); yC[c.k] = (y0 + y - passo) / 2; y += gap; });
+    const H = y; f.style.height = H + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+    const x0 = 8, x1 = W * 0.36, x2 = W * 0.7, x3 = W - 8; const yO = { calc: H * 0.2, asl: H * 0.5, pont: H * 0.8 };
+    const curva = (xa, ya, xb, yb) => `M${xa} ${ya}C${(xa + xb) / 2} ${ya} ${(xa + xb) / 2} ${yb} ${xb} ${yb}`;
+    const links = [];
+    ids.forEach((id) => IND[id].o.forEach((o, k) => { const p = s('path', { d: curva(x0 + 184, yO[o], x1 - 6, yI[id]), class: 'fluxlink', stroke: `var(--o-${o})`, 'stroke-dasharray': k ? '2 6' : null }); p.dataset.id = id; links.push(p); svg.append(p); }));
+    const largura = Math.min(220, x2 - x1 - 40);
+    ids.forEach((id) => { const p = s('path', { d: curva(x1 - 6 + largura, yI[id], x2 - 6, yC[CONJ_DE[id]]), class: 'fluxlink', stroke: 'var(--line2)' }); p.dataset.id = id; links.push(p); svg.append(p); });
+    CONJ.forEach((c) => svg.append(s('path', { d: curva(x2 + 160, yC[c.k], x3 - 96, H / 2), class: 'fluxlink', stroke: 'var(--ac)' })));
+    const acende = (id) => links.forEach((l) => l.setAttribute('class', 'fluxlink' + (id == null ? '' : l.dataset.id === id ? ' acende' : ' apaga')));
+    Object.entries(ORIG).forEach(([k, o]) => { const g = s('g'); g.append(s('rect', { x: x0, y: yO[k] - 22, width: 184, height: 44, rx: 10, fill: 'var(--bg)', stroke: `var(--o-${k})`, 'stroke-width': 1.5 }), s('text', { x: x0 + 12, y: yO[k] - 3, class: 't' }, o.g + ' ' + o.nome), s('text', { x: x0 + 12, y: yO[k] + 14 }, k === 'calc' ? 'a transcrição, pelo código' : k === 'asl' ? 'a ASL desta consulta' : 'a leitura do EDLP')); svg.append(g); dica(g, o.nome, o.o); });
+    ids.forEach((id) => { const g = s('g', { style: 'cursor:pointer' }); g.append(s('rect', { x: x1 - 6, y: yI[id] - 10, width: largura, height: 20, rx: 6, fill: 'var(--sup)' }), s('text', { x: x1, y: yI[id] + 4, class: 'n t' }, id), s('text', { x: x1 + 34, y: yI[id] + 4 }, IND[id].t.length > (largura - 40) / 7 ? IND[id].t.slice(0, Math.floor((largura - 40) / 7) - 1) + '…' : IND[id].t));
+      g.addEventListener('pointerenter', () => acende(id)); g.addEventListener('pointerleave', () => acende(null)); g.addEventListener('click', () => folha(id)); dica(g, id + ' · ' + IND[id].t, [IND[id].o.map((o) => ORIG[o].nome).join(' e '), IND[id].r]); svg.append(g); });
+    CONJ.forEach((c) => { svg.append(s('rect', { x: x2 - 6, y: yC[c.k] - 18, width: 166, height: 36, rx: 10, fill: 'var(--bg)', stroke: 'var(--ink)' }), s('text', { x: x2 + 6, y: yC[c.k] + 5, class: 't' }, c.curto || c.nome)); });
+    svg.append(s('rect', { x: x3 - 96, y: H / 2 - 30, width: 96, height: 60, rx: 12, fill: 'var(--ac2)', stroke: 'var(--ac)' }), s('text', { x: x3 - 48, y: H / 2 - 4, 'text-anchor': 'middle', class: 't' }, 'grafo de'), s('text', { x: x3 - 48, y: H / 2 + 14, 'text-anchor': 'middle', class: 't' }, 'estado mental'));
+  }, 'De onde vem cada indicador e em que conjunto ele entra');
+  const listaEstreita = h('div', 'lista-estreita', CONJ.map((c) => bloco('', h('h3', null, c.nome), c.ids.map((id) => h('div', 'mini', { style: 'grid-template-columns:3em minmax(0,1fr) auto' }, h('button', { class: 'lnk num', type: 'button', onclick: () => folha(id) }, id), h('span', 'nm', IND[id].t), h('span', null, IND[id].o.map((o) => h('span', 'orig ' + o, { title: ORIG[o].nome }, h('i', null, ORIG[o].g)))))))));
+  const mq = matchMedia('(max-width:639px)'); const troca = () => { listaEstreita.hidden = !mq.matches; }; troca(); mq.onchange = troca;
+  const mapa = [['AF1', 'semantica.afeto_dimensional'], ['CG1', 'semantica.estilo_explicativo'], ['CG2', 'complexidade.complexidade_integrativa'], ['LG6', 'coerencia_coesao.tlc'], ['LG7', 'fluencia.frequencia_disfluencias'], ['RR1', 'complexidade.atividade_referencial'], ['RR7', 'pragmatica.funcao_reflexiva']];
+  return h('div', null,
+    cabeca('Da ASL ao EDLP', 'De onde vem cada número', 'A ASL lê a consulta; o EDLP transforma a consulta num conjunto fixo de indicadores, sempre os mesmos, para comparar uma consulta com outra e alimentar o grafo de estado mental. Passe o mouse num indicador para ver o caminho dele; toque para abrir como ele se calcula.', comoLer('origens')),
+    h('div', 'fluxo-txt', { style: 'margin-bottom:16px' }, Object.entries(ORIG).map(([k, o]) => h('div', k, h('h3', null, o.g + ' ' + o.nome), h('p', 'obs', o.o), h('p', 'rot', CONJ.flatMap((c) => c.ids).filter((id) => IND[id].o[0] === k).join(' · '))))),
+    bloco('', fig, listaEstreita),
+    bloco('', h('h2', null, 'O que vem da ASL, sem mudança'), h('p', 'obs', 'Estes indicadores são copiados do JSON da ASL desta consulta. Pontuar de novo criaria duas notas para a mesma coisa.'),
+      h('div', { style: 'overflow-x:auto' }, h('table', 'tabela', h('thead', null, h('tr', null, h('th', null, 'EDLP'), h('th', null, 'Campo da ASL'), h('th', null, 'Nesta consulta'))),
+        h('tbody', null, mapa.map(([id, campo]) => { const v = D(e)[id]; const res = id === 'AF1' ? 'valência ' + afAsl(e).valencia + ', ativação ' + afAsl(e).ativacao : id === 'CG1' ? (caveRuins(v) ? 'é dela ' + fmt(caveRuins(v).i, 1) : 'menos de 4 explicações') : id === 'CG2' ? 'típica ' + (v || {}).nota_tipica : id === 'LG6' ? L(v).length + ' fenômenos' : id === 'LG7' ? 'comuns ' + (v || {}).comuns : id === 'RR1' ? 'média ' + fmt(raMedia(v), 1) : 'típica ' + (v || {}).nota_tipica;
+          return h('tr', null, h('td', null, indLink(id), ' ', IND[id].t), h('td', null, h('code', null, campo)), h('td', null, res)); }))))),
+    bloco('sup', h('h2', null, 'Por que três origens'), h('p', 'leitura', 'Quando um número calculado e um pontuado apontam para o mesmo lado (a valência que a ASL leu e a das palavras), o achado é firme. Quando divergem, a divergência é ela mesma informação: muitas vezes a pessoa sente o que não nomeia, ou nomeia o que já não sente. Toda conta fica com o código, para o modelo não produzir números que parecem exatos sem ser.')));
+}
+
+/* Conjuntos */
+function vConjunto(e) {
+  const c = CONJ.find((x) => x.k === E.conj) || CONJ[0]; const cj = (P(e).conjuntos || {})[c.k] || {};
+  const tabs = h('div', 'tabs', CONJ.map((x) => h('button', { class: 'domb', type: 'button', 'aria-current': String(x.k === c.k), onclick: () => irPara('conjunto', x.k) }, h('b', null, x.curto || x.nome), h('span', null, x.ids.length + ' indicadores'))));
+  const cards = c.ids.map((id) => { let corpo; try { corpo = CORPO[id](e); } catch (err) { console.error(err); corpo = vazio('Não foi possível desenhar: ' + err.message); } return cartao(id, corpo, { largo: LARGOS.has(id) }); });
+  setTimeout(() => { if (E.foco) { const n = $('ind-' + E.foco); E.foco = null; if (n) { n.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' }); n.style.borderColor = 'var(--ac)'; } } }, 60);
+  return h('div', null, tabs,
+    cabeca('Conjunto ' + c.nome.toLowerCase(), c.nome, 'Olha ' + c.olha + '.'),
+    bloco('sup', h('h2', null, 'O que os indicadores mostram'), cj.leitura ? h('p', 'leitura', cj.leitura) : vazio('Sem leitura deste conjunto.'), quotes(cj.trechos),
+      L(cj.indicadores_citados).length ? h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px' }, h('span', 'rot', 'Citados na leitura:'), L(cj.indicadores_citados).map(indLink)) : null,
+      L(cj.cuidados).length ? h('div', 'aviso', { style: 'margin:12px 0 0' }, h('b', null, 'Ler com reserva: '), L(cj.cuidados).join(' ')) : null),
+    h('div', 'inds', cards));
+}
+
+/* Linha: a consulta vez por vez, tocável */
+let relogio = null;
+function parar() { if (relogio) clearInterval(relogio); relogio = null; E.tocando = false; }
+function eventos(e) {
+  const ev = []; const p = P(e);
+  L((p.gottschalk_gleser || {}).referencias).forEach((r) => ev.push({ faixa: r.escala === 'ansiedade' ? 'ans' : 'hos', vez: r.vez, peso: r.peso, t: (r.escala === 'ansiedade' ? 'Ansiedade de ' : 'Hostilidade ') + NOME_SUB[r.subescala] + ' · peso ' + r.peso, trecho: r.trecho, id: 'AF4' }));
+  L((p.ccrt || {}).episodios).forEach((x) => ev.push({ faixa: 'ep', vez: x.de, ate: x.ate, sinal: (x.resposta_do_outro || {}).sinal, t: 'Episódio com ' + x.com_quem + ' · desejo: ' + ((x.desejo || {}).categoria || '—') + ' · resposta do outro: ' + ((x.resposta_do_outro || {}).categoria || '—') + ' · resposta de si: ' + ((x.resposta_de_si || {}).categoria || '—'), trecho: (x.resposta_do_outro || {}).trecho, id: 'RR5' }));
+  L((I(e).AF5 || {}).vezes_com_conexao).forEach((v) => ev.push({ faixa: 'con', vez: v, t: 'Bloco de Conexão: emoção e abstração juntas', id: 'AF5' }));
+  L(p.voce_generico).forEach((x) => ev.push({ faixa: 'voc', vez: x.vez, t: '"Você" genérico', trecho: x.trecho, id: 'RR3' }));
+  L(p.fala_sobre_a_fala).forEach((x) => ev.push({ faixa: 'fal', vez: x.vez, t: x.tipo === 'autocorrecao' ? 'Autocorreção' : 'Comentário sobre a fala', trecho: x.trecho, id: 'RR9' }));
+  const m = p.mas_a || {}; [['autorreflexividade', 'autorreflexividade'], ['mente_do_outro', 'mente do outro'], ['descentracao', 'descentração'], ['dominio', 'domínio']].forEach(([k, t]) => L((m[k] || {}).trechos).forEach((x) => ev.push({ faixa: 'mas', vez: x.vez, t: 'Metacognição · ' + t + ' (nota ' + (m[k] || {}).nota + ')', trecho: x.trecho, id: 'RR8' })));
+  L(D(e).LG6).forEach((x) => ev.push({ faixa: 'tlc', vez: x.vez, t: 'TLC · ' + x.fenomeno + ', gravidade ' + x.gravidade, trecho: x.trecho, id: 'LG6' }));
+  return ev.filter((x) => num(x.vez) != null);
+}
+const FAIXAS = [['ans', 'Ansiedade', 'Ans'], ['hos', 'Hostilidade', 'Host'], ['ep', 'Episódios', 'Epis'], ['con', 'Conexão', 'Con'], ['voc', '"Você"', 'Você'], ['fal', 'Sobre a fala', 'Fala'], ['mas', 'Metacognição', 'MAS'], ['tlc', 'TLC', 'TLC']];
+function vLinha(e) {
+  const T = vezTotal(e); const ev = eventos(e); E.vez = Math.min(Math.max(1, E.vez || 1), T);
+  const agora = h('div', 'agora');
+  const slider = h('input', { type: 'range', min: 1, max: T, value: E.vez, 'aria-label': 'Vez de fala' });
+  const btn = h('button', { class: 'bt pri', type: 'button' }, E.tocando ? 'Pausar' : 'Tocar a consulta');
+  let fig = null;
+  const atualiza = () => {
+    slider.value = E.vez; const t = temaDa(e, E.vez); const aqui = ev.filter((x) => (x.ate ? E.vez >= x.vez && E.vez <= x.ate : Math.abs(x.vez - E.vez) <= 0));
+    agora.replaceChildren(h('h3', null, 'Vez ', h('span', 'num', String(E.vez)), ' de ' + T + (t ? ' · ' + t : '')), aqui.length ? aqui.map((x) => h('div', 'q', h('b', null, x.t), x.trecho ? [' ', q(x.trecho)] : null)) : h('p', 'obs', { style: 'margin:4px 0 0' }, 'Nada marcado nesta vez.'));
+    if (fig && fig.__desenho) fig.__desenho();
+  };
+  slider.oninput = () => { parar(); btn.textContent = 'Tocar a consulta'; E.vez = +slider.value; atualiza(); };
+  btn.onclick = () => { if (E.tocando) { parar(); btn.textContent = 'Tocar a consulta'; return; } if (E.vez >= T) E.vez = 1; E.tocando = true; btn.textContent = 'Pausar';
+    relogio = setInterval(() => { if (!document.body.contains(btn)) return parar(); E.vez += 1; if (E.vez >= T) { E.vez = T; parar(); btn.textContent = 'Tocar de novo'; } atualiza(); }, reduzido ? 600 : 240); };
+  fig = figura(null, (svg, f) => {
+    const W = f.clientWidth; const vert = innerWidth < 640; const nF = FAIXAS.length;
+    const m = vert ? { l: 34, r: 8, t: 54, b: 8 } : { l: 104, r: 12, t: 8, b: 26 };
+    const banda = vert ? 26 : 30, lane = vert ? Math.max(24, (W - m.l - m.r - banda - 8) / nF) : 30;
+    const comp = vert ? Math.max(T * 9, 420) : W - m.l - m.r; const H = vert ? m.t + comp + m.b : m.t + banda + 8 + nF * lane + m.b;
+    f.style.height = H + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+    const P0 = (v) => (vert ? m.t : m.l) + (v - 0.5) / T * comp; const passo = comp / T;
+    const C0 = (k) => (vert ? m.l + banda + 8 + k * lane + lane / 2 : m.t + banda + 8 + k * lane + lane / 2);
+    const pos = (main, cross) => (vert ? [cross, main] : [main, cross]);
+    L(D(e).percurso).forEach((p) => { const a = P0(p.de) - passo / 2, b = P0(p.ate) + passo / 2; const v = valTema(e, p.tema) ?? 5;
+      const r = vert ? s('rect', { x: m.l, y: a, width: banda, height: b - a, fill: vcor(v), stroke: 'var(--bg)', 'stroke-width': 2, rx: 4 }) : s('rect', { x: a, y: m.t, width: b - a, height: banda, fill: vcor(v), stroke: 'var(--bg)', 'stroke-width': 2, rx: 4 });
+      svg.append(r); dica(r, p.tema, ['vezes ' + p.de + '–' + p.ate, 'valência do tema ' + v]);
+      if (!vert && b - a > 70) svg.append(s('text', { x: a + 6, y: m.t + banda / 2 + 4, class: 't', style: 'pointer-events:none' }, p.tema.length > (b - a) / 7.5 ? p.tema.slice(0, Math.floor((b - a) / 7.5) - 1) + '…' : p.tema)); });
+    FAIXAS.forEach(([k, nome, curto], i) => { if (vert) { const tx = s('text', { x: C0(i), y: m.t - 8, 'text-anchor': 'start', transform: `rotate(-55 ${C0(i)} ${m.t - 8})` }, curto); svg.append(tx); svg.append(s('line', { x1: C0(i), x2: C0(i), y1: m.t, y2: m.t + comp, stroke: 'var(--line)' })); }
+      else { svg.append(s('text', { x: m.l - 10, y: C0(i) + 4, 'text-anchor': 'end' }, nome), s('line', { x1: m.l, x2: m.l + comp, y1: C0(i), y2: C0(i), stroke: 'var(--line)' })); } });
+    if (vert) svg.append(s('text', { x: m.l + 2, y: m.t - 8, transform: `rotate(-55 ${m.l + 2} ${m.t - 8})` }, 'Tema'));
+    const cursor = vert ? s('rect', { x: m.l - 4, y: P0(E.vez) - passo / 2, width: W - m.l - m.r + 4, height: passo, fill: 'var(--ac2)', stroke: 'var(--ac)', rx: 3 }) : s('rect', { x: P0(E.vez) - passo / 2, y: m.t - 4, width: passo, height: H - m.t - m.b + 8, fill: 'var(--ac2)', stroke: 'var(--ac)', rx: 3 });
+    svg.prepend(cursor);
+    const fx = Object.fromEntries(FAIXAS.map(([k], i) => [k, i]));
+    ev.forEach((x) => { const c = C0(fx[x.faixa]); const at = x.ate ? E.vez >= x.vez && E.vez <= x.ate : x.vez === E.vez; let n;
+      if (x.faixa === 'ep') { const a = P0(x.vez) - passo / 2, b = P0(x.ate) + passo / 2; const cor = x.sinal === 'positivo' ? 'var(--pos)' : x.sinal === 'negativo' ? 'var(--neg)' : 'var(--mid)';
+        n = vert ? s('rect', { x: c - 6, y: a, width: 12, height: b - a, rx: 6, fill: cor, opacity: at ? 1 : 0.7 }) : s('rect', { x: a, y: c - 6, width: b - a, height: 12, rx: 6, fill: cor, opacity: at ? 1 : 0.7 }); }
+      else { const [cx, cy] = pos(P0(x.vez), c); const r = x.peso ? 3 + x.peso * 1.6 : 6; const cor = at ? 'var(--ac)' : 'var(--ink)';
+        n = x.faixa === 'mas' || x.faixa === 'tlc' ? s('path', { d: `M${cx} ${cy - r}l${r} ${r}-${r} ${r}-${r}-${r}z`, fill: cor }) : x.faixa === 'con' ? s('rect', { x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, fill: 'none', stroke: cor, 'stroke-width': 2.5 }) : s('circle', { cx, cy, r, fill: cor }); }
+      n.style.cursor = 'pointer'; n.addEventListener('click', () => { parar(); btn.textContent = 'Tocar a consulta'; E.vez = x.vez; atualiza(); }); dica(n, 'Vez ' + x.vez + (x.ate ? '–' + x.ate : '') + ' · ' + (temaDa(e, x.vez) || ''), [x.t, x.trecho ? '“' + x.trecho + '”' : '']); svg.append(n); });
+    if (!vert) [1, Math.round(T / 4), Math.round(T / 2), Math.round(3 * T / 4), T].forEach((v) => svg.append(s('text', { x: P0(v), y: H - 6, 'text-anchor': 'middle', class: 'n' }, String(v))));
+    svg.onclick = (evt) => { if (evt.target !== svg) return; const r = svg.getBoundingClientRect(); const d = vert ? evt.clientY - r.top : evt.clientX - r.left; const v = Math.round((d - (vert ? m.t : m.l)) / passo + 0.5); if (v >= 1 && v <= T) { parar(); btn.textContent = 'Tocar a consulta'; E.vez = v; atualiza(); } };
+  }, 'A consulta vez por vez, com o que o EDLP marcou em cada vez');
+  setTimeout(atualiza, 0);
+  const cont = {}; ev.forEach((x) => { cont[x.faixa] = (cont[x.faixa] || 0) + 1; });
+  return h('div', null,
+    cabeca('A consulta vez por vez', 'Onde cada coisa aparece', 'Cada coluna é uma vez de fala do paciente, com a cor da valência do tema. Toque a consulta para ver, vez por vez, o que o EDLP marcou e o trecho; toque numa marca para ir até ela.', comoLer('linha')),
+    h('div', 'perc', h('div', 'ctrl', btn, slider), h('div', 'agora-lugar', agora), bloco('', fig),
+      h('div', 'legd', FAIXAS.map(([k, nome]) => h('span', null, nome + ' ' + (cont[k] || 0))), h('span', null, h('i', { style: 'background:var(--neg)' }), 'episódio com resposta negativa'), h('span', null, h('i', { style: 'background:var(--pos)' }), 'positiva'))));
+}
+
+/* Temas */
+function vTemas(e) {
+  const pt = L(e.calculado.por_tema); if (!pt.length) return h('div', null, cabeca('Temas', 'Os indicadores por tema'), vazio('Sem valores por tema.'));
+  const inst = new Set(L(e.calculado.instavel_temas)); const T = vezTotal(e);
+  const cols = [
+    ['Vezes', (t) => t.vezes / T, (v) => pct(v), null], ['Valência (ASL)', (t) => valTema(e, t.tema), (v) => fmt(v), 'val', 'AF1'],
+    ['Emoção negativa', (t) => get(t, 'indicadores.AF3.negativas_por_mil'), (v) => fmt(v, 1), 'seq', 'AF3'], ['Absolutistas', (t) => get(t, 'indicadores.CG3.por_mil'), (v) => fmt(v, 1), 'seq', 'CG3'],
+    ['LSCz', (t) => get(t, 'indicadores.LG3.lsc_z'), (v) => fmt(v, 1), 'inv', 'LG3'], ['Coerência', (t) => get(t, 'indicadores.LG4.media'), (v) => fmt(v, 2), 'inv', 'LG4'], ['"Eu" por mil', (t) => get(t, 'indicadores.RR3.eu_por_mil'), (v) => fmt(v, 1), 'seq', 'RR3']];
+  const ext = cols.map(([, f]) => { const v = pt.map(f).filter((x) => num(x) != null); return [Math.min(...v), Math.max(...v)]; });
+  const tab = h('table', 'tabela', h('thead', null, h('tr', null, h('th', null, 'Tema'), cols.map(([t, , , , id]) => h('th', null, t, id ? [' ', h('span', 'idt', id)] : null)))),
+    h('tbody', null, pt.map((t) => h('tr', null, h('td', null, h('b', null, t.tema), h('div', 'obs', fmt(t.palavras) + ' palavras' + (inst.has(t.tema) ? ' · instável' : ''))),
+      cols.map(([nome, f, fm, tipo], j) => { const v = f(t); const [a, b] = ext[j]; let fundo = 'var(--sup)';
+        if (num(v) != null && tipo === 'val') fundo = 'color-mix(in oklab,' + vcor(v) + ' 70%,var(--bg))';
+        else if (num(v) != null && tipo) { const k = b > a ? (v - a) / (b - a) : 0.5; const r = tipo === 'inv' ? 1 - k : k; fundo = 'color-mix(in oklab,var(--ink) ' + Math.round(6 + r * 40) + '%,var(--bg))'; }
+        const td = h('td', 'c' + (inst.has(t.tema) && tipo && tipo !== 'val' ? ' hach' : ''), fm(v)); td.style.backgroundColor = fundo; dica(td, t.tema + ' · ' + nome, [fm(v), inst.has(t.tema) ? 'menos de 300 palavras: valor instável' : '']); return td; })))));
+  return h('div', null,
+    cabeca('Temas', 'Os indicadores dentro de cada tema', 'Cada linha é um tema da ASL. Quanto mais escura a célula, mais o valor pesa para o lado que costuma acompanhar sofrimento naquela medida (mais palavras negativas, mais absolutistas, menos conexão, menos coerência, mais "eu"). A valência usa as cores da ASL.', comoLer('temas')),
+    bloco('', h('div', { style: 'overflow-x:auto' }, tab), inst.size ? h('p', 'obs', 'Tracejado: tema com menos de 300 palavras do paciente; o valor é instável.') : null),
+    bloco('sup', h('h2', null, 'Como ler a tabela'), h('p', 'obs', 'Os tons comparam os temas desta consulta entre si, não com uma norma. Um tema escuro em várias colunas é onde a forma da fala e o afeto mudam juntos; um tema escuro numa coluna só pede o cartão daquele indicador.')));
+}
+
+/* Ao longo */
+const SERIES = [
+  ['AF1', 'Valência (ASL)', (e) => afAsl(e).valencia, 1, 9, 0, null], ['AF2', 'Valência das palavras', (e) => get(I(e), 'AF2.valencia'), 1, 9, 1, 'AF2.valencia'],
+  ['AF3', 'Emoção negativa por mil', (e) => get(I(e), 'AF3.negativas_por_mil'), 0, null, 1, 'AF3.negativas_por_mil'], ['AF3', 'Emoção positiva por mil', (e) => get(I(e), 'AF3.positivas_por_mil'), 0, null, 1, 'AF3.positivas_por_mil'],
+  ['AF4', 'Ansiedade (Gottschalk-Gleser)', (e) => get(P(e), 'gottschalk_gleser.escores.ansiedade'), 0.7, null, 2, null], ['AF5', 'Conexão (parte da fala)', (e) => get(I(e), 'AF5.conexao'), 0, null, 2, 'AF5.conexao'],
+  ['CG3', 'Absolutistas por mil', (e) => get(I(e), 'CG3.por_mil'), 0, null, 1, 'CG3.por_mil'], ['CG4', 'Distorções por mil', (e) => get(I(e), 'CG4.por_mil'), 0, null, 1, 'CG4.por_mil'],
+  ['CG5', 'Verbos no futuro', (e) => get(I(e), 'CG5.futuro'), 0, null, 2, 'CG5.futuro'], ['CG6', 'Compreensão por mil', (e) => get(I(e), 'CG6.compreensao_por_mil'), 0, null, 1, 'CG6.compreensao_por_mil'],
+  ['LG2', 'Diversidade (MATTR)', (e) => get(I(e), 'LG2.mattr'), 0.4, 0.9, 2, 'LG2.mattr'], ['LG3', 'Grafo da fala (LSCz)', (e) => get(I(e), 'LG3.lsc_z'), -3, 3, 1, 'LG3.lsc_z'], ['LG4', 'Coerência entre falas', (e) => get(I(e), 'LG4.media'), 0, 1, 2, 'LG4.media'],
+  ['RR3', '"Eu" por mil', (e) => get(I(e), 'RR3.eu_por_mil'), 0, null, 1, 'RR3.eu_por_mil'], ['RR3', '"Nós" por mil', (e) => get(I(e), 'RR3.nos_por_mil'), 0, null, 1, 'RR3.nos_por_mil'], ['RR4', 'Distância social', (e) => get(I(e), 'RR4.distancia_social'), 0, 1, 2, 'RR4.distancia_social'],
+  ['RR7', 'Função reflexiva (ASL)', (e) => get(D(e), 'RR7.nota_tipica'), -1, 9, 0, null], ['RR8', 'Metacognição (MAS-A, total)', (e) => get(P(e), 'mas_a.total'), 0, 28, 0, 'RR8.total']];
+function vAoLongo() {
+  const cs = E.dados.consultas.map((c, i) => ({ c, i })).filter((x) => x.c.edlp);
+  if (cs.length < 2) return h('div', null, cabeca('Ao longo das consultas', 'Os indicadores ao longo das consultas'), h('p', 'aviso', 'Só há uma consulta com EDLP. Com duas ou mais, aqui aparece como cada indicador muda; a partir da terceira, com a faixa habitual da pessoa.'));
+  const rot = cs.map((x) => dataCurta(x.c.edlp.consulta && x.c.edlp.consulta.data || x.c.consulta)); const iAtual = cs.findIndex((x) => x.i === E.i); const eAt = (cs[iAtual] || cs[cs.length - 1]).c.edlp;
+  const mult = ([id, t, f, mn0, mx0, d, campo], k) => {
+    const vals = cs.map((x) => { try { return num(f(x.c.edlp)); } catch (err) { return null; } }); const ok = vals.map((v, i) => [i, v]).filter((x) => x[1] != null); if (ok.length < 2) return null;
+    const st = campo ? sit(eAt, campo) : null; const fx = faixaDe(st);
+    const top = mx0 != null ? mx0 : Math.ceil(Math.max(...ok.map((x) => x[1]), fx ? fx[1] : 0) * 1.2 * (d >= 2 ? 10 : 1)) / (d >= 2 ? 10 : 1); const mn = mn0, mx = top > mn ? top : mn + 1;
+    const fig = figura(120, (svg, f2) => {
+      const W = f2.clientWidth, H = 120, m = { l: 32, r: 12, t: 10, b: 22 }; const X = (i) => m.l + i / (cs.length - 1) * (W - m.l - m.r), Y = (v) => H - m.b - (Math.max(mn, Math.min(mx, v)) - mn) / (mx - mn) * (H - m.t - m.b);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+      if (fx) { const r = s('rect', { x: m.l, width: W - m.l - m.r, y: Y(fx[1]), height: Math.max(2, Y(fx[0]) - Y(fx[1])), fill: 'color-mix(in oklab,var(--ink) 9%,transparent)', rx: 4 }); svg.append(r); dica(r, 'Faixa habitual até ' + rot[iAtual], 'média ' + fmt(st.media, d) + ' ± 2 desvios'); }
+      [mn, mx].forEach((v) => svg.append(s('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }), s('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'n' }, fmt(v, d >= 2 ? 1 : 0).replace('-', '−'))));
+      const linha = s('polyline', { points: ok.map(([i, v]) => X(i) + ',' + Y(v)).join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linejoin': 'round' });
+      if (!reduzido) { const comp = ok.reduce((a, [i, v], j) => (j ? a + Math.hypot(X(i) - X(ok[j - 1][0]), Y(v) - Y(ok[j - 1][1])) : 0), 0); linha.style.strokeDasharray = comp; linha.style.strokeDashoffset = comp; linha.style.transition = 'stroke-dashoffset .9s ease ' + (k * 40) + 'ms'; requestAnimationFrame(() => requestAnimationFrame(() => { linha.style.strokeDashoffset = 0; })); }
+      svg.append(linha);
+      ok.forEach(([i, v]) => { const c = s('circle', { cx: X(i), cy: Y(v), r: i === iAtual ? 6 : 4, fill: i === iAtual ? 'var(--ac)' : 'var(--bg)', stroke: i === iAtual ? 'var(--ac)' : 'var(--ink)', 'stroke-width': 2, style: 'cursor:pointer' }); svg.append(c); dica(c, rot[i], fmt(v, d)); c.addEventListener('click', () => { E.i = cs[i].i; guardaUrl(); render(); }); });
+      rot.forEach((r, i) => svg.append(s('text', { x: X(i), y: H - 4, 'text-anchor': i === 0 ? 'start' : i === rot.length - 1 ? 'end' : 'middle', class: 'n' }, r)));
+    }, t);
+    const pri = ok[0][1], ult = ok[ok.length - 1][1];
+    return h('div', 'mult', h('div', 'tit', h('span', { class: 'rot', style: 'color:var(--ink)' }, h('span', 'idt', id), ' ', t), h('button', { class: 'bt q', type: 'button', onclick: () => folha(id), 'aria-label': 'Como ler ' + id }, '')),
+      h('div', 'linha2', h('span', 'obs', fmt(pri, d) + ' → ' + fmt(ult, d)), selo(st, true)), fig);
+  };
+  const ordem = CONJ.map((c) => ({ c, ss: SERIES.filter((x) => CONJ_DE[x[0]] === c.k) }));
+  return h('div', null,
+    cabeca('Ao longo das consultas', 'Como os indicadores mudam', 'O ponto em ametista é a consulta escolhida; a faixa clara é a variação habitual da pessoa até ela (a partir da terceira consulta). Toque num ponto para abrir outra consulta.', comoLer('serie')),
+    ordem.map(({ c, ss }) => h('section', { style: 'margin-bottom:20px' }, h('h2', { style: 'margin-bottom:10px' }, c.nome), h('div', 'mults', ss.map(mult).filter(Boolean)))),
+    bloco('', h('h2', null, 'O que mudou, consulta a consulta'), cs.map((x, i) => h('div', 'ep', { style: 'grid-template-columns:5em minmax(0,1fr)' }, h('b', 'num', rot[i]), h('span', null, x.c.edlp.pontuado && x.c.edlp.pontuado.mudanca ? x.c.edlp.pontuado.mudanca : h('span', 'obs', L(x.c.edlp.pontuado && x.c.edlp.pontuado.limites).join(' ') || 'Sem linha de base.'))))));
+}
+
+/* ======================= navegação ======================= */
+const VISTAS = { visao: vVisao, origem: vOrigem, conjunto: vConjunto, linha: vLinha, temas: vTemas, 'ao-longo': vAoLongo };
+const CHAVE_CONJ = { afetivo: 'afetivo', cognitivo: 'cognitivo', linguistico: 'linguistico', referencial: 'referencial_relacional_metalinguistico' };
+function lerHash() {
+  const hs = (location.hash || '').slice(1);
+  if (hs.startsWith('conjunto-')) { E.vista = 'conjunto'; E.conj = CHAVE_CONJ[hs.slice(9)] || 'afetivo'; }
+  else if (VISTAS[hs]) E.vista = hs;
+}
+function irPara(v, sub, foco) {
+  if (v !== 'linha') parar();
+  E.vista = v; if (v === 'conjunto' && sub) E.conj = sub; E.foco = foco || null;
+  const curto = Object.entries(CHAVE_CONJ).find(([, k]) => k === E.conj)[0];
+  const hs = v === 'conjunto' ? 'conjunto-' + curto : v;
+  try { if (location.hash.slice(1) !== hs) history.pushState(null, '', '#' + hs); } catch (e) { /* sem histórico */ }
+  render(); if (!foco) scrollTo(0, 0); $('vista').focus({ preventScroll: true });
+}
+addEventListener('popstate', () => { lerHash(); render(); });
+addEventListener('hashchange', () => { lerHash(); render(); });
+$('trilho').querySelectorAll('.vb').forEach((b) => b.addEventListener('click', () => irPara(b.dataset.v)));
+let largura = innerWidth; addEventListener('resize', () => { if ((largura < 640) !== (innerWidth < 640) && E.vista === 'linha') render(); largura = innerWidth; });
+function render() {
+  observados.forEach((f) => ro.unobserve(f)); observados.clear(); tip.hidden = true;
+  $('trilho').querySelectorAll('.vb').forEach((b) => b.setAttribute('aria-current', String(b.dataset.v === E.vista)));
+  const cons = $('consultas'); cons.replaceChildren();
+  if (E.dados) E.dados.consultas.forEach((c, i) => cons.append(h('button', { class: 'cons', type: 'button', 'aria-current': String(i === E.i), title: c.erro || '', onclick: () => { parar(); E.i = i; E.vez = 1; guardaUrl(); render(); } }, 'Consulta ' + (i + 1), h('b', null, dataCurta((c.edlp && c.edlp.consulta && c.edlp.consulta.data) || c.data || c.consulta)))));
+  const m = $('vista');
+  if (E.erro) { m.replaceChildren(h('p', 'aviso', E.erro)); return; }
+  if (!E.dados) { m.replaceChildren(h('p', 'obs', 'Carregando…')); return; }
+  if (!E.dados.consultas.length) { m.replaceChildren(cabeca(E.slug, 'Sem EDLP', 'Este paciente ainda não tem EDLP (patients/' + E.slug + '/<consulta>/edlp/*.json).')); return; }
+  const c = E.dados.consultas[E.i];
+  const avisoEx = E.dados.exemplo ? h('p', 'aviso', 'Paciente, falas e números de exemplo, fictícios, no formato do arquivo final do EDLP. É a mesma paciente da ASL de exemplo.') : null;
+  if (!c.edlp && E.vista !== 'ao-longo') { m.replaceChildren(avisoEx || '', h('p', 'aviso', 'Esta consulta tem um arquivo de EDLP que não pôde ser lido: ' + (c.erro || 'formato desconhecido') + '.')); return; }
+  try { m.replaceChildren(...[avisoEx, VISTAS[E.vista](c.edlp)].filter(Boolean)); }
+  catch (e) { console.error(e); m.replaceChildren(h('p', 'aviso', 'Não foi possível desenhar esta vista: ' + (e.message || e))); }
+}
+const st = document.createElement('style'); st.textContent = '@keyframes flui{to{stroke-dashoffset:-56}}'; document.head.append(st);
+lerHash(); pacientes();
+}
+</script>
+</body>
+</html>

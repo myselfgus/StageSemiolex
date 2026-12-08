@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Início · Semiolex</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.8 2.4 20.4 19.2' fill='none' stroke='%236e3ead' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='12' rx='5.2' ry='8.6'/%3E%3Cpath d='M6.8 12h10.4'/%3E%3Cpath d='M4.3 15.6c-.9-2.3-.9-4.9 0-7.2'/%3E%3Cpath d='M3.1 9.4 4.3 8.2l1.3 1'/%3E%3Cpath d='M19.7 8.4c.9 2.3.9 4.9 0 7.2'/%3E%3Cpath d='M20.9 14.6l-1.2 1.2-1.3-1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/settler-extra.css?v=00533fae">
+<script src="/settler-wls.js?v=925079e7" defer></script>
+<style>
+/* VOICE a entrada do médico: primeiro a escolha do paciente, depois onde está o caso e para onde ir
+   IDEA um hub: sem paciente, só a escolha; com paciente, as consultas no tempo, a leitura do caso, as páginas de cada consulta e o PDF
+   COLOUR os mesmos tokens de /asl e /edlp: branco e zinco, ametista só para o que está escolhido
+   TYPE as fontes do Semiolex (Commissioner nos títulos, Nunito Sans no texto, Lexend nos rótulos, Familjen Grotesk nos números)
+   LAYOUT uma coluna no celular; no computador, consultas e páginas à esquerda e a leitura do caso à direita */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121214);--sup:light-dark(#fafafa,#1a1a1d);--sup2:light-dark(#f4f4f5,#232327);
+--ink:light-dark(#18181b,#f4f4f5);--ink2:light-dark(#52525b,#a1a1aa);--ink3:light-dark(#71717a,#8b8b94);
+--line:light-dark(#e4e4e7,#2b2b30);--line2:light-dark(#d4d4d8,#3f3f46);
+--ac:light-dark(#6e3ead,#a98be0);--ac2:light-dark(#f2eef9,#2a2236);--ac3:light-dark(#c7b8e5,#56437a);
+--neg:light-dark(#b24f37,#e0775e);
+--f-tit:var(--font-serif,"Commissioner"),ui-sans-serif,system-ui,sans-serif;--f-txt:var(--font-body,"Nunito Sans"),ui-sans-serif,system-ui,sans-serif;
+--f-rot:"Lexend",ui-sans-serif,system-ui,sans-serif;--f-num:var(--font-mono,"Familjen Grotesk"),ui-sans-serif,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--f-txt);overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h1{font:300 clamp(30px,3.6vw,44px)/1.06 var(--f-tit);letter-spacing:-.04em}
+h2{font:300 clamp(22px,2.4vw,30px)/1.1 var(--f-tit);letter-spacing:-.035em}
+h3{font:500 17px/1.3 Mulish,var(--f-txt);margin:22px 0 8px}
+h4{font:500 16px/1.3 Mulish,var(--f-txt);margin:0 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.rot{font:500 13px/1.3 var(--f-rot);color:var(--ink2)}
+.obs{font-size:14px;color:var(--ink2)}
+.num{font-family:var(--f-num);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fio{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;background:linear-gradient(90deg,transparent,var(--ac),var(--ac),transparent)}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));min-height:58px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:200 20px/1 var(--font-display,"Lexend"),sans-serif;letter-spacing:-.065em}
+.marca svg{width:22px;height:22px;color:var(--ac)}
+.pagina{font:500 13px var(--f-rot);color:var(--ac);background:var(--ac2);border-radius:6px;padding:4px 8px}
+.cons:focus-visible,.bt:focus-visible,.card:focus-visible,.aba:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.topo #trocar{margin-left:auto}
+.topo .sair{margin-left:auto;font:500 13px var(--f-rot);color:var(--ink2);text-decoration:none}
+/* corpo */
+main{padding:clamp(20px,3vw,40px) clamp(16px,3.4vw,48px) 64px;max-width:1320px;margin:0 auto;outline:none}
+.cab{margin-bottom:22px}
+.cab .rot{margin-bottom:6px}
+.resumo{font:300 clamp(18px,1.8vw,22px)/1.45 var(--f-tit);letter-spacing:-.02em;max-width:64ch;margin:12px 0 0;color:var(--ink)}
+.grade{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.bloco{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:clamp(16px,2.2vw,26px);margin-bottom:20px}
+.tit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.tit h2{display:flex;align-items:center;gap:10px}
+.tit h2 .ic{width:20px;height:20px;color:var(--ac);display:inline-grid}
+.tit h2 .ic svg{width:20px;height:20px}
+.bt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--bg);border-radius:10px;padding:0 14px;min-height:40px;cursor:pointer;font:400 14px "Schibsted Grotesk",var(--f-rot);color:var(--ink);text-decoration:none}
+.bt:hover{background:var(--sup2)}
+.bt[disabled]{opacity:.55;cursor:default}
+.bt.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bt.pri:hover{background:color-mix(in oklab,var(--ink) 88%,var(--bg))}
+.bt .ic{width:16px;height:16px;display:inline-grid}.bt .ic svg{width:16px;height:16px}
+.aviso{border:1px dashed var(--line2);border-radius:12px;padding:12px 14px;color:var(--ink2);font-size:14px;margin-bottom:14px}
+.aviso.forte{border-style:solid;border-color:var(--ac3);background:var(--ac2);color:var(--ink)}
+.falha{border:1px solid color-mix(in oklab,var(--neg) 50%,var(--line));border-radius:12px;padding:12px 14px;color:var(--neg);font-size:14px;margin-bottom:14px}
+.acoes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+/* linha do tempo */
+.tempo{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.tempo::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:var(--line2);border-radius:2px}
+.tempo li{position:relative}
+.cons{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:12px;padding:10px 10px 10px 0;cursor:pointer;color:var(--ink)}
+.cons:hover{background:var(--sup)}
+.cons .pt{width:24px;height:24px;display:grid;place-items:center}
+.cons .pt i{width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--bg)}
+.cons[aria-current=true]{background:var(--ac2);border-color:var(--ac3)}
+.cons[aria-current=true] .pt i{background:var(--ac);border-color:var(--ac);box-shadow:0 0 0 4px var(--ac2)}
+.cons .dt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cons .dt b{font:500 18px/1.2 var(--f-num);letter-spacing:-.03em}
+.cons .dt span{font:500 13px var(--f-rot);color:var(--ink2)}
+.cons[aria-current=true] .dt b{color:var(--ac)}
+.tem{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tg{display:inline-flex;align-items:center;gap:5px;font:500 12.5px/1 var(--f-rot);border:1px solid var(--line2);border-radius:6px;padding:5px 7px;color:var(--ink)}
+.tg::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ink)}
+.tg.nao{color:var(--ink3);border-style:dashed}
+.tg.nao::before{background:none;border:1px solid var(--ink3)}
+/* cartões de acesso */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:150px}
+a.card:hover{border-color:var(--ac3);background:var(--sup)}
+.card .cabc{display:flex;align-items:center;gap:10px}
+.card .cabc .ic{width:22px;height:22px;color:var(--ac);display:inline-grid;flex:none}
+.card .cabc .ic svg{width:22px;height:22px}
+.card h4{margin:0;font-size:17px}
+.card p{font-size:14.5px;color:var(--ink2);margin:0}
+.card .ir{margin-top:auto;font:500 13px var(--f-rot);color:var(--ac)}
+.card.off{background:var(--sup);border-style:dashed}
+.card.off .cabc .ic{color:var(--ink3)}
+.card.off h4{color:var(--ink2)}
+.card.off .por{margin-top:auto;font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px}
+/* leitura do caso */
+.abas{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:none;border:0;background:none;border-bottom:2px solid transparent;padding:10px 12px;cursor:pointer;font:400 15px "League Spartan",var(--f-rot);color:var(--ink2)}
+.aba[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac);font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 13px var(--f-rot);color:var(--ink2);margin-bottom:12px}
+.prosa{font-size:17px;line-height:1.62;max-width:70ch}
+.prosa p{max-width:none}
+.prosa ul{margin:0 0 12px;padding-left:20px}
+.prosa li{margin:0 0 6px}
+.prosa code{font:400 .9em var(--f-num);background:var(--sup2);border-radius:4px;padding:1px 4px}
+.prosa h3:first-child{margin-top:0}
+.pos{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.refs{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.refs li{font-size:14px;color:var(--ink2);padding-left:12px;border-left:2px solid var(--ac3)}
+.fw{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.fw .oq{font-size:14.5px;color:var(--ink2)}
+.achados{display:grid;gap:8px;margin:8px 0 0}
+.achado{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.6fr) minmax(0,1.5fr);gap:10px;font-size:14.5px;padding:8px 0;border-top:1px dashed var(--line)}
+.achado b{font-weight:600}
+.achado .nv{color:var(--ac);font:500 13.5px var(--f-rot)}
+.achado .ev{color:var(--ink2)}
+.hip{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:var(--sup)}
+.hip dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:14.5px}
+.hip dt{font:500 13px var(--f-rot);color:var(--ink2);padding-top:2px}
+.hip dd{margin:0}
+.lst3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.lst3>div{border-top:2px solid var(--ink);padding-top:8px}
+.lst3 ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+details.arq{margin-top:14px;font-size:13px;color:var(--ink2)}
+details.arq summary{cursor:pointer;font:500 13px var(--f-rot)}
+details.arq div{font-family:var(--f-num);word-break:break-all;padding:2px 0}
+/* geração ao vivo */
+.vivo{border:1px solid var(--ac3);background:var(--ac2);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.vivo .cabv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pulso{width:10px;height:10px;border-radius:50%;background:var(--ac);animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{opacity:1}50%{opacity:.25}}
+.vivo .escrita{max-height:46vh;overflow:auto;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.vivo .pensa{max-height:22vh;overflow:auto;margin-top:10px;font-size:13.5px;color:var(--ink2)}
+.vazio{color:var(--ink3);font-style:italic}
+/* escolha do paciente (abertura, sem paciente) */
+.busca{font:400 16px var(--f-txt);color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:0 14px;height:46px;width:min(100%,420px);margin:4px 0 18px}
+.busca:focus-visible,.pac:focus-visible,.dlg input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pacs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pac{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px 16px;cursor:pointer;color:var(--ink)}
+.pac:hover{border-color:var(--ac3);background:var(--sup)}
+.pac b{font:300 21px/1.15 var(--f-tit);letter-spacing:-.03em}
+.pac span{font:400 13px var(--f-num);color:var(--ink3)}
+.cab .acoes{margin:16px 0 0}
+/* exportar PDF */
+.dlg{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:clamp(16px,2.4vw,26px);width:min(48rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain}
+.dlg::backdrop{background:rgb(24 24 27/.35)}
+.dlg h2{margin-bottom:6px}
+.dlg fieldset{border:0;border-top:1px solid var(--line);padding:12px 0 0;margin:14px 0 0;min-width:0}
+.dlg legend{font:500 13px var(--f-rot);color:var(--ink2);padding:0 6px 0 0}
+.dlg .grupo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.dlg .grupo h3{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:6px 16px}
+.checks label{display:flex;gap:8px;align-items:baseline;font-size:15px}
+.checks label.off{color:var(--ink3)}
+.checks small{color:var(--ink3);font-size:12.5px}
+.cont-lugar{margin-top:2px;padding-top:8px;border-top:1px dashed var(--line)}
+.cont-lugar .rot{margin:0 0 6px}
+.checks.cont label{font:500 13px var(--f-rot);color:var(--ink2)}
+.dlg input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px;flex:none;transform:translateY(2px)}
+.todos{display:inline-flex;gap:4px}
+.todos button{font:500 12.5px var(--f-rot);background:none;border:0;color:var(--ac);cursor:pointer;padding:2px 6px;border-radius:6px}
+.todos button:hover{background:var(--ac2)}
+.dlg .fim{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;margin-top:18px}
+.dlg .msg{flex:1 1 100%;font-size:14px;color:var(--ink2);white-space:pre-wrap;max-height:10rem;overflow:auto}
+.dlg .msg.erro{color:var(--neg)}
+@media (max-width:1060px){.grade{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}
+  .achado{grid-template-columns:minmax(0,1fr) auto}.achado .ev{grid-column:1/-1;margin-top:-4px}
+  .lst3{grid-template-columns:minmax(0,1fr)}
+  .hip dl{grid-template-columns:minmax(0,1fr)}.hip dt{padding-top:6px}
+  .prosa{font-size:16px}.marca span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="fio" aria-hidden="true"></div>
+<header class="topo">
+  <a class="marca" href="/wls" title="Início"><svg viewBox="1.8 2.4 20.4 19.2" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5.2" ry="8.6"/><path d="M6.8 12h10.4"/><path d="M4.3 15.6c-.9-2.3-.9-4.9 0-7.2"/><path d="M3.1 9.4 4.3 8.2l1.3 1"/><path d="M19.7 8.4c.9 2.3.9 4.9 0 7.2"/><path d="M20.9 14.6l-1.2 1.2-1.3-1"/></svg><span>Semiolex</span></a>
+  <span class="pagina">Início</span>
+  <a class="bt" id="trocar" href="/wls" hidden><span class="ic" data-icone="pessoas"></span>Trocar de paciente</a>
+  <button class="bt-icones" type="button" data-icone="config" aria-label="Trocar os ícones (Nucleo UI ou Solar)" title="Trocar os ícones (Nucleo UI ou Solar)"></button>
+</header>
+<main id="corpo" tabindex="-1">
+  <section id="escolha" aria-labelledby="t-escolha" hidden>
+    <div class="cab">
+      <div class="rot">Início</div>
+      <h1 id="t-escolha">Escolha o paciente</h1>
+      <p class="resumo">Os pacientes com análise da fala (ASL, EDLP ou ASL·VDLP·GEM). Ao escolher, abrem as consultas, a leitura do caso e as páginas de cada consulta.</p>
+    </div>
+    <input class="busca" id="busca" type="search" placeholder="Buscar pelo nome" aria-label="Buscar paciente pelo nome" autocomplete="off">
+    <ul class="pacs" id="pacs"><li class="obs">Carregando os pacientes…</li></ul>
+  </section>
+  <div id="vista-paciente" hidden>
+  <div class="cab">
+    <div class="rot">Paciente</div>
+    <h1 id="nome">Carregando…</h1>
+    <p class="resumo" id="resumo" hidden></p>
+    <div class="acoes"><button class="bt" id="exportar" type="button" disabled><span class="ic" data-icone="documento"></span>Exportar PDF</button></div>
+  </div>
+  <div class="grade">
+    <div>
+      <section class="bloco" aria-labelledby="t-consultas">
+        <div class="tit"><h2 id="t-consultas"><span class="ic" data-icone="agenda"></span>Consultas</h2><span class="obs" id="n-consultas"></span></div>
+        <p class="obs">Escolha uma consulta para abrir as páginas dela.</p>
+        <ol class="tempo" id="tempo"><li class="obs">Carregando…</li></ol>
+      </section>
+      <section class="bloco" aria-labelledby="t-paginas">
+        <div class="tit"><h2 id="t-paginas"><span class="ic" data-icone="visao"></span>Páginas da consulta</h2><span class="rot num" id="c-escolhida"></span></div>
+        <div class="cards" id="cards"></div>
+      </section>
+    </div>
+    <section class="bloco" aria-labelledby="t-leitura">
+      <div class="tit"><h2 id="t-leitura"><span class="ic" data-icone="frameworks"></span>Leitura do caso</h2></div>
+      <div id="leitura"><p class="obs">Carregando…</p></div>
+    </section>
+  </div>
+  </div>
+</main>
+<dialog class="dlg" id="dlg" aria-labelledby="dlg-t">
+  <form method="dialog" id="dlg-form">
+    <h2 id="dlg-t">Exportar PDF</h2>
+    <p class="obs">Documento com capa (paciente, profissional, CRM e data), os textos e os desenhos das páginas /asl e /edlp refeitos em LaTeX, no mesmo desenho das páginas.</p>
+    <fieldset><legend>Consultas</legend><div class="checks" id="dlg-cons"></div>
+      <span class="todos"><button type="button" data-todos="cons">Marcar todas</button><button type="button" data-nenhum="cons">Desmarcar</button></span></fieldset>
+    <div id="dlg-grupos"></div>
+    <div class="fim">
+      <span class="msg" id="dlg-msg" aria-live="polite"></span>
+      <button class="bt" type="button" id="dlg-tex"><span class="ic" data-icone="arquivo"></span>Baixar .tex</button>
+      <button class="bt" value="cancel" formnovalidate><span class="ic" data-icone="fechar"></span>Fechar</button>
+      <button class="bt pri" type="button" id="dlg-pdf"><span class="ic" data-icone="documento"></span>Gerar PDF</button>
+    </div>
+  </form>
+</dialog>
+<script>
+{
+/* ======================= utilidades (as mesmas da /asl) ======================= */
+const $ = (id) => document.getElementById(id);
+const atribui = (n, at) => { for (const [k, v] of Object.entries(at)) { if (v == null || v === false) continue; if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v); } };
+const ehAttr = (f) => f && typeof f === 'object' && !(f instanceof Node) && !Array.isArray(f);
+const h = (tag, at, ...filhos) => {
+  const n = document.createElement(tag);
+  if (typeof at === 'string') n.className = at; else if (ehAttr(at)) atribui(n, at); else if (at != null) filhos.unshift(at);
+  for (const f of filhos.flat()) { if (f == null || f === false || f === '') continue; if (ehAttr(f)) atribui(n, f); else n.append(f instanceof Node ? f : document.createTextNode(String(f))); }
+  return n;
+};
+const L = (v) => (Array.isArray(v) ? v.filter((x) => x != null && x !== '') : []);
+const dataBr = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (d || '—'); };
+const quando = (iso) => { try { return new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return iso || '—'; } };
+const nfi = (n) => new Intl.NumberFormat('pt-BR').format(n || 0);
+const dur = (s) => (s >= 60 ? Math.floor(s / 60) + ' min ' + (s % 60) + ' s' : s + ' s');
+const params = () => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(); } };
+async function json(u, op) { const r = await fetch(u, Object.assign({ headers: { accept: 'application/json' } }, op || {})); const j = await r.json().catch(() => ({ error: 'resposta inválida' })); if (!r.ok) throw new Error(j.error || ('erro ' + r.status)); return j; }
+
+/* Markdown curto, sem innerHTML: parágrafos, listas (- ou *), títulos (#), **negrito**, *itálico* e `código`. */
+function mdInline(t) {
+  const out = []; const re = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*\s][^*]*\*|`[^`]+`)/g; let i = 0, m;
+  const s = String(t ?? '');
+  while ((m = re.exec(s))) {
+    if (m.index > i) out.push(s.slice(i, m.index));
+    const x = m[0];
+    if (x.startsWith('**') || x.startsWith('__')) out.push(h('strong', null, x.slice(2, -2)));
+    else if (x.startsWith('`')) out.push(h('code', null, x.slice(1, -1)));
+    else out.push(h('em', null, x.slice(1, -1)));
+    i = m.index + x.length;
+  }
+  if (i < s.length) out.push(s.slice(i));
+  return out;
+}
+function md(t) {
+  const out = []; let lista = null, par = [];
+  const fechaPar = () => { if (par.length) { out.push(h('p', null, mdInline(par.join(' ')))); par = []; } };
+  for (const linha of String(t ?? '').split(/\n/)) {
+    const l = linha.trim();
+    const li = /^[-*•]\s+(.*)$/.exec(l) || /^\d+[.)]\s+(.*)$/.exec(l);
+    const ti = /^#{1,6}\s+(.*)$/.exec(l);
+    if (!l) { fechaPar(); lista = null; continue; }
+    if (li) { fechaPar(); if (!lista) { lista = h('ul'); out.push(lista); } lista.append(h('li', null, mdInline(li[1]))); continue; }
+    lista = null;
+    if (ti) { fechaPar(); out.push(h('h4', null, mdInline(ti[1]))); continue; }
+    par.push(l);
+  }
+  fechaPar();
+  return out;
+}
+const mdTodos = (arr) => L([].concat(arr ?? [])).flatMap(md);
+
+/* ======================= estado ======================= */
+// Sem ?p=, a página abre só com a escolha do paciente (nenhum paciente pré-selecionado).
+const E = { slug: null, resumo: null, c: null, leitura: null, conferencia: null, vivo: null, aba: 'leitura', erroL: null, enviando: false };
+let poll = null, pollV = null;
+
+function guardaUrl() {
+  try { const u = new URL(location.href); u.searchParams.set('p', E.slug); if (E.c) u.searchParams.set('c', E.c); else u.searchParams.delete('c'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { /* sem url */ }
+}
+
+/* ======================= escolha do paciente ======================= */
+// A lista vem de /api/pacientes?analisados=1 (nome e slug). O que cada um tem não entra aqui: saber custaria listar as
+// pastas de todas as consultas de cada paciente a cada abertura; aparece ao abrir o paciente.
+let lista = null, erroLista = null;
+const semAcento = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+async function buscarPacientes() {
+  try { lista = (await json('/api/pacientes?analisados=1')).slice().sort((a, b) => String(a.nome || a.slug).localeCompare(String(b.nome || b.slug), 'pt-BR')); erroLista = null; }
+  catch (e) { erroLista = e.message; lista = []; }
+  desenhaEscolha();
+}
+function desenhaEscolha() {
+  const ul = $('pacs');
+  if (!lista) { ul.replaceChildren(h('li', 'obs', 'Carregando os pacientes…')); return; }
+  if (erroLista) { ul.replaceChildren(h('li', 'falha', 'Não foi possível carregar os pacientes: ' + erroLista)); return; }
+  const q = semAcento($('busca').value.trim());
+  const vis = lista.filter((p) => !q || semAcento(p.nome).includes(q) || semAcento(p.slug).includes(q));
+  if (!lista.length) { ul.replaceChildren(h('li', 'vazio', 'Nenhum paciente com análise da fala ainda.')); return; }
+  if (!vis.length) { ul.replaceChildren(h('li', 'vazio', 'Nenhum paciente com esse nome.')); return; }
+  ul.replaceChildren(...vis.map((p) => h('li', null, h('button', { class: 'pac', type: 'button', onclick: () => abrir(p.slug) }, h('b', null, p.nome || nomeDe(p.slug)), h('span', null, p.slug)))));
+}
+$('busca').addEventListener('input', desenhaEscolha);
+$('busca').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; const b = $('pacs').querySelectorAll('.pac'); if (b.length === 1) b[0].click(); });
+function mostrarEscolha() {
+  clearTimeout(poll); clearTimeout(pollV); pollV = null;
+  Object.assign(E, { slug: null, resumo: null, c: null, leitura: null, conferencia: null, vivo: null, erroL: null });
+  $('vista-paciente').hidden = true; $('escolha').hidden = false; $('trocar').hidden = true;
+  document.title = 'Início · Semiolex';
+  if (!lista) buscarPacientes(); else desenhaEscolha();
+  $('busca').focus({ preventScroll: true });
+}
+/* Escolher um paciente: a URL vira /wls?p=<slug> (pushState); voltar no navegador retorna à escolha. */
+function abrir(slug) {
+  try { history.pushState(null, '', '/wls?p=' + encodeURIComponent(slug)); } catch (e) { /* sem histórico */ }
+  carregar(slug, null); scrollTo(0, 0); $('corpo').focus({ preventScroll: true });
+}
+$('trocar').addEventListener('click', (e) => { e.preventDefault(); try { history.pushState(null, '', '/wls'); } catch (err) { /* sem histórico */ } mostrarEscolha(); scrollTo(0, 0); });
+function rota() { const pp = params(); if (pp.get('p')) carregar(pp.get('p'), pp.get('c')); else mostrarEscolha(); }
+addEventListener('popstate', rota);
+const nomeDe = (slug) => String(slug || '').split('-').filter(Boolean).map((p, i) => (i > 0 && ['da', 'das', 'de', 'do', 'dos', 'e'].includes(p) ? p : p.charAt(0).toUpperCase() + p.slice(1))).join(' ');
+
+async function carregar(slug, c) {
+  clearTimeout(poll); clearTimeout(pollV); pollV = null;
+  Object.assign(E, { slug, resumo: null, c: c || null, leitura: null, conferencia: null, vivo: null, erroL: null });
+  $('nome').textContent = nomeDe(slug); document.title = nomeDe(slug) + ' · Semiolex';
+  $('resumo').hidden = true; $('escolha').hidden = true; $('vista-paciente').hidden = false; $('trocar').hidden = false; $('exportar').disabled = true;
+  guardaUrl(); desenhaConsultas(); desenhaCards(); desenhaLeitura();
+  const [r] = await Promise.all([
+    json('/api/wls?p=' + encodeURIComponent(slug)).catch((e) => ({ erro: e.message })),
+    buscarLeitura(true),
+  ]);
+  if (slug !== E.slug) return;
+  E.resumo = r;
+  if (r && r.nome) { $('nome').textContent = r.nome; document.title = r.nome + ' · Semiolex'; }
+  const cs = (r && r.consultas) || [];
+  if (!cs.some((x) => x.consulta === E.c)) E.c = cs.length ? cs[cs.length - 1].consulta : null;
+  guardaUrl(); desenhaConsultas(); desenhaCards(); ligarExportar();
+}
+
+/* ======================= consultas ======================= */
+const TEM = [['asl', 'ASL'], ['edlp', 'EDLP'], ['painel', 'ASL·VDLP·GEM']];
+function desenhaConsultas() {
+  const ol = $('tempo'), r = E.resumo;
+  if (!r) { ol.replaceChildren(h('li', 'obs', 'Carregando…')); $('n-consultas').textContent = ''; return; }
+  if (r.erro) { ol.replaceChildren(h('li', 'falha', 'Não foi possível carregar as consultas: ' + r.erro)); return; }
+  const cs = r.consultas || [];
+  $('n-consultas').textContent = cs.length === 1 ? '1 consulta' : cs.length + ' consultas';
+  if (!cs.length) { ol.replaceChildren(h('li', 'vazio', 'Nenhuma consulta.')); return; }
+  ol.replaceChildren(...cs.map((c, i) => {
+    const tem = (k) => (k === 'painel' ? c.painel : !!c[k]);
+    const b = h('button', { class: 'cons', type: 'button', 'aria-current': c.consulta === E.c ? 'true' : 'false', 'aria-label': (i + 1) + 'ª consulta, ' + dataBr(c.data) + ': ' + TEM.map(([k, n]) => (tem(k) ? 'tem ' : 'sem ') + n).join(', '),
+      onclick: () => { E.c = c.consulta; guardaUrl(); desenhaConsultas(); desenhaCards(); } },
+      h('span', 'pt', h('i')),
+      h('span', null,
+        h('span', 'dt', h('b', null, dataBr(c.data)), h('span', null, (i + 1) + 'ª consulta')),
+        h('span', 'tem', TEM.map(([k, n]) => h('span', { class: 'tg' + (tem(k) ? '' : ' nao'), title: tem(k) ? 'Tem ' + n : 'Sem ' + n }, n)))));
+    return h('li', null, b);
+  }));
+}
+
+/* ======================= cartões de acesso ======================= */
+function desenhaCards() {
+  const el = $('cards'), r = E.resumo;
+  const c = r && r.consultas ? r.consultas.find((x) => x.consulta === E.c) : null;
+  $('c-escolhida').textContent = c ? dataBr(c.data) : '';
+  if (!c) { el.replaceChildren(h('p', 'obs', r ? 'Sem consulta para abrir.' : 'Carregando…')); return; }
+  const q = '?p=' + encodeURIComponent(E.slug) + '&c=' + encodeURIComponent(c.consulta);
+  const card = (ic, titulo, frase, href, ok, porque) => ok
+    ? h('a', { class: 'card', href }, h('span', 'cabc', h('span', { class: 'ic', 'data-icone': ic }), h('h4', null, titulo)), h('p', null, frase), h('span', 'ir', 'Abrir →'))
+    : h('div', { class: 'card off', 'aria-disabled': 'true' }, h('span', 'cabc', h('span', { class: 'ic', 'data-icone': ic }), h('h4', null, titulo)), h('p', null, frase), h('span', 'por', porque));
+  const antigo = c.antigo && c.antigo.length ? 'tem só ' + c.antigo.map((t) => t.toUpperCase()).join(' e ') + ' no formato antigo' : 'não tem ASL, VDLP e GEM no formato antigo (asl-vdlp-gem/)';
+  el.replaceChildren(
+    card('leitura_linguagem', 'ASL', 'A fala da consulta vez por vez: o percurso dos temas, o afeto, os oito domínios e os referenciais (RDoC, HiTOP, Big Five, PERMA, WHODAS 2.0 e rede).', '/asl' + q, !!c.asl,
+      'Esta consulta ainda não tem a ASL nova (wls/asl-nova.json).'),
+    card('dimensional', 'EDLP', 'Os 27 indicadores em quatro conjuntos, lado a lado nas três origens (calculado, da ASL e pontuado), com a faixa habitual da pessoa.', '/edlp' + q, !!c.edlp,
+      'Esta consulta ainda não tem o EDLP (wls/edlp.json).'),
+    card('visao', 'Painel ASL · VDLP · GEM', 'O painel antigo: eventos, clusters, fluxos e caminhos do GEM, as dimensões da VDLP e a evolução entre as consultas.', '/' + q, c.painel,
+      'O painel só mostra consultas com ASL, VDLP e GEM; esta ' + antigo + '.'),
+    card('grafo', 'Grafo em movimento', 'O grafo da consulta passo a passo: eventos, temas, fluxos e caminhos, desenhados a partir do GEM.', '/grafo' + q, c.painel,
+      'O grafo desenha o GEM do formato antigo; esta consulta ' + (c.antigo && c.antigo.includes('gem') ? 'tem o GEM, mas não a ASL e a VDLP que o acompanham' : 'não tem GEM') + '.'),
+  );
+}
+
+/* ======================= leitura do caso ======================= */
+async function buscarLeitura(conferir) {
+  const slug = E.slug;
+  try {
+    const l = await json('/api/leitura?p=' + encodeURIComponent(slug) + (conferir ? '&conferir=1' : ''));
+    if (slug !== E.slug) return;
+    leituraRecebida(l);
+  } catch (e) { if (slug === E.slug) { E.erroL = e.message; desenhaLeitura(); } }
+}
+function leituraRecebida(l) {
+  const antes = E.leitura && E.leitura.atual;
+  const eraGerando = !!(antes && antes.status === 'gerando');
+  E.leitura = l; E.erroL = null;
+  if (l.conferencia) E.conferencia = l.conferencia;
+  clearTimeout(poll);
+  const gerando = !!(l.atual && l.atual.status === 'gerando');
+  if (gerando) { poll = setTimeout(() => buscarLeitura(false), 5000); if (!pollV) buscarVivo(); }
+  else { clearTimeout(pollV); pollV = null; E.vivo = null; }
+  // A geração acabou: confere de novo os arquivos (a leitura nova é a dos arquivos de agora).
+  if (eraGerando && !gerando) { buscarLeitura(true); }
+  desenhaLeitura(); ligarExportar();
+}
+/* o que o modelo já escreveu: só a parte nova a cada pedido (t = texto, r = raciocínio), como no painel */
+async function buscarVivo() {
+  clearTimeout(pollV); pollV = null;
+  const slug = E.slug; if (!slug) return;
+  try {
+    const v = E.vivo, t = v ? v.texto.length : 0, r = v ? v.pensamento.length : 0;
+    const p = await json('/api/leitura/progresso?p=' + encodeURIComponent(slug) + '&t=' + t + '&r=' + r);
+    if (slug !== E.slug) return;
+    if (!v) E.vivo = p.id ? p : null;
+    else if (v.id !== p.id || p.texto_total < t || p.pensamento_total < r) E.vivo = p.id ? await json('/api/leitura/progresso?p=' + encodeURIComponent(slug)) : null;
+    else E.vivo = Object.assign({}, p, { texto: v.texto + p.texto, pensamento: v.pensamento + p.pensamento });
+    desenhaVivo();
+    if (E.vivo && (E.vivo.fase === 'concluida' || E.vivo.fase === 'erro')) { buscarLeitura(false); return; }
+  } catch (e) { /* tenta de novo */ }
+  const l = E.leitura;
+  if (slug === E.slug && l && l.atual && l.atual.status === 'gerando') pollV = setTimeout(buscarVivo, 1500);
+}
+async function gerar(forcar) {
+  E.enviando = true; desenhaLeitura();
+  try { leituraRecebida(await json('/api/leitura?p=' + encodeURIComponent(E.slug) + (forcar ? '&forcar=1' : ''), { method: 'POST' })); }
+  catch (e) { E.erroL = e.message; }
+  E.enviando = false; desenhaLeitura();
+}
+
+/* JSON ainda incompleto da geração em andamento (o mesmo do painel). */
+function jsonParcial(txt) {
+  let s = txt;
+  for (let k = 0; k < 40 && s; k++) {
+    const pilha = []; let dentro = false, esc = false;
+    for (const ch of s) {
+      if (dentro) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') dentro = false; continue; }
+      if (ch === '"') dentro = true; else if (ch === '{' || ch === '[') pilha.push(ch); else if (ch === '}' || ch === ']') pilha.pop();
+    }
+    let t = s;
+    if (dentro) t = t.replace(/\\u[0-9a-fA-F]{0,3}$|\\$/, '') + '"';
+    t = t.replace(/[\s,]+$/, '');
+    if (/:$/.test(t)) t += 'null';
+    t += pilha.reverse().map((c) => (c === '{' ? '}' : ']')).join('');
+    try { return JSON.parse(t); } catch (e) { const i = s.lastIndexOf(','); if (i <= 0) return null; s = s.slice(0, i); }
+  }
+  return null;
+}
+
+const FASE = { enviando: 'Enviando as consultas ao modelo', pensando: 'Pensando', escrevendo: 'Escrevendo', concluida: 'Terminou; carregando a leitura nova', erro: 'A geração falhou' };
+function desenhaVivo() {
+  const box = $('vivo'); if (!box) return;
+  const l = E.leitura, a = l && l.atual, v = E.vivo;
+  const esc = box.querySelector('.escrita'); const noFim = !esc || esc.scrollHeight - esc.scrollTop - esc.clientHeight < 40;
+  const u = (v && v.uso) || {};
+  const partes = [a ? a.modelo + ' · raciocínio high' : ''];
+  if (v) partes.push(dur(v.segundos || 0));
+  if (v && v.texto) partes.push(nfi(v.texto.length) + ' caracteres escritos');
+  if (u.thoughtsTokenCount) partes.push(nfi(u.thoughtsTokenCount) + ' tokens de raciocínio');
+  const filhos = [h('div', 'cabv', h('span', { class: 'pulso', 'aria-hidden': 'true' }), h('strong', null, (v && FASE[v.fase]) || 'Começando'), h('span', 'obs', partes.filter(Boolean).join(' · ')))];
+  if (v && v.texto) {
+    const o = jsonParcial(v.texto);
+    filhos.push(h('div', 'escrita prosa', o && typeof o === 'object' ? corpoLeitura(o, true) : h('p', 'obs', 'Começando a escrever…')));
+  } else if (v && v.pensamento) {
+    filhos.push(h('div', 'pensa', v.pensamento.split(/\n{2,}/).map((t) => t.trim()).filter(Boolean).slice(-4).map((t) => h('p', null, mdInline(t)))));
+  } else filhos.push(h('p', 'obs', 'O modelo lê todas as consultas e raciocina antes de escrever. Essa etapa costuma levar alguns minutos; o texto aparece aqui assim que começar a ser escrito.'));
+  box.replaceChildren(...filhos);
+  const n = box.querySelector('.escrita'); if (n) n.scrollTop = noFim ? n.scrollHeight : (esc ? esc.scrollTop : 0);
+}
+
+/* A aba "Leitura do caso" (ou o que dela já foi escrito). */
+function corpoLeitura(o, parcial) {
+  const out = [];
+  if (o.resumo && parcial) out.push(h('h3', null, 'Resumo'), ...md(o.resumo));
+  if (L(o.juntas).length) out.push(h('h3', null, 'O que as consultas mostram juntas'), ...mdTodos(o.juntas));
+  if (L(o.posicao).length) {
+    out.push(h('h3', null, 'Posição sobre o material'));
+    L(o.posicao).forEach((b) => out.push(h('div', 'pos', b.titulo ? h('h4', null, mdInline(b.titulo)) : null, ...md(b.texto), L(b.referenciais).length ? h('ul', 'refs', L(b.referenciais).map((r) => h('li', null, mdInline(r)))) : null)));
+  }
+  if (L(o.proximas).length) out.push(h('h3', null, 'Para as próximas consultas'), h('ul', null, L(o.proximas).map((t) => h('li', null, mdInline(t)))));
+  if (L(o.referenciais).length) {
+    out.push(h('h3', null, 'Leitura pelos referenciais'));
+    L(o.referenciais).forEach((r) => out.push(h('div', 'pos', h('h4', null, r.referencial || ''), ...md(r.sintese), r.apoio ? h('p', 'obs', mdInline(r.apoio)) : null)));
+  }
+  if (parcial && (L(o.frameworks).length || o.integracao || o.hipoteses_diagnosticas || o.prognostico)) out.push(...corpoFrameworks(o));
+  return out;
+}
+/* A aba "Frameworks e hipóteses". */
+function corpoFrameworks(o) {
+  const out = [];
+  L(o.frameworks).forEach((f) => out.push(h('div', 'fw',
+    h('h3', { style: 'margin-top:0' }, f.nome || 'Referencial'),
+    f.o_que_e ? h('p', 'oq', mdInline(f.o_que_e)) : null,
+    ...mdTodos(f.leitura),
+    L(f.achados).length ? h('div', 'achados', L(f.achados).map((a) => h('div', 'achado', h('b', null, a.item || ''), h('span', 'nv', a.nivel || ''), h('span', 'ev', mdInline(a.evidencia))))) : null)));
+  if (L(o.integracao).length) out.push(h('h3', null, 'Leitura transversal'), ...mdTodos(o.integracao));
+  if (L(o.hipoteses_diagnosticas).length) {
+    out.push(h('h3', null, 'Hipóteses diagnósticas'));
+    L(o.hipoteses_diagnosticas).forEach((x) => out.push(h('div', 'hip', h('h4', null, mdInline(x.hipotese)),
+      h('dl', null,
+        x.sustentacao ? [h('dt', null, 'Sustenta'), h('dd', null, mdInline(x.sustentacao))] : null,
+        x.contra ? [h('dt', null, 'Contra'), h('dd', null, mdInline(x.contra))] : null,
+        x.o_que_confirmaria ? [h('dt', null, 'Confirmaria'), h('dd', null, mdInline(x.o_que_confirmaria))] : null,
+        L(x.frameworks).length ? [h('dt', null, 'Referenciais'), h('dd', null, L(x.frameworks).join(', '))] : null))));
+  }
+  const pg = o.prognostico;
+  if (pg && typeof pg === 'object') {
+    out.push(h('h3', null, 'Prognóstico'), ...mdTodos(pg.texto));
+    const col = (t, arr) => (L(arr).length ? h('div', null, h('span', 'rot', t), h('ul', null, L(arr).map((x) => h('li', null, mdInline(x))))) : null);
+    out.push(h('div', 'lst3', col('Fatores de risco', pg.fatores_de_risco), col('Fatores de proteção', pg.fatores_de_protecao), col('O que acompanhar', pg.marcadores)));
+  }
+  return out;
+}
+
+function desenhaLeitura() {
+  const el = $('leitura'), l = E.leitura, cf = E.conferencia;
+  const filhos = [];
+  if (E.erroL) filhos.push(h('div', 'falha', 'Não foi possível carregar a leitura: ' + E.erroL));
+  if (!l) { el.replaceChildren(...filhos, E.erroL ? null : h('p', 'obs', 'Carregando a leitura e conferindo os arquivos…')); return; }
+  const a = l.atual, p = l.pronta, gerando = !!(a && a.status === 'gerando');
+  const r = p && p.leitura;
+  if (r && r.resumo) { $('resumo').replaceChildren(...mdInline(r.resumo)); $('resumo').hidden = false; } else $('resumo').hidden = true;
+
+  // ações: gerar quando não há leitura ou os arquivos mudaram; refazer fica discreto
+  const semMaterial = cf && cf.arquivos === 0;
+  const desatual = !!(cf && cf.desatualizada);
+  if (!gerando) {
+    if (semMaterial) filhos.push(h('div', 'aviso', 'Este paciente ainda não tem ASL nova, EDLP nem ASL·VDLP·GEM em nenhuma consulta: não há material para a leitura.'));
+    else if (!p) filhos.push(h('div', 'aviso forte', 'Ainda não há Leitura do caso para este paciente. A geração lê todas as consultas (ASL nova, EDLP e o formato antigo, quando houver) e leva alguns minutos.'));
+    else if (desatual) filhos.push(h('div', 'aviso forte', 'Os arquivos das consultas mudaram desde esta leitura' + (L(cf.mudaram).length ? ' (' + L(cf.mudaram).length + (L(cf.mudaram).length === 1 ? ' arquivo novo ou alterado' : ' arquivos novos ou alterados') + ')' : '') + '. A leitura abaixo é a anterior.'));
+    if (a && a.status === 'erro') filhos.push(h('div', 'falha', 'A última geração falhou: ' + (a.erro || 'sem mensagem')));
+    const acoes = h('div', 'acoes');
+    if (!semMaterial && cf && (!p || desatual)) acoes.append(h('button', { class: 'bt pri', type: 'button', disabled: E.enviando, onclick: () => gerar(false) }, h('span', { class: 'ic', 'data-icone': 'gerar' }), E.enviando ? 'Enviando…' : 'Gerar leitura'));
+    else if (p && !semMaterial) acoes.append(h('button', { class: 'bt', type: 'button', disabled: E.enviando || !cf, onclick: () => { if (confirm('Refazer a Leitura do caso? Os arquivos não mudaram; a geração leva alguns minutos e a leitura atual continua visível até a nova terminar.')) gerar(true); } }, h('span', { class: 'ic', 'data-icone': 'refazer' }), E.enviando ? 'Enviando…' : 'Refazer a leitura'));
+    if (!cf && !E.erroL) acoes.append(h('span', 'obs', 'Conferindo os arquivos…'));
+    if (acoes.childNodes.length) filhos.push(acoes);
+  } else {
+    filhos.push(h('div', { class: 'vivo', id: 'vivo', 'aria-live': 'polite' }));
+    if (p) filhos.push(h('p', 'obs', 'A leitura anterior continua abaixo até a nova terminar.'));
+  }
+
+  if (r) {
+    const u = p.uso || {};
+    filhos.push(h('div', 'meta',
+      h('span', null, 'Gerada em ', h('span', 'num', quando(p.concluida_em || p.criada_em))),
+      h('span', null, p.modelo + ' · ' + p.provedor + ' · AI Gateway ' + p.gateway),
+      p.duracao_ms != null ? h('span', 'num', dur(Math.round(p.duracao_ms / 1000))) : null,
+      u.totalTokenCount ? h('span', null, h('span', 'num', nfi(u.totalTokenCount)), ' tokens') : null,
+      h('span', null, h('span', 'num', String(L(p.entradas).length)), L(p.entradas).length === 1 ? ' arquivo lido' : ' arquivos lidos')));
+    const abas = [['leitura', 'Leitura do caso'], ['frameworks', 'Frameworks e hipóteses']];
+    filhos.push(h('div', { class: 'abas', role: 'tablist', 'aria-label': 'Partes da leitura' }, abas.map(([k, t]) => h('button', { class: 'aba', type: 'button', role: 'tab', id: 'aba-' + k, 'aria-selected': E.aba === k ? 'true' : 'false', 'aria-controls': 'painel-leitura',
+      onclick: () => { E.aba = k; desenhaLeitura(); } }, t))));
+    const corpo = E.aba === 'frameworks' ? corpoFrameworks(r) : corpoLeitura(r, false);
+    filhos.push(h('div', { class: 'prosa', id: 'painel-leitura', role: 'tabpanel', 'aria-labelledby': 'aba-' + E.aba }, corpo.length ? corpo : h('p', 'vazio', 'Esta parte veio vazia.')));
+    filhos.push(h('details', 'arq', h('summary', null, 'Arquivos lidos (' + L(p.entradas).length + ')'),
+      L(p.entradas).map((e) => h('div', null, e.tipo + ' · ' + e.chave + ' · ' + String(e.sha256 || '').slice(0, 16) + '…'))));
+  }
+  el.replaceChildren(...filhos);
+  if (gerando) desenhaVivo();
+}
+
+/* ======================= exportar PDF ======================= */
+// Os itens e o que entra em cada grupo são os de src/latexWls.ts (GRUPOS_WLS e CONTEUDOS_WLS); POST /api/exportar-wls.
+const GRUPOS = [
+  ['caso', 'Leitura do caso', 'Textos da leitura gerada; usam todas as consultas.', [['leitura', 'Leitura do caso'], ['frameworks', 'Frameworks e hipóteses']], []],
+  ['asl', 'ASL', 'Uma seção por consulta escolhida que tem a ASL nova.', [['asl_sintese', 'Síntese'], ['asl_percurso', 'Percurso (temas por vez de fala)'], ['asl_afeto', 'Afeto'], ['asl_dominios', 'Os 8 domínios'], ['asl_referenciais', 'Referenciais (RDoC, HiTOP, Big Five, PERMA, WHODAS 2.0, rede)']], ['textos', 'graficos', 'trechos', 'explica']],
+  ['edlp', 'EDLP', 'Uma seção por consulta escolhida que tem o EDLP.', [['edlp_visao', 'Visão dos 4 conjuntos'], ['edlp_indicadores', 'Cartões dos indicadores'], ['edlp_temas', 'Temas'], ['edlp_mudou', 'O que mudou'], ['edlp_limites', 'Limites']], ['textos', 'graficos', 'trechos', 'explica']],
+  ['serie', 'Ao longo das consultas', 'A série das consultas escolhidas (ao menos duas).', [['serie_asl', 'ASL ao longo das consultas'], ['serie_edlp', 'EDLP ao longo das consultas']], ['textos', 'graficos', 'explica']],
+];
+const CONTEUDO = { textos: 'Textos', graficos: 'Gráficos', trechos: 'Trechos da fala', explica: 'O que é cada medida' };
+const dlg = $('dlg');
+const consultasComDados = () => ((E.resumo && E.resumo.consultas) || []).filter((c) => c.asl || c.edlp);
+function ligarExportar() {
+  const l = E.leitura && E.leitura.pronta && E.leitura.pronta.leitura;
+  $('exportar').disabled = !(consultasComDados().length || l);
+}
+function marcar(el, nome, valor, rotulo, nota, desligado, ligado = true) {
+  el.append(h('label', desligado ? 'off' : null, h('input', { type: 'checkbox', name: nome, value: valor, checked: !desligado && ligado, disabled: !!desligado }), rotulo, nota ? h('small', null, nota) : null));
+}
+function abrirExportar() {
+  const cs = consultasComDados(), l = E.leitura && E.leitura.pronta && E.leitura.pronta.leitura;
+  const nAsl = cs.filter((c) => c.asl).length, nEdlp = cs.filter((c) => c.edlp).length;
+  const ec = $('dlg-cons'); ec.replaceChildren();
+  cs.forEach((c) => marcar(ec, 'cons', c.consulta, dataBr(c.data), [c.asl ? 'ASL' : '', c.edlp ? 'EDLP' : ''].filter(Boolean).join(' · ')));
+  if (!cs.length) ec.append(h('p', 'obs', 'Nenhuma consulta com a ASL nova ou o EDLP.'));
+  const nota = (k) => {
+    if (k === 'leitura' && !l) return '(a leitura ainda não está pronta)';
+    if (k === 'frameworks' && !(l && l.frameworks)) return '(ainda não gerados)';
+    if (k.startsWith('asl_') && !nAsl) return '(nenhuma consulta com a ASL nova)';
+    if (k.startsWith('edlp_') && !nEdlp) return '(nenhuma consulta com o EDLP)';
+    if (k === 'serie_asl' && nAsl < 2) return '(precisa de duas consultas com a ASL nova)';
+    if (k === 'serie_edlp' && nEdlp < 2) return '(precisa de duas consultas com o EDLP)';
+    return '';
+  };
+  $('dlg-grupos').replaceChildren(...GRUPOS.map(([g, nome, sub, its, cont]) => {
+    const ei = h('div', 'checks'); its.forEach(([k, n]) => { const nt = nota(k); marcar(ei, 'item', k, n, nt, !!nt); });
+    const ecn = cont.length ? h('div', 'checks cont') : null;
+    const lugar = ecn ? h('div', 'cont-lugar', h('p', 'rot', 'O que entra em ' + nome), ecn) : null;
+    if (ecn) cont.forEach((k) => marcar(ecn, 'cont-' + g, k, CONTEUDO[k], '', false));
+    return h('fieldset', null, h('legend', null, nome),
+      h('div', 'grupo', h('p', { class: 'obs', style: 'margin:0' }, sub), ei, h('span', 'todos', h('button', { type: 'button', 'data-todos': g }, 'Marcar tudo'), h('button', { type: 'button', 'data-nenhum': g }, 'Desmarcar tudo')), lugar));
+  }));
+  msgExp('', false); dlg.showModal();
+}
+function msgExp(t, erro) { const m = $('dlg-msg'); m.textContent = t; m.classList.toggle('erro', !!erro); }
+dlg.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('button[data-todos],button[data-nenhum]'); if (!b) return;
+  const on = b.hasAttribute('data-todos');
+  b.closest('fieldset').querySelectorAll('input[type=checkbox]').forEach((cb) => { if (!cb.disabled) cb.checked = on; });
+});
+async function baixar(formato) {
+  const itens = [...dlg.querySelectorAll('input[name="item"]:checked')].map((x) => x.value);
+  const consultas = [...dlg.querySelectorAll('input[name="cons"]:checked')].map((x) => x.value);
+  const conteudo = Object.fromEntries(GRUPOS.filter((g) => g[4].length).map(([g]) => [g, [...dlg.querySelectorAll('input[name="cont-' + g + '"]:checked')].map((x) => x.value)]));
+  if (!itens.length) { msgExp('Marque ao menos um item.', true); return; }
+  if (itens.some((i) => !['leitura', 'frameworks'].includes(i)) && !consultas.length) { msgExp('Marque ao menos uma consulta.', true); return; }
+  const pdf = $('dlg-pdf'), tex = $('dlg-tex'); pdf.disabled = tex.disabled = true;
+  msgExp(formato === 'pdf' ? 'Montando o documento e compilando com LuaLaTeX… a primeira vez pode levar alguns minutos, enquanto o TeX Live inicia.' : 'Montando o .tex…', false);
+  try {
+    const r = await fetch('/api/exportar-wls', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ p: E.slug, itens, consultas, conteudo, formato }) });
+    if (!r.ok) { const j = await r.json().catch(() => ({ error: 'erro ' + r.status })); throw new Error(j.error || ('erro ' + r.status)); }
+    const blob = await r.blob();
+    const nome = ((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || ('wls.' + formato);
+    const a = h('a', { href: URL.createObjectURL(blob), download: nome }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    msgExp('Pronto: ' + nome, false);
+  } catch (e) { msgExp(e.message, true); }
+  finally { pdf.disabled = tex.disabled = false; }
+}
+$('dlg-pdf').addEventListener('click', () => baixar('pdf'));
+$('dlg-tex').addEventListener('click', () => baixar('tex'));
+$('exportar').addEventListener('click', abrirExportar);
+
+/* ======================= início ======================= */
+rota();
+}
+</script>
+</body>
+</html>
