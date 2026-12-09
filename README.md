@@ -1,18 +1,30 @@
 <p align="center">
-  <img src="docs/marca/semiolex-logo.svg" alt="Semiolex" width="560">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/voither-fina-escuro.svg">
+    <img src="docs/marca/voither-fina.svg" alt="Voither" width="240">
+  </picture>
 </p>
 
 <p align="center">
-  <img alt="Em produção" src="https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-745b9e?style=flat-square">
-  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Agents%20SDK%20%C2%B7%20Containers-5a4680?style=flat-square">
-  <img alt="Análise da linguagem" src="https://img.shields.io/badge/an%C3%A1lise-ASL%20%C2%B7%20EDLP%20%C2%B7%20VDLP%20%C2%B7%20GEM-745b9e?style=flat-square">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/sema-logo-escuro.svg">
+    <img src="docs/marca/sema-logo.svg" alt="Voither Sema" width="340">
+  </picture>
+</p>
+
+<h1 align="center">Voither Sema · análise da linguagem ao longo das consultas</h1>
+
+<p align="center">
+  <img alt="Em produção" src="https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-7945AB?style=flat-square">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Agents%20SDK%20%C2%B7%20Containers-7945AB?style=flat-square">
+  <img alt="Análise da linguagem" src="https://img.shields.io/badge/an%C3%A1lise-ASL%20%C2%B7%20EDLP%20%C2%B7%20VDLP%20%C2%B7%20GEM-7945AB?style=flat-square">
 </p>
 
 ---
 
-O **Semiolex** mostra o que a **fala** do paciente diz ao longo das consultas. Ele lê as análises linguísticas de cada consulta e as transforma em painéis, linhas do tempo, grafos em movimento e uma **Leitura do caso** escrita por um agente, com os referenciais clínicos que sustentam cada observação.
+O **Sema** mostra o que a **fala** do paciente diz ao longo das consultas. Ele lê as análises linguísticas de cada consulta e as transforma em painéis, linhas do tempo, grafos em movimento e uma **Leitura do caso** escrita por um agente, com os referenciais clínicos que sustentam cada observação.
 
-O ponto de partida é uma ideia da semiologia: a forma como a pessoa fala (o que retoma, o que evita, como encadeia os assuntos, com que afeto) é um dado clínico tão observável quanto um sinal físico. O Semiolex não produz essas análises. Ele é a superfície onde elas ficam legíveis, comparáveis entre consultas e rastreáveis até o arquivo de origem.
+O ponto de partida é uma ideia da semiologia: a forma como a pessoa fala (o que retoma, o que evita, como encadeia os assuntos, com que afeto) é um dado clínico tão observável quanto um sinal físico. O Sema não produz essas análises. Ele é a superfície onde elas ficam legíveis, comparáveis entre consultas e rastreáveis até o arquivo de origem.
 
 É uma ferramenta do médico. O paciente vê, na página dele, uma versão própria, preparada aqui, sem a rastreabilidade técnica e sem as hipóteses diagnósticas.
 
@@ -20,8 +32,9 @@ Este repositório é o worker `wls` (WorkerLinguisticSurface), em Cloudflare Wor
 
 ## Sumário
 
+- [Na Voither](#na-voither)
 - [As análises](#as-análises)
-- [O que o Semiolex mostra](#o-que-o-semiolex-mostra)
+- [O que o Sema mostra](#o-que-o-sema-mostra)
 - [Arquitetura](#arquitetura)
 - [De onde vêm os dados](#de-onde-vêm-os-dados)
 - [LeituraAgent](#leituraagent)
@@ -35,13 +48,56 @@ Este repositório é o worker `wls` (WorkerLinguisticSurface), em Cloudflare Wor
 - [Ligações com a plataforma](#ligações-com-a-plataforma)
 - [Segurança e privacidade](#segurança-e-privacidade)
 - [Identidade visual](#identidade-visual)
+- [Recursos e dados](#recursos-e-dados)
 - [Tecnologia](#tecnologia)
+- [Comandos](#comandos)
 - [Estrutura do repositório](#estrutura-do-repositório)
+- [Sobre esta cópia pública](#sobre-esta-cópia-pública)
 - [Autoria](#autoria)
+
+## Na Voither
+
+A **Voither** é a plataforma. Cada módulo dela tem um nome, um ícone e uma cor. Este repositório é o **Voither Sema** (Worker `wls`).
+
+| | Módulo | Papel | Cor | Código público |
+|---|---|---|---|---|
+| <img src="docs/marca/praticien.svg" alt="" height="22"> | Voither Praticien | médico | esmeralda `#00764F` | [StagePraticien](https://github.com/myselfgus/StagePraticien) |
+| <img src="docs/marca/utente.svg" alt="" height="22"> | Voither Utente | paciente | safira `#3A58C3` | [WorkerPatientAgent](https://github.com/myselfgus/WorkerPatientAgent) |
+| <img src="docs/marca/kalender.svg" alt="" height="22"> | Voither Kalender | agenda | água-marinha `#008399` | [StageSchedular](https://github.com/myselfgus/StageSchedular) |
+| <img src="docs/marca/ambiance.svg" alt="" height="22"> | Voither Ambiance | consulta | rubi `#AF283D` | [StageAmbiance](https://github.com/myselfgus/StageAmbiance), [WorkerScribeMeetings](https://github.com/myselfgus/WorkerScribeMeetings) |
+| <img src="docs/marca/sema.svg" alt="" height="22"> | **Voither Sema** | linguagem | ametista `#7945AB` | [StageSemiolex](https://github.com/myselfgus/StageSemiolex) |
+| <img src="docs/marca/apotheca.svg" alt="" height="22"> | Voither Apotheca | prescrição | topázio `#AB7306` | [apotheca](https://github.com/myselfgus/apotheca) |
+| <img src="docs/marca/ward.svg" alt="" height="22"> | Voither Ward | gestão | cornalina `#B64E10` | — |
+| <img src="docs/marca/polypress.svg" alt="" height="22"> | Voither Polypress | mídia | turmalina `#A8347F` | [WorkerMultimodalMedia](https://github.com/myselfgus/WorkerMultimodalMedia) |
+
+Infraestrutura comum aos módulos: [WorkerDevelopWorker](https://github.com/myselfgus/WorkerDevelopWorker), [UsersAccessEntrance](https://github.com/myselfgus/UsersAccessEntrance), [TrainingNewTrainees](https://github.com/myselfgus/TrainingNewTrainees), [LinguisticClinicalCorpus](https://github.com/myselfgus/LinguisticClinicalCorpus), [StageRTT](https://github.com/myselfgus/StageRTT), [StageMCP](https://github.com/myselfgus/StageMCP).
+
+### Com quem este serviço conversa
+
+```mermaid
+flowchart LR
+  n_wls(["Voither Sema<br/>wls"]):::sema
+  n_uae["UAE<br/>uae"]
+  n_tnt["TNT<br/>tnt"]
+  n_wai_bucket["wai-bucket"]
+  n_dr_doctor["Voither Praticien<br/>dr-doctor"]:::praticien
+  n_wsk["PatientAgent<br/>wsk"]:::utente
+  n_wls -->|"fetch"| n_uae
+  n_wls -->|"TntRpc"| n_tnt
+  n_wls -->|"WaiRPC"| n_wai_bucket
+  n_dr_doctor -->|"WlsRPC"| n_wls
+  n_wsk -->|"WlsRPC"| n_wls
+  classDef praticien stroke:#00764F,stroke-width:2px
+  classDef utente stroke:#3A58C3,stroke-width:2px
+  classDef sema stroke:#7945AB,stroke-width:2px
+  style n_wls stroke-width:4px
+```
+
+As setas vêm das ligações de serviço declaradas no `wrangler.jsonc` deste repositório e dos outros repositórios públicos da Voither. O rótulo da seta é o ponto de entrada chamado (`fetch` quando a chamada é HTTP).
 
 ## As análises
 
-O Semiolex lê cinco tipos de análise, cada uma um arquivo JSON por consulta.
+O Sema lê cinco tipos de análise, cada uma um arquivo JSON por consulta.
 
 | Sigla | Nome | O que descreve |
 |---|---|---|
@@ -51,9 +107,9 @@ O Semiolex lê cinco tipos de análise, cada uma um arquivo JSON por consulta.
 | **GEM** | grafo de eventos da consulta | eventos, agrupamentos por tema, ligações, fluxos e caminhos |
 | **LAS e EDL** | Leitura da linguagem e Estudo Dimensional, formato anterior | leitura por consulta e leitura longitudinal |
 
-Os formatos mais novos (ASL nova e EDLP) e os anteriores (ASL, VDLP e GEM juntos; LAS e EDL) convivem. O Semiolex reconhece cada um pela forma do arquivo e pelo nome, e diz na tela quando uma consulta não tem determinada análise e por quê.
+Os formatos mais novos (ASL nova e EDLP) e os anteriores (ASL, VDLP e GEM juntos; LAS e EDL) convivem. O Sema reconhece cada um pela forma do arquivo e pelo nome, e diz na tela quando uma consulta não tem determinada análise e por quê.
 
-## O que o Semiolex mostra
+## O que o Sema mostra
 
 | Superfície | Endereço | O que o médico vê |
 |---|---|---|
@@ -84,7 +140,7 @@ flowchart LR
     est[Páginas estáticas<br/>D3]
   end
 
-  subgraph fora[Plataforma e modelos]
+  subgraph fora[Voither e modelos]
     uae[UAE]
     wai[Pastas dos pacientes<br/>somente leitura]
     tnt[TNT<br/>agente de decisão]
@@ -120,7 +176,7 @@ flowchart LR
 
 ## De onde vêm os dados
 
-O Semiolex **não escreve** nas análises. Ele lê a pasta de cada paciente por um serviço de leitura; a única gravação é o PDF exportado.
+O Sema **não escreve** nas análises. Ele lê a pasta de cada paciente por um serviço de leitura; a única gravação é o PDF exportado.
 
 ```
 patients/{slug}/
@@ -136,7 +192,7 @@ patients/{slug}/
 flowchart LR
   t[Transcrição da consulta] --> a[Análises linguísticas<br/>feitas fora daqui]
   a --> p[(Pasta da consulta)]
-  p --> s[Semiolex lê e confere a forma]
+  p --> s[Sema lê e confere a forma]
   s --> v[Painéis e linha do tempo]
   s --> l[Leitura do caso]
   s --> m[Memória linguística]
@@ -234,7 +290,7 @@ flowchart TD
 
 ## Temas ao longo das consultas
 
-Um mesmo assunto costuma voltar em consultas diferentes com outro nome. Para ligar esses retornos, o Semiolex compara os agrupamentos de consultas seguidas por semelhança de significado: cada agrupamento vira um vetor (nome mais o resumo dos eventos dele) e dois são ligados quando a semelhança passa de um limiar e um é o mais parecido do outro.
+Um mesmo assunto costuma voltar em consultas diferentes com outro nome. Para ligar esses retornos, o Sema compara os agrupamentos de consultas seguidas por semelhança de significado: cada agrupamento vira um vetor (nome mais o resumo dos eventos dele) e dois são ligados quando a semelhança passa de um limiar e um é o mais parecido do outro.
 
 O limiar (0,785) foi calibrado nos dados de uso: os cossenos entre agrupamentos do mesmo paciente ficam entre 0,62 e 0,85. Nada aqui é escrito por modelo de linguagem; os nomes são os que já estão nas análises, e a espessura da linha na tela mostra o quanto a semelhança passa do limiar.
 
@@ -254,7 +310,7 @@ As hipóteses são apoio ao raciocínio do médico, que é quem conclui.
 
 ## Versão para o paciente
 
-A página do paciente, no [Usager](https://github.com/myselfgus/StageUsager), mostra a seção "Seu caso" pedindo os dados aqui a cada abertura. Duas funções preparam essa versão, e nenhuma delas usa modelo: tudo vem dos arquivos e do roteiro.
+A página do paciente, no [Utente](https://github.com/myselfgus/StageUsager), mostra a seção "Seu caso" pedindo os dados aqui a cada abertura. Duas funções preparam essa versão, e nenhuma delas usa modelo: tudo vem dos arquivos e do roteiro.
 
 | Função | O que entrega | O que fica de fora |
 |---|---|---|
@@ -332,14 +388,14 @@ O servidor MCP (Streamable HTTP, sem estado) dá a um assistente as mesmas leitu
 | Pastas dos pacientes | leitura das análises e gravação do PDF exportado |
 | [TNT](https://github.com/myselfgus/TrainingNewTrainees) | agente de decisão do LinguagemAgent |
 | [Praticien](https://github.com/myselfgus/StagePraticien) | o agente do médico consulta o painel e a leitura |
-| [Usager](https://github.com/myselfgus/StageUsager) | "Seu caso" na página do paciente |
+| [Utente](https://github.com/myselfgus/StageUsager) | "Seu caso" na página do paciente |
 | [WSK](https://github.com/myselfgus/WorkerPatientAgent) | o agente do paciente pergunta ao LinguagemAgent |
 | [WTM](https://github.com/myselfgus/WorkerTranscribeMeeting) | origem das transcrições que alimentam as análises |
 
 ## Segurança e privacidade
 
 - **Páginas e API** só respondem com a sessão do responsável, conferida no UAE a cada pedido. Os arquivos estáticos também passam por essa conferência.
-- **Somente leitura.** O Semiolex não altera as análises; a única gravação é o PDF exportado.
+- **Somente leitura.** O Sema não altera as análises; a única gravação é o PDF exportado.
 - **Versão para o paciente** é montada aqui, por funções próprias, e não por filtro na página.
 - **Rastreabilidade.** Cada leitura aponta para os arquivos exatos que a originaram.
 - **Registros** de funcionamento não levam conteúdo clínico.
@@ -348,9 +404,9 @@ Este repositório não contém dados de pacientes. O paciente de exemplo é fict
 
 ## Identidade visual
 
-<p align="center"><img src="docs/marca/semiolex.svg" alt="Símbolo do Semiolex" width="96"></p>
+<p align="center"><img src="docs/marca/sema.svg" alt="Símbolo do Sema" width="96"></p>
 
-A marca é um **theta** em traço, sinal clássico da semiologia, ao lado do nome Semiolex. A cor é a **ametista** (`#745b9e`), sobre branco e zinco, com um filete fino como fio de seção. A valência aparece em terracota e azul, com cinza no meio.
+A marca é um **theta** em traço, sinal clássico da semiologia, ao lado do nome Sema. A cor é a **ametista** (`#7945AB`), sobre branco e zinco, com um filete fino como fio de seção. A valência aparece em terracota e azul, com cinza no meio.
 
 | Tipografia | Uso |
 |---|---|
@@ -360,7 +416,35 @@ A marca é um **theta** em traço, sinal clássico da semiologia, ao lado do nom
 | Lexend | rótulos |
 | Familjen Grotesk | números tabulares |
 
-<p align="center"><img src="docs/marca/plataforma.svg" alt="Plataforma: Usager, Ambiance, Semiolex, Praticien e Apotheca" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/marca/modulos-escuro.svg"><img src="docs/marca/modulos.svg" alt="Módulos da Voither: Praticien, Utente, Kalender, Ambiance, Sema, Apotheca, Ward e Polypress" width="520"></picture></p>
+
+## Recursos e dados
+
+Onde este Worker guarda dados e o que ele usa da Cloudflare, lido do `wrangler.jsonc`.
+
+```mermaid
+flowchart LR
+  W(["Worker<br/>wls"])
+  W --- r1{{"Durable Object<br/>LeituraAgent"}}
+  W --- r2{{"Durable Object<br/>LatexContainer"}}
+  W --- r3{{"Durable Object<br/>LinguagemAgent"}}
+  W --- r4["Workers AI"]
+  W --- r5["Agent Memory"]
+  W --- r6["Containers"]
+  W --- r7["Arquivos estáticos"]
+  W --- r8["Cron"]
+```
+
+| Recurso | Nome | Binding |
+|---|---|---|
+| Durable Object | `LeituraAgent` | `LEITURA` |
+| Durable Object | `LatexContainer` | `LATEX` |
+| Durable Object | `LinguagemAgent` | `LINGUAGEM` |
+| Workers AI | — | — |
+| Agent Memory | — | — |
+| Containers | — | — |
+| Arquivos estáticos | — | — |
+| Cron | — | — |
 
 ## Tecnologia
 
@@ -375,6 +459,18 @@ A marca é um **theta** em traço, sinal clássico da semiologia, ao lado do nom
 | Assistentes | MCP e MCP Apps |
 
 Fontes (SIL Open Font License) e D3 mantêm as suas próprias licenças, indicadas nos arquivos.
+
+## Comandos
+
+| Comando | O que roda |
+|---|---|
+| `npm run build` | `node scripts/build.mjs` |
+| `npm run types` | `wrangler types` |
+| `npm run check` | `npm run build && tsc --noEmit` |
+| `npm run dev` | `npm run build && wrangler dev` |
+| `npm run deploy` | `npm run build && wrangler deploy` |
+
+Nesta cópia, os endereços e identificadores do `wrangler.jsonc` são exemplos. Para publicar, é preciso trocar pelos da própria conta Cloudflare.
 
 ## Estrutura do repositório
 
@@ -408,8 +504,15 @@ scripts/              build e PDF de exemplo
 docs/marca/           identidade visual
 ```
 
+## Sobre esta cópia pública
+
+- **Estado do código:** igual ao da fonte em 04/12/2026 (commit `2d2da49` da fonte).
+- **O que muda em relação à fonte:** 9 arquivos, em que endereços e identificadores de implantação foram trocados por exemplos. Os outros arquivos de código são idênticos, um a um.
+- **O que não vem:** as notas internas de desenvolvimento e o histórico de commits, que ficam na fonte.
+- **Uso:** público para leitura; todos os direitos reservados. Veja [LICENSE](LICENSE).
+
 ## Autoria
 
 Criado e mantido por **Gustavo Mendes e Silva** (IREAJE). Os métodos de análise (ASL, EDLP, VDLP e GEM) são de autoria do mesmo autor. Contato: doctor@drgustavomendes.com.
 
-<p align="center"><img src="docs/marca/semiolex.svg" alt="" width="28"><br><sub>Semiolex</sub></p>
+<p align="center"><img src="docs/marca/sema.svg" alt="" width="28"><br><sub>Sema</sub></p>
